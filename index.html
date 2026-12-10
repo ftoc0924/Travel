@@ -93,7 +93,7 @@ body.compact-mode .hotel-card{display:flex !important;}
 .meal-chip .m-label{font-size:.66rem;letter-spacing:.1em;color:var(--gold);font-weight:500;}
 .mb{display:inline-block;font-size:.64rem;border-radius:10px;padding:.05rem .5rem;margin-top:.25rem;}
 .mb-gr{background:#e8e2f0;color:#4a3a6a;}.why{font-size:.7rem;color:var(--ink-soft);margin-top:.25rem;line-height:1.45;}
-.mb-ag{background:#e3ece6;color:#2c4a4a;}.mb-prep{background:#f0e9d8;color:#7a6030;}.mb-inc{background:#e6e9f0;color:#3a4a6a;}.mb-own{background:#f3e3e5;color:#9E2A3A;}
+.mb-ag{background:#e3ece6;color:#2c4a4a;}.mb-prep{background:#f0e9d8;color:#7a6030;}.mb-inc{background:#e6e9f0;color:#3a4a6a;}.hrs,.tl-h{font-size:.74rem;color:var(--ink-soft);margin-top:2px;}.mb-own{background:#f3e3e5;color:#9E2A3A;}.mb-me{background:#ece6f3;color:#4a3a6a;}
 .tips-card{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--lake);border-radius:4px;padding:.8rem 1rem;margin-bottom:.8rem;}
 .tips-card ul{margin:.3rem 0 0 1.1rem;padding:0;font-size:.8rem;}
 .tips-card li{margin:.2rem 0;}
@@ -133,7 +133,7 @@ body.compact-mode .hotel-card{display:flex !important;}
 .k-act .tl-b{font-weight:500;}
 .tl-meal{background:var(--stone);border-radius:4px;padding:.4rem .6rem;font-weight:400;}
 .tl-meal .m-label{font-size:.66rem;color:var(--ink-soft);letter-spacing:.06em;}
-.st-ag{background:#e3ece6;color:#2c4a4a;}.st-ai{background:#f6e3e3;color:#8a2c2c;}.st-book{background:#dfe8f3;color:#2a4a78;}
+.st-ag{background:#e3ece6;color:#2c4a4a;}.st-ai{background:#f6e3e3;color:#8a2c2c;}.st-book{background:#dfe8f3;color:#2a4a78;}.st-me{background:#ece6f3;color:#4a3a6a;}
 .meet-card{background:var(--paper);border:1px solid var(--line);border-left:3px solid #9E2A3A;border-radius:4px;padding:.7rem .9rem;margin-bottom:.7rem;font-size:.84rem;}
 .meet-card .mc-h{font-weight:500;margin-bottom:.3rem;}
 .meet-card .mc-r{display:flex;gap:.5rem;padding:.15rem 0;}
@@ -146,6 +146,11 @@ body.sc, body.sc button, body.sc input, body.sc textarea, body.sc select{font-fa
 #langSw button.on{background:#fff;color:#2c4a4a;font-weight:500;}
 #daynav{display:none !important;}
 a.weather-chip{text-decoration:none;color:inherit;}
+.au-chip{background:#12302b!important;color:#c9f7df!important;border-color:#2f6e5c!important;font-weight:500;}
+.au-hi{background:#0f7a55!important;color:#fff!important;border-color:#0f7a55!important;font-weight:700;}
+.au-banner{margin:.6rem 0;padding:.7rem .9rem;border-radius:8px;background:#12302b;color:#c9f7df;font-size:.85rem;line-height:1.6;border:1px solid #2f6e5c;}
+.au-banner b{color:#fff;}
+.au-banner a{color:#9ff0c9;}
 a.weather-chip::after{content:' ↗';font-size:.6rem;opacity:.6;}
 a.dash-card{text-decoration:none;display:block;}
 .shop-row{display:grid;grid-template-columns:4.6rem 3rem 1fr;gap:.4rem;font-size:.78rem;padding:.3rem 0;border-top:1px dashed var(--line);line-height:1.45;}
@@ -284,6 +289,7 @@ footer{text-align:center;padding:2rem;font-size:.72rem;color:var(--ink-soft);let
 
 <div class="view active" id="view-itinerary">
   <div class="dash" id="dashBoard"></div>
+  <div id="auroraBanner"></div>
   
   <div class="daynav" id="daynav"></div>
 <nav id="siderail"></nav>
@@ -341,14 +347,15 @@ footer{text-align:center;padding:2rem;font-size:.72rem;color:var(--ink-soft);let
 <div class="view" id="view-info">
   <div class="info-block">
     <h3>🧳 行前準備</h3>
-    <div class="info-item"><div class="ii-t">⚠️ 旅行社尾款：NZD 18,772（12/12 到期）</div><div class="ii-d">發票 INV-0703（團號 SG261223GY，已扣訂金 NZD 2,100）。明細：住宿11晚 11,462｜米佛峽灣 1,216｜Jet Boat 916｜Walter Peak 騎馬598＋農場318｜Skyline 376｜觀星 500｜冰川健行 3,980｜哈比屯 1,316｜機場接送 31/12 80＋3/1 40＋35×2＝190。帳單匯款至旅行社 ANZ 帳戶，請依發票上資訊辦理；4人平均尾款約 NZD 4,693/人（騎馬/農場僅2人，實際分攤可在記帳頁調整）。</div></div>
+
     <div class="info-item"><div class="ii-t">信用卡與住宿備品</div><div class="ii-d">紐西蘭多數商店只收 Visa／Master，不收美國運通，海外簽帳金融卡不一定可用；飯店一般不附拖鞋、牙刷、牙膏，請自備。</div></div>
+    <div class="info-item"><div class="ii-t">住宿廚房使用規則</div><div class="ii-d">旅行社 Roxie 說所有住宿都有廚房與基本餐具碗盤。用完請洗乾淨放回原位，或放進洗碗機；退房前請啟動洗碗機；垃圾請放進垃圾桶。</div></div>
     <div class="info-item"><div class="ii-t">NZeTA 電子旅行授權（必辦）</div><div class="ii-d">台灣護照免簽但強制申辦：App申請NZD $17／網頁NZD $23，另需繳「國際旅客保育及旅遊稅IVL」NZD $100，效期2年。建議出發前至少72小時申請。</div></div>
-    <div class="info-item"><div class="ii-t">NZTD 旅行者聲明</div><div class="ii-d">免費，需在抵達前24小時內線上填寫，每位旅客（含兒童）都要各自申報；完成後會收到確認Email，但不需列印、也沒有QR code，入境e-Gate/海關以護照比對。</div></div>
+    <div class="info-item"><div class="ii-t">NZTD 旅行者聲明</div><div class="ii-d">免費，最早出發前24小時起可填、登機前要完成，每位旅客（含兒童）都要各自申報；完成後會收到確認Email，但不需列印、也沒有QR code，入境e-Gate/海關以護照比對。</div></div>
     <div class="info-item"><div class="ii-t">國際駕照</div><div class="ii-d">12/23（抵達皇后鎮取車）–12/31為自駕路段，已備妥國際駕照，取車與駕駛時請隨身攜帶；建議租車時加保全險。</div></div>
     <div class="info-item"><div class="ii-t">旅遊保險</div><div class="ii-d">紐西蘭看醫生費用高昂，ACC意外賠償不含「生病」，建議投保含自駕、健行、騎馬、噴射快艇等活動意外的旅平險。</div></div>
     <div class="info-item"><div class="ii-t">電壓與網路</div><div class="ii-d">230V，Type I插座，需帶轉接頭；建議出發前買好eSIM。</div></div>
-    <div class="info-item"><div class="ii-t">時差</div><div class="ii-d">紐西蘭比台灣快4小時（12月屬當地夏令時間）。</div></div>
+    <div class="info-item"><div class="ii-t">時差</div><div class="ii-d">12月紐西蘭是夏令時間，比台灣快5小時（台灣 12:00＝紐西蘭 17:00）。</div></div>
     <div class="info-item"><div class="ii-t">貨幣與現金</div><div class="ii-d">多數店家可刷卡，Tekapo等山區小鎮建議備部分NZD現金；記得通知銀行海外用卡。</div></div>
   </div>
   <div class="info-block">
@@ -384,7 +391,7 @@ footer{text-align:center;padding:2rem;font-size:.72rem;color:var(--ink-soft);let
   </div>
 </div>
 
-<footer>紐西蘭南北島紀行 · 資料已透過本頁儲存機制自動保存<br>版本 v12.1 ・ 2026-12-09</footer>
+<footer>紐西蘭南北島紀行 · 資料已透過本頁儲存機制自動保存<br>版本 v12.17 ・ 2026-12-10</footer>
 
 <script>
 /* =================== DATA（依實際確認活動更新：Milford Sound Day Trip／Jet Boat上午3hr／Walter Peak騎馬／23起自駕／Tekapo住2晚含MtCook day trip／31還車+國內線） =================== */
@@ -399,12 +406,12 @@ const DAYS = [
  ],
  book:[
   ['抵達與取車','Grace＆Zechen 14:25 → Siyi 14:35 → Gina 15:45 先後抵達皇后鎮機場，抵達後直接在機場租車櫃檯取自駕車，再開車到飯店。建議先到的人先辦理取車手續，Gina 抵達後會合；取車需有駕駛人的國際駕照、護照與信用卡。'],
-  ['停車','除基督城 Southwark 外，用車期間的飯店（Waterfront、Nordic Escape）皆為免費停車；12/24–12/26多為團體接送或步行行程，車停飯店即可。'],
+  ['停車','除基督城 Southwark 外，用車期間的飯店（Waterfront、Nordic Escape）皆為免費停車；12/24–12/25多為團體接送或步行行程，車停飯店即可；12/26 下午開車去 Boat Shed Cafe 與 Skyline 需停車。'],
   ['飯店','The Waterfront Queenstown｜109 Beach Street｜電話 03 442 5123｜訂位編號 22608｜Lake View 2房2衛公寓（不含早餐）'],
   ['旅行社','NZ Mini Tours｜團號 SG261223GY｜聯絡人 Roxie Fu｜WhatsApp/手機 +64 21475025｜info@minitours.co.nz'],
  ],
- tips:['入境：抵達前24小時內完成 NZTD（每位旅客各自申報），食物／乳製品／蜂蜜／生鮮蔬果須申報，違者最低NZD400罰款','租車：駕駛人需帶國際駕照、護照與信用卡（Visa／Master，AE與海外金融卡常不通用）；靠左行駛','🛒 入住後去超市：一箱水、12/24 早餐與午餐，加上 12/25（聖誕節公休）早餐與午餐、12/26 早餐；詳細份量見「必吃必玩必買」分頁的採買清單，另備洗碗精、垃圾袋（4人份）','穿著：抵達是南半球夏季，帶薄外套＋防風外套，防曬、太陽眼鏡必備'],
- meals:{b:'機上早餐（12/22夜間航班）',l:'機上／轉機簡餐',d:{name:'Fergburger（抵達後，營業到深夜）',link:'https://www.google.com/maps/search/?api=1&query=Fergburger+Queenstown',ag:true}},
+ tips:['入境：NZTD 官網規定最早在出發前 24 小時才能填（從台北起飛起算），登機前要完成，每位旅客各自申報，食物／乳製品／蜂蜜／生鮮蔬果須申報，違者最低NZD400罰款','租車：駕駛人需帶國際駕照、護照與信用卡（Visa／Master，AE與海外金融卡常不通用）；靠左行駛','🛒 入住後去超市：一箱水、12/24 早餐與午餐，加上 12/25（聖誕節公休）早餐與午餐、12/26 早餐；詳細份量見「必吃必玩必買」分頁的採買清單，另備洗碗精、垃圾袋（4人份）','穿著：抵達是南半球夏季，帶薄外套＋防風外套，防曬、太陽眼鏡必備'],
+ meals:{b:'機上早餐（12/22夜間航班）',l:'機上／轉機簡餐',d:{name:'Fergburger（抵達後，營業到深夜）',h:'07:00–02:30（皇后鎮官方旅遊網）',link:'https://www.google.com/maps/search/?api=1&query=Fergburger+Queenstown',ag:true}},
  spots:[],
  tags:{eat:['Fergburger'],play:[],buy:[]},
  note:'12/22晚間起飛、12/23下午才抵達皇后鎮，扣除轉機與飯店入住，當天只安排晚餐，不排其他行程；長途飛行後建議提早休息。',
@@ -422,7 +429,7 @@ const DAYS = [
   ['提醒','午餐不含，需自備或在船上購買；可下載 RealNZ Milford Tour App 聽中文導覽；Aotea Gifts 持旅行社優惠券享5%折扣'],
  ],
  tips:['📌 07:20 到 88 Beach St（RealNZ）集合，全日約13小時，行程不含午餐','穿著：防風防水外套（必備）、保暖薄層、包趾防水鞋、帽子；船頭風大，帶手套更舒服','裝備：防蟲液（沙蠅）、防曬、太陽眼鏡、暈船藥、相機防水袋、行動電源','可下載 RealNZ Milford Tour App 聽中文導覽'],
- meals:{b:{name:'07:20前集合，前一晚先備好三明治／麵包／水果',prep:true},l:{name:'行程不含午餐，自備三明治，或船上購買簡餐',prep:true},d:{name:'Fergbaker（約20:15返回，營業到深夜）',link:'https://www.google.com/maps/search/?api=1&query=Fergbaker+Queenstown',ag:true}},
+ meals:{b:{name:'07:20前集合，前一晚先備好三明治／麵包／水果',prep:true},l:{name:'行程不含午餐，自備三明治，或船上購買簡餐',prep:true},d:{name:'Fergbaker（約20:15返回，營業到深夜）',h:'至 02:00（Google 資料）',link:'https://www.google.com/maps/search/?api=1&query=Fergbaker+Queenstown',ag:true}},
  tags:{eat:[{name:'Blue Duck Cafe（Te Anau，沿途停靠）',link:'https://www.google.com/maps/search/?api=1&query=Blue+Duck+Cafe+Te+Anau'}],play:['峽灣遊船'],buy:[]},
  note:'已安排一日團，車程來回約9hr含船程，屬體力較吃重的一天；此區降雨頻繁、沙蠅極多建議帶防蟲液。',
  deepTip:''},
@@ -433,15 +440,15 @@ const DAYS = [
   ['時間','11:50 集合（船程連同接送約 2.5–3hr，預計約 14:30 結束）'],
   ['集合','The Station Building，43 Camp Street（請在公車站旁木長椅等候，提前10分鐘到）'],
   ['訂位編號','#RNCF0J6（4位成人，訂位人 Grace Yang）'],
-  ['提醒','聖誕節超市公休、部分餐廳營業；請先備好早午餐食材'],
+  ['提醒','聖誕節超市公休、部分餐廳營業；請先備好早午餐食材；晚餐若選自煮，也要先備料'],
  ],
  tips:['📌 11:50 於 Station Building（43 Camp St）集合，提早10分鐘到公車站旁木長椅','穿著：防風防水外套、不怕濕的長褲與包趾鞋；可能被水花噴濕，帶薄外套與換洗上衣','眼鏡／帽子需綁帶固定；手機相機用防水袋或掛繩','聖誕節超市與多數店家公休，早午餐請提前自備'],
- meals:{b:{name:'自備早餐（聖誕節超市公休，需12/23–24備好）',prep:true},l:{name:'自備午餐',prep:true},d:{name:'Rata Restaurant（聖誕晚餐，務必先訂位）',link:'https://www.google.com/maps/search/?api=1&query=Rata+Restaurant+Queenstown',ag:true}},
+ meals:{b:{name:'自備早餐（聖誕節超市公休，需12/23–24備好）',prep:true},l:{name:'自備午餐',prep:true},d:{name:'聖誕晚餐（二選一）：訂位外食，或在住處自煮',link:'https://www.google.com/maps/search/?api=1&query=Stratosfare+Restaurant+Skyline+Queenstown',h:'各家聖誕營業、場次與價格 2026 都未確認，請提前訂位或電話確認',why:'Rata 12/22–31 已無位子。A 外食（都要先訂位）：①Skyline Stratosfare（山上自助餐，官網有聖誕午晚餐）②Bazaar（QT 飯店，聖誕自助餐）③Pier at Steamer Wharf、Public Kitchen & Bar（聖誕是否營業未確認，需電話問）④較遠備案：GIANTS（Remarkables Park）、Millbrook；以上資料來自第三方聖誕指南，節日通常加收附加費。B 自煮：Waterfront 公寓有完整廚房，12/23 先在超市備料（12/24、12/25 超市都休息），例如烤雞或羊排配沙拉、麵包與甜點。12/26 另有 Skyline 纜車與滑草，12/25 若選 Skyline 就是連兩天上山。'}},
  spots:[
    {name:'Skippers Canyon Jet Boat（4人）',photo:'jet',link:'https://www.google.com/maps/search/?api=1&query=Skippers+Canyon+Jet+Queenstown',intro:'11:50集合場，約2.5–3小時，含市區接送。搭4WD沿百年金礦歷史的Skippers Road深入峽谷，再換乘噴射快艇在Shotover河上游最窄峽谷中飛速迴旋，沿途可見魔戒取景地與淘金遺跡。',drive:'自行步行至集合點，之後由業者團體接送',stay:'約2.5–3hr',hours:'11:50集合'},
  ],
- tags:{eat:[{name:'Rata Restaurant',link:'https://www.google.com/maps/search/?api=1&query=Rata+Restaurant+Queenstown'}],play:['Skippers Canyon Jet Boat'],buy:[{name:'Patagonia Chocolates',link:'https://www.google.com/maps/search/?api=1&query=Patagonia+Chocolates+Queenstown'}]},
- note:'11:50場次約14:30結束，傍晚為自由時間，可市區散步或休息；聖誕節當天多數餐廳/商店公休，晚餐務必提前1個月訂位。',
+ tags:{eat:[],play:['Skippers Canyon Jet Boat'],buy:[{name:'Patagonia Chocolates',link:'https://www.google.com/maps/search/?api=1&query=Patagonia+Chocolates+Queenstown'}]},
+ note:'11:50場次約14:30結束，傍晚為自由時間，可市區散步或休息；聖誕節當天多數餐廳/商店公休，晚餐二選一：訂位外食（建議 Skyline Stratosfare 或 Bazaar，Rata 已無位子），或在住處自煮，自煮要在 12/23 先備料。',
  deepTip:'下午自由時間若體力還夠，可到碼頭邊喝杯Patagonia熱可可、逛逛市區店家（需留意公休狀況）；不想再排行程直接回飯店休息也很好。'},
 
 {id:4,date:'12/26(六)',region:'Walter Peak → 皇后鎮',title:'上午分組：湖上牧場；下午合體：纜車滑草',level:'mid',coord:[-45.0989,168.5528],
@@ -453,20 +460,20 @@ const DAYS = [
   ['Skyline（4人）','Gondola＋3趟Luge｜單號 109933872（四張電子票 -378507067/071/075/079）｜53 Brecon St｜09:30–22:00（以官方公告為準）｜電話 +64 3 441 0101｜電子票已有PDF（1226_Skyline）'],
  ],
  tips:['📌 08:40 到 88 Beach St 碼頭換票，09:00 開船','騎馬組（Gina、Grace）：體重上限95kg；必須穿長褲、包趾鞋，帶保暖外套、防曬、太陽眼鏡','農場導覽組（Zechen、Siyi）：保暖外套、防曬、舒適步行鞋','下午 Skyline：山上風大偏涼，帶薄外套；Luge 建議穿包趾鞋'],
- meals:{b:{name:'08:40前到碼頭，自備早餐',prep:true},l:{name:'The Boat Shed Cafe（Grace 推薦，皇后鎮湖畔）',link:'https://www.google.com/maps/search/?api=1&query=The+Boat+Shed+Cafe+Queenstown',gr:true},d:{name:'Pedro’s House of Lamb（羊肉）',link:'https://www.google.com/maps/search/?api=1&query=Pedros+House+of+Lamb+Queenstown',ag:true}},
+ meals:{b:{name:'08:40前到碼頭，自備早餐',prep:true},l:{name:'The Boat Shed Cafe（皇后鎮湖畔）',link:'https://www.google.com/maps/search/?api=1&query=The+Boat+Shed+Cafe+Queenstown',me:true,h:'未查到，請用地圖確認（847 Frankton Rd，Frankton Marina，建議訂位）'},d:{name:'Pedro’s House of Lamb（羊肉）',h:'12:00–20:00（Google 資料）',link:'https://www.google.com/maps/search/?api=1&query=Pedros+House+of+Lamb+Queenstown',ag:true}},
  spots:[
    {name:'Walter Peak Horse Treks（2人）',photo:'horse',link:'https://www.google.com/maps/search/?api=1&query=Walter+Peak+High+Country+Farm',intro:'09:00出發，搭百年蒸汽船TSS Earnslaw橫越瓦卡蒂普湖抵達高原牧場，騎馬穿行牧場丘陵。Gina 與 Grace 參加此團。',drive:'TSS Earnslaw渡輪約1hr（皇后鎮碼頭出發）',stay:'約3.5hr（含渡輪來回）',hours:'09:00出發'},
    {name:'Walter Peak Farm Tour（2人）',photo:'farm',link:'https://www.google.com/maps/search/?api=1&query=Walter+Peak+High+Country+Farm',intro:'同樣09:00出發、同船前往Walter Peak，改為參觀牧場導覽與剪羊毛秀，不騎馬。Zechen 與 Siyi 參加此團，與騎馬組同船來回。',drive:'TSS Earnslaw渡輪約1hr（皇后鎮碼頭出發）',stay:'約3.5hr（含渡輪來回）',hours:'09:00出發'},
    {name:'Skyline Gondola + 3趟滑草（4人）',photo:'skyline',link:'https://www.google.com/maps/search/?api=1&query=Skyline+Queenstown&query_place_id=ChIJvW5Ehngd1akRv1_byHfuLCI',intro:'下午4人會合後一起搭纜車上山，俯瞰皇后鎮全景與瓦卡蒂普湖，含3趟滑草車道體驗。',drive:'市區5min',stay:'約2hr',hours:'09:30–22:00'},
  ],
  tags:{eat:[],play:['TSS Earnslaw蒸汽船','Walter Peak騎馬/農場導覽','Skyline纜車＋滑草'],buy:[]},
- note:'午餐為 Grace 推薦的 The Boat Shed Cafe，營業時間與距離請出發前確認，若來不及可改在碼頭附近用餐。上午行程分兩組同船前往Walter Peak（騎馬（Gina、Grace）＋農場導覽（Zechen、Siyi）），中午返回皇后鎮會合，下午4人一起去Skyline；體力可留給明後天的瓦納卡與自駕。（車輛已在12/23取得，今天Walter Peak與市區行程可步行或搭船，車停飯店。）',
+ note:'午餐為自行安排的 The Boat Shed Cafe（847 Frankton Rd，Frankton Marina，離市中心開車約15分鐘），營業時間請出發前確認並先訂位，若來不及可改在碼頭附近用餐。上午行程分兩組同船前往Walter Peak（騎馬（Gina、Grace）＋農場導覽（Zechen、Siyi）），中午返回皇后鎮會合，下午4人一起去Skyline；體力可留給明後天的瓦納卡與自駕。（車輛已在12/23取得，上午 Walter Peak 搭船，車停飯店；中午回來後開車去 Boat Shed 和 Skyline。）',
  deepTip:''},
 
 {id:5,dayPhoto:{k:'cardrona',cap:'Crown Range路線會經過 Cardrona 的 Bra Fence'},date:'12/27(日)',region:'瓦納卡',title:'Wanaka Day Trip · 自駕出遊',level:'easy',coord:[-44.7,169.1417],
  hotel:{name:'The Waterfront Queenstown（最後一晚，明早退房）',link:'https://www.google.com/maps/search/?api=1&query=The+Waterfront+Queenstown',note:'連住第5晚，明天退房前往Tekapo'},
- tips:['自駕出遊：Crown Range 彎多路窄，九曲十三彎建議15–25km/h；可改走6號國道經 Cromwell（約1.5hr）','薰衣草園門票 NZD18／人，帶帽子、防曬、太陽眼鏡','自備午餐飲水；若順遊 Arrowtown 老街，約預留1hr','穿著：洋蔥式穿法（早晚涼、中午熱），防風外套放車上'],
- meals:{b:{name:'自備早餐',prep:true},l:{name:'Kai Whakapai Café（瓦納卡）',why:'瓦納卡在地人氣早午餐咖啡館，兼有精釀啤酒，適合薰衣草園之後的午餐。',link:'https://www.google.com/maps/search/?api=1&query=Kai+Whakapai+Cafe+Wanaka'},d:{name:'Flora Hong Kong Cuisine（皇后鎮港式）',link:'https://www.google.com/maps/search/?api=1&query=Flora+Hong+Kong+Cuisine+Queenstown',ag:true}},
+ tips:['自駕出遊：Crown Range 彎多路窄，九曲十三彎建議15–25km/h；可改走6號國道經 Cromwell（約1.5hr）','薰衣草園門票 NZD18／人，帶帽子、防曬、太陽眼鏡','若順遊 Arrowtown 老街，約預留1hr','穿著：洋蔥式穿法（早晚涼、中午熱），防風外套放車上'],
+ meals:{b:{name:'自備早餐',prep:true},l:{name:'Kai Whakapai Eatery & Craft Beer Bar（瓦納卡）',h:'07:00–21:30（Google 資料）',why:'瓦納卡在地人氣早午餐咖啡館，兼有精釀啤酒，適合薰衣草園之後的午餐。',link:'https://www.google.com/maps/search/?api=1&query=Kai+Whakapai+Cafe+Wanaka'},d:{name:'Flora Hong Kong Cuisine & Bar（皇后鎮港式）',h:'11:00–22:00（Google 資料）',link:'https://www.google.com/maps/search/?api=1&query=Flora+Hong+Kong+Cuisine+Queenstown',ag:true}},
  spots:[
    {name:'Wānaka Lavender Farm薰衣草園',wiki:'Wanaka',link:'https://www.google.com/maps/search/?api=1&query=Wanaka+Lavender+Farm&query_place_id=ChIJvfb5MchO1akRdsieOg01VH8',intro:'免預約，現場walk-in即可入場。佔地廣闊的私人農場，成排薰衣草田背倚南阿爾卑斯山脈，還有動物、迷宮與蜂蜜試吃。',drive:'皇后鎮出發約1hr',stay:'約1.5hr',hours:'10:00–17:00'},
    {name:'That Wanaka Tree',wiki:'That_Wanaka_Tree',link:'https://www.google.com/maps/search/?api=1&query=That+Wanaka+Tree',intro:'孤獨佇立湖中的柳樹，是紐西蘭最著名的拍照地標之一。',drive:'瓦納卡鎮上5min',stay:'約20min',hours:'全天'},
@@ -475,17 +482,17 @@ const DAYS = [
  note:'路線二選一：Crown Range Road約1hr（彎多路窄，九曲十三彎下坡建議15–25km/h，可順訪Cardrona Hotel與Bra Fence）；或走6號國道經Cromwell約1.5hr，較安全。可順道逛Arrowtown（約30min）。薰衣草園門票NZD18/人。車輛12/23已取得，出發前請確認保險範圍、油量與導航設定；旅行社確認薰衣草園12/25公休，12/27為開放日，花期視當年花況而定。',
  deepTip:''},
 
-{id:6,dayPhoto:{k:'route',cap:'沿途：Cromwell 水果攤與 Twizel 鮭魚場Café'},date:'12/28(一)',region:'皇后鎮 → Tekapo',title:'自駕上路，前往湖畔星空小鎮',level:'easy',coord:[-44.006,170.479],
+{id:6,dayPhoto:{k:'route',cap:'沿途：Cromwell 午餐與 Twizel 超市補給'},date:'12/28(一)',region:'皇后鎮 → Tekapo',title:'自駕上路，前往湖畔星空小鎮',level:'easy',coord:[-44.006,170.479],
  hotel:{name:'Nordic Escape - Lake Tekapo（入住）',link:'https://maps.app.goo.gl/T3kJURPxvA2f3KaBA?g_st=ic',note:'41b D\'Archiac Drive, Lake Tekapo；2房1衛，連住2晚｜已確認，旅行社稍後補 check-in 資料'},
  book:[
   ['觀星','變色龍中文觀星 22:45 開始（約90min）｜確認碼 #RR2UUSF｜4人｜70 Andrew Don Drive（路段為碎石路，夜間開車請慢行）'],
-  ['沿途推薦','AJ Hackett Kawarau Bungy Centre → Cromwell 水果攤（櫻桃季）→ Twizel High Country Salmon（鮭魚場Café）→ Tekapo，不到1hr'],
+  ['沿途推薦','AJ Hackett Kawarau Bungy Centre → Cromwell（The Stoaker Room 午餐、水果攤）→ Twizel（超市補給）→ Tekapo，全程純開車約3.5–4小時'],
   ['Check-in','住宿已確認；旅行社稍後補 check-in 資料，收到後請記在當日筆記。','warn'],
  ],
  tips:['Tekapo 住宿有廚房，沿途 Cromwell 水果攤、Twizel 超市可採買：入住前先買好 12/29、12/30 兩天早餐＋12/29 冰川健行前的輕食','🌌 22:45 變色龍觀星（約90分鐘）：羽絨外套、毛帽、手套、圍巾、保暖長褲、暖暖包、保暖襪（夜間氣溫低，湖邊風大）','集合點 70 Andrew Don Drive 為碎石路，夜間慢行；帶手電筒（紅光為佳）','日間防曬、太陽眼鏡；回程路上注意野生動物'],
- meals:{b:{name:'退房前自備早餐，並採買路上午餐',prep:true},l:{name:'Twizel High Country Salmon（鮭魚場Café）',link:'https://www.google.com/maps/search/?api=1&query=High+Country+Salmon+Twizel',ag:true},d:{name:'Kohan 日本料理（Tekapo，22:45觀星前先吃）',why:'Tekapo 少見的日式料理店，米飯與熟悉口味，適合觀星前先吃飽、暖身。',link:'https://www.google.com/maps/search/?api=1&query=Kohan+Japanese+Restaurant+Lake+Tekapo'}},
+ meals:{b:{name:'退房前自備早餐',prep:true},l:{name:'The Stoaker Room（Cromwell 柴燒餐廳）',link:'https://www.google.com/maps/search/?api=1&query=The+Stoaker+Room+Cromwell',me:true,h:'每日 12:00–21:00（廚房 12:00 起，最後點餐約 19:30；第三方資料）',why:'180 State Highway 8B；木柴慢烤牛排、肋排、鮭魚。可電話訂位 03 445 4841。'},d:{name:'Kohan 日本料理（Tekapo，22:45觀星前先吃）',h:'未查到（電話 03 680 6688；位在 Blue Lake Eatery & Bar 後方）',why:'Tekapo 少見的日式料理店，米飯與熟悉口味，適合觀星前先吃飽、暖身。',link:'https://www.google.com/maps/search/?api=1&query=Kohan+Japanese+Restaurant+Lake+Tekapo'}},
  spots:[
-   {name:'Lake Pukaki觀景點',link:'https://www.google.com/maps/search/?api=1&query=Lake+Pukaki+Viewpoint',intro:'冰河融水造就的土耳其藍湖泊，遠方正對紐西蘭最高峰Aoraki/Mt Cook，是沿途必停的經典觀景點。',drive:'皇后鎮出發約3hr',stay:'約20min',hours:'全天'},
+   {name:'Lake Pukaki觀景點',link:'https://www.google.com/maps/search/?api=1&query=Lake+Pukaki+Viewpoint',intro:'冰河融水造就的土耳其藍湖泊，遠方正對紐西蘭最高峰Aoraki/Mt Cook，是經典觀景點（12/28 下午通常來不及，建議 12/29 去庫克山途中停）。',drive:'皇后鎮出發約3hr',stay:'約20min',hours:'全天'},
    {name:'好牧羊人教堂 · Tekapo',photo:'church',link:'https://www.google.com/maps/search/?api=1&query=Church+of+the+Good+Shepherd&query_place_id=ChIJfel69GF1K20RAsz_Rtcyivg',intro:'抵達Tekapo後入住，傍晚湖畔一座小巧石造教堂，是南島最具代表性的畫面之一。',drive:'續行約40min即抵達',stay:'約20min',hours:'09:00–17:00'},
    {name:'變色龍中文觀星團（4人）',photo:'stars',link:'https://www.google.com/maps/search/?api=1&query=Tekapo+stargazing+tour',intro:'22:45場次，中文導覽觀星團，Tekapo是國際暗空保護區，晴朗夜晚可看到滿天星斗與銀河。',drive:'Tekapo鎮上集合',stay:'約1.5–2hr',hours:'22:45出發'},
  ],
@@ -501,8 +508,8 @@ const DAYS = [
   ['地點','Mount Cook Airport, Mount Cook Road（Tekapo出發約1.5hr，請預留 09:45 前出發）'],
   ['午餐','午間可在 Hermitage 或當地Café（行程後）'],
  ],
- tips:['📌 11:45 Tasman Glacier Heli-hike（約3hr），Tekapo 出發約1.5hr，建議 09:45 前出發','穿著：保暖分層（排汗內層＋保暖中層＋防風防水外層）、手套、毛帽、厚襪；太陽眼鏡（冰川反光強）必備','冰爪／靴等裝備請向業者或 Roxie 確認是否提供，行前再次確認','自備早餐與水，行程後可在 Hermitage 補餐'],
- meals:{b:{name:'自備早餐（約09:45前出發）',prep:true},l:{name:'Hermitage／Mt Cook 當地Café（健行後）',why:'Mt Cook 村內的飯店餐廳與咖啡館，離冰川健行集合點最近，結束後可直接用餐。',link:'https://www.google.com/maps/search/?api=1&query=Hermitage+Hotel+Mount+Cook'},d:{name:'Tekapo鎮上晚餐（Reflections 或自煮）',why:'湖畔景觀咖啡餐廳，邊吃邊看 Tekapo 湖；也可用 Nordic Escape 的廚房自煮。',link:'https://www.google.com/maps/search/?api=1&query=Reflections+Restaurant+Lake+Tekapo'}},
+ tips:['📌 11:45 Tasman Glacier Heli-hike（約3hr），Tekapo 出發約1.5hr，建議 09:45 前出發','穿著：保暖分層（排汗內層＋保暖中層＋防風防水外層）、手套、毛帽、厚襪；太陽眼鏡（冰川反光強）必備','冰爪／靴等裝備請向業者或 Roxie 確認是否提供，行前再次確認','自備早餐，行程後可在 Hermitage 補餐'],
+ meals:{b:{name:'自備早餐（約09:45前出發）',prep:true},l:{name:'Mt Cook 村午餐（健行後，坐下用餐 1–1.5 小時）：Old Mountaineers’ Café 或 Hermitage 餐廳',h:'Old Mountaineers’ Café：營業時間未查到，請用地圖確認；Hermitage Sir Edmund Hillary Café 10:00–16:00（點餐約到 15:30），45 分鐘用不完，只適合輕食',why:'健行約 14:45 結束，15:15 開始吃，吃到約 16:15 再開車回 Tekapo。Hermitage 咖啡廳 16:00 關門，無法坐滿 1 小時，所以優先找 Old Mountaineers’ Café（Mt Cook 村內）；兩邊營業時間都請出發前再確認，不行就先吃輕食、晚餐在 Tekapo 好好吃。',link:'https://www.google.com/maps/search/?api=1&query=Old+Mountaineers+Cafe+Mount+Cook+Village'},d:{name:'Tekapo鎮上晚餐（Reflections 或自煮）',h:'Reflections 未查到，請用地圖確認',why:'湖畔景觀咖啡餐廳，邊吃邊看 Tekapo 湖；也可用 Nordic Escape 的廚房自煮。',link:'https://www.google.com/maps/search/?api=1&query=Reflections+Restaurant+Lake+Tekapo'}},
  spots:[
    {name:'Tasman Heli Hike 冰河直升機健行（4人）',photo:'heli',link:'https://www.google.com/maps/search/?api=1&query=Tasman+Glacier+Heli+Hike+Mt+Cook',intro:'11:45場次。搭直升機飛越Tasman Glacier，降落冰河上進行專業嚮導帶領的冰河健行，近距離走在紐西蘭最大冰河上，是比自行健行更深入的冰河體驗。',drive:'Tekapo出發約1.5hr（旅行社建議 09:45 前出發）',stay:'活動本身約3hr（含直升機）',hours:'11:45出發（依天候調整）'},
    {name:'Hooker Valley Track（備選/延伸）',link:'https://www.google.com/maps/search/?api=1&query=Hooker+Valley+Track',intro:'若Heli Hike前後仍有時間，可加走Hooker Valley Track起點段，沿途吊橋眺望冰河溪谷，不必走完全程。',drive:'Mt Cook村內出發',stay:'視剩餘時間彈性安排',hours:'全天（依日照）'},
@@ -513,15 +520,15 @@ const DAYS = [
 
 {id:8,date:'12/30(三)',region:'Tekapo → 基督城',title:'告別南阿爾卑斯，回到花園城市',level:'easy',coord:[-43.5321,172.6362],
  hotel:{name:'Southwark Hotel & Apartments（入住）',link:'https://www.google.com/maps/search/?api=1&query=Southwark+Hotel+%26+Apartments+Christchurch',note:'25 Southwark Street, Christchurch 8011｜Executive 2房2衛｜不含停車費，需另付'},
- book:[['沿途推薦','Tekapo 好牧羊人教堂／Mt John（停車NZD14）→ Fairlie Bakehouse（三文魚派、豬腩蘋果醬派）→ Geraldine Barker\'s Foodstore → Ashburton Farmers Corner（羊駝）；預計中午抵達基督城（車程約3.5hr）']],
+ book:[['沿途推薦','Tekapo 好牧羊人教堂／Mt John（停車NZD14）→ Fairlie Bakehouse（三文魚派、豬腩蘋果醬派）→ Geraldine Barker\'s Foodstore → Ashburton Farmers Corner（羊駝）；旅行社原預計中午抵達基督城（車程約3.5hr）；我們改成 11:00 出發、沿途停靠，約 16:15 抵達']],
  tips:['長途自駕約3.5hr：出發前加油、備水與零食，沿途 Fairlie／Geraldine／Ashburton 可休息用餐','Mt John 停車NZD14（現金或信用卡）','穿著：防曬帽、太陽眼鏡，薄外套','Southwark 酒店停車另計費用，入住時先問清楚'],
- meals:{b:{name:'退房前自備早餐',prep:true},l:{name:'Fairlie Bakehouse（三文魚派、豬腩蘋果醬派）',link:'https://www.google.com/maps/search/?api=1&query=Fairlie+Bakehouse',ag:true},d:{name:'Riverside Market（基督城）',why:'基督城市中心的室內美食市集，攤位多、選擇多，4人各吃各的也方便。',link:'https://www.google.com/maps/search/?api=1&query=Riverside+Market+Christchurch'}},
+ meals:{b:{name:'退房前自備早餐',prep:true},l:{name:'Fairlie Bakehouse（三文魚派、豬腩蘋果醬派）',h:'06:00–16:30（12/30 營業；12/25、12/26 休息）；74 Main St, Fairlie',link:'https://www.google.com/maps/search/?api=1&query=Fairlie+Bakehouse',ag:true},d:{name:'Riverside Market（基督城）',h:'週三 07:30–20:00（第三方資料）；96 Oxford Terrace',why:'基督城市中心的室內美食市集，攤位多、選擇多，4人各吃各的也方便。',link:'https://www.google.com/maps/search/?api=1&query=Riverside+Market+Christchurch'}},
  spots:[
    {name:'Christchurch Botanic Gardens',wiki:'Christchurch_Botanic_Gardens',link:'https://www.google.com/maps/search/?api=1&query=Christchurch+Botanic+Gardens&query_place_id=ChIJNfFGGdscMm0RRsX9sIs5Dlg',intro:'雅芳河畔綿延的英式花園，玫瑰園與百年老樹交織，適合抵達後散步舒展。',drive:'Tekapo出發約3hr',stay:'約1.5hr',hours:'07:00–20:30'},
    {name:'Cardboard Cathedral紙教堂',wiki:'Transitional_Cathedral',link:'https://www.google.com/maps/search/?api=1&query=Cardboard+Cathedral+Christchurch',intro:'地震後以紙管建成的臨時大教堂，是基督城重生的象徵地標。',drive:'市中心5min',stay:'約30min',hours:'09:00–17:00'},
  ],
  tags:{eat:['Riverside Market'],play:['植物園','紙教堂'],buy:[]},
- note:'今晚入住基督城，明天上午還車，自駕行程即將結束。',
+ note:'今晚入住基督城，明早約 06:30 就要出發還車並前往機場，自駕行程即將結束。',
  deepTip:''},
 
 {id:9,date:'12/31(四)',region:'基督城 ⇄ 奧克蘭',title:'還車，飛向跨年夜',level:'mid',coord:[-36.8485,174.7633],
@@ -534,7 +541,7 @@ const DAYS = [
  ],
  flight:{route:'基督城 CHC → 奧克蘭 AKL',no:'NZ0548',dep:'09:00（國內線，請提前1hr到機場）',arr:'10:25（Domestic Terminal）',dur:'1h25m',cls:'經濟艙'},
  tips:['📌 NZ548 09:00起飛：提早1hr到基督城機場（約08:00），還車前加滿油','10:25 抵達後 Door 4 搭 Super Shuttle（4人已訂）','跨年夜：港邊人潮多，注意隨身財物（奧克蘭治安較差）；帶薄外套','晚餐／煙火觀景位須提前訂位'],
- meals:{b:{name:'自備早餐，或機場簡餐（08:00前報到）',prep:true},l:{name:'Commercial Bay 美食廣場',link:'https://www.google.com/maps/search/?api=1&query=Commercial+Bay+Auckland+Food+Court',ag:true},d:{name:'Tony’s Lord Nelson（西式扒房，跨年夜務必訂位）',link:'https://www.google.com/maps/search/?api=1&query=Tonys+Lord+Nelson+Restaurant+Auckland',ag:true}},
+ meals:{b:{name:'自備早餐，或機場簡餐（08:00前報到）',prep:true},l:{name:'Commercial Bay 美食廣場',h:'沒查到，請看 commercialbay.co.nz/visit（7 Queen St，2 樓 Harbour Eats）',link:'https://www.google.com/maps/search/?api=1&query=Commercial+Bay+Auckland+Food+Court',ag:true},d:{name:'Tony’s Lord Nelson（西式扒房，跨年夜務必訂位）',h:'每日 17:00–21:00；37 Victoria St',link:'https://www.google.com/maps/search/?api=1&query=Tonys+Lord+Nelson+Restaurant+Auckland',ag:true}},
  spots:[
    {name:'Sky Tower天空塔',photo:'sky',link:'https://www.google.com/maps/search/?api=1&query=Sky+Tower+Auckland&query_place_id=ChIJJdxLbfBHDW0Rh5OtgMO10QI',intro:'南半球最高建築之一，跨年夜煙火自塔身綻放，是這趟旅程最盛大的句點之一。',drive:'市區內',stay:'約2hr',hours:'09:30–20:00（跨年夜延長）'},
    {name:'Viaduct Harbour港邊',link:'https://www.google.com/maps/search/?api=1&query=Viaduct+Harbour+Auckland',intro:'港邊聚集人潮倒數跨年，氣氛熱烈，也是欣賞Sky Tower煙火的絕佳角度。',drive:'市區內步行',stay:'約2hr',hours:'全天'},
@@ -543,30 +550,32 @@ const DAYS = [
  note:'航班09:00起飛，需更早辦理租車還車（記得加滿油）與機場報到，建議抓早上6點多出發前往機場；10:25抵達奧克蘭後時間充裕，可先回飯店放行李、市區午餐，悠閒準備跨年夜。觀景台門票須提前數月預訂，或改到港邊卡位看煙火。',
  deepTip:''},
 
-{id:10,date:'01/01(四)',region:'奧克蘭',title:'元旦，自由日',level:'easy',coord:[-36.8485,174.7633],
+{id:10,date:'01/01(五)',region:'奧克蘭 → 哈比屯',title:'元旦，走進夏爾（小團下午出發）',level:'mid',coord:[-36.8485,174.7633],
  hotel:{name:'Quest on Hobson',link:'https://www.google.com/maps/search/?api=1&query=Quest+on+Hobson+Auckland',note:'連住中（第2晚）'},
- tips:['自由日：渡輪行程帶防風外套、防曬、太陽眼鏡','酒莊小酌：已還車，不必擔心酒駕，但需注意回程渡輪班次','元旦部分店家公休，出發前先確認'],
- meals:{b:{name:'自備早餐（Quest 公寓有廚房）',prep:true},l:{name:'Auckland Fish Market',why:'奧克蘭 Wynyard Quarter 的海鮮市集，可買生鮮也有現做海鮮餐點，適合元旦午餐。',link:'https://www.google.com/maps/search/?api=1&query=Auckland+Fish+Market'},d:{name:'Kureta 鐵板燒（元旦先確認營業）',link:'https://www.google.com/maps/search/?api=1&query=Kureta+Auckland',ag:true}},
- spots:[
-   {name:'懷希基島 Waiheke Island',wiki:'Waiheke_Island',link:'https://www.google.com/maps/search/?api=1&query=Waiheke+Island',intro:'奧克蘭外海的酒莊之島，搭渡輪約40分即達，葡萄園與海灘步調悠閒。',drive:'渡輪碼頭步行可達',stay:'半日以上',hours:'渡輪班次依時刻表'},
-   {name:'Devonport德文波特',wiki:'Devonport,_New_Zealand',link:'https://www.google.com/maps/search/?api=1&query=Devonport+Auckland',intro:'渡輪對岸的悠閒小鎮，維多利亞式老屋與海灘，適合輕鬆散步。',drive:'渡輪約12min',stay:'約2hr',hours:'全天'},
+ tips:['小團 13:30 在奧克蘭市中心接待，集合地點待確認；不含午餐，出發前先吃好','約 20:30 才返回奧克蘭，請備小零食','穿著：舒適步行鞋（草地可能泥濘）、薄外套＋雨衣、防曬、帽子','行動電源','元旦部分店家公休，午餐與晚餐先確認營業'],
+ meals:{b:{name:'自備早餐（Quest 公寓有廚房）',prep:true},l:{name:'Auckland Fish Market（13:00 前吃完，小團不含午餐）',h:'1/1（週五）海鮮餐廳 11:00–19:00；魚店 08:00–18:00；12/25 休，元旦假日時間未確認；22 Jellicoe St',why:'奧克蘭 Wynyard Quarter 的海鮮市集，可買生鮮也有現做海鮮餐點。元旦營業未確認，不行就在市中心找一間，用餐請抓 1–1.5 小時。',link:'https://www.google.com/maps/search/?api=1&query=Auckland+Fish+Market'},d:{name:'返回後簡單晚餐（約 20:30 才回到市區，元旦多數店可能已關）',h:'Giapo 每日 12:30–22:30（12 Gore St；元旦未確認）',why:'先備好簡單食物或用 Quest 廚房煮；Giapo 冰淇淋可當點心。',link:'https://www.google.com/maps/search/?api=1&query=Giapo+Auckland'}},
+ spots:[{name:'Hobbiton Movie Set（4人，小團）',photo:'hobbiton',link:'https://www.google.com/maps/search/?api=1&query=Hobbiton+Movie+Set&query_place_id=ChIJd0roN2KrbW0RpiH1qNZ8_yQ',intro:'13:30 市中心接待，魔戒與哈比人系列實景拍攝地，44座霍比特洞穴散落草原丘陵間，導覽通常在綠龍客棧喝一杯。',drive:'奧克蘭出發約2hr',stay:'導覽約2hr（流程待旅行社更新）',hours:'13:30接待，約20:30送返'}],
+ tags:{eat:['Auckland Fish Market',{name:'綠龍客棧',link:'https://www.google.com/maps/search/?api=1&query=Green+Dragon+Inn+Hobbiton'}],play:['Hobbiton導覽'],buy:['Hobbiton限定紀念品（僅現場販售）']},
+ note:'1/1 小團 13:30 市中心接待、約 20:30 送返、不含午餐；集合地點待確認，旅行社後續會更新流程。元旦部分店家公休，建議先確認。',
+ book:[
+  ['集合','奧克蘭市中心，13:30（地點待確認）'],
+  ['訂位','紐西蘭小眾旅遊（Johnny）｜小團｜奧克蘭－Hobbiton－奧克蘭｜4位｜不含午餐'],
+  ['返回','約 20:30 送返奧克蘭'],
+  ['狀態','集合地點待確認，旅行社後續會更新流程','warn'],
  ],
- tags:{eat:['Auckland Fish Market'],play:['Waiheke酒莊','Devonport'],buy:['紐西蘭酒莊酒款']},
- note:'元旦當天部分店家公休，建議先確認。',
  deepTip:''},
 
-{id:11,date:'01/02(五)',region:'哈比屯',title:'走進夏爾，霍比特人的家',level:'easy',coord:[-37.8092,175.7738],
+{id:11,date:'01/02(六)',region:'奧克蘭',title:'最後一晚，拍照・購物・下午茶',level:'easy',coord:[-36.8485,174.7633],
  hotel:{name:'Quest on Hobson（最後一晚，明早退房）',link:'https://www.google.com/maps/search/?api=1&query=Quest+on+Hobson+Auckland',note:'連住第3晚，明天退房返程'},
- tips:['📌 Sky City Bus Terminal（102 Hobson St）07:00前集合，07:15 發車，約15:45返回','穿著：舒適步行鞋（草地可能泥濘）、薄外套＋雨衣、防曬、帽子','自備水瓶、行動電源；午餐含自助餐','Gray Line 預約目前確認中，出發前再向 Roxie 核對'],
- meals:{b:{name:'06:30前自備早餐',prep:true},l:{name:'Hobbiton 行程含自助午餐',inc:true},d:{name:'Trivet 或 Giapo 冰淇淋（返回市區）',link:'https://www.google.com/maps/search/?api=1&query=Trivet+Restaurant+Auckland',ag:true}},
- spots:[{name:'Hobbiton Movie Set（4人）',photo:'hobbiton',link:'https://www.google.com/maps/search/?api=1&query=Hobbiton+Movie+Set&query_place_id=ChIJd0roN2KrbW0RpiH1qNZ8_yQ',intro:'07:15發車（旅行社請提早15分鐘到），魔戒與哈比人系列實景拍攝地，44座霍比特洞穴散落草原丘陵間，導覽最後在綠龍客棧喝一杯。',drive:'奧克蘭出發約2hr',stay:'導覽約2hr',hours:'07:15發車（07:00前集合）'}],
- tags:{eat:[{name:'綠龍客棧',link:'https://www.google.com/maps/search/?api=1&query=Green+Dragon+Inn+Hobbiton'}],play:['Hobbiton導覽'],buy:['Hobbiton限定紀念品（僅現場販售）']},
- note:'全程含午餐自助餐，約15:45返回。',
- book:[
-  ['集合','Sky City Bus Terminal，102 Hobson Street，07:00前到（07:15發車）'],
-  ['訂位','Gray Line #19D0762｜4位｜含自助午餐'],
-  ['狀態','Gray Line 目前確認中（單據顯示「Booked – yet to be Confirmed」，日期欄位寫 27 Jan 2027、下車點 JW Marriott，與本行程不符）；確認前請勿當作最終時間，出發前再向 Roxie 核對','warn'],
+ tips:['Devonport 與 Sky Tower：帶防風外套、防曬、太陽眼鏡','下午茶與晚餐建議先訂位','明早 Siyi 07:00、Gina 09:20、Grace 與 Zechen 12:50 出發，今晚把行李整理好','渡輪請先查回程班次，避免耽誤下午茶'],
+ meals:{b:{name:'自備早餐（Quest 公寓有廚房）',prep:true},l:{name:'Devonport 鎮上咖啡館或餐廳（現場挑一間，用餐抓 1–2 小時）',why:'渡輪碼頭附近有許多咖啡館與餐廳，現場看菜單決定。'},d:{name:'Kureta 鐵板燒或 Trivet（擇一，建議先訂位）',h:'Kureta：週五 12:00–13:00、17:00–23:00；週一、週日休（第三方存檔頁，週六未確認）；Trivet 未查到',why:'最後一晚好好吃一頓；兩間 1/2 營業都未確認，請先訂位。',link:'https://www.google.com/maps/search/?api=1&query=Kureta+Auckland',ag:true}},
+ spots:[
+   {name:'Devonport德文波特',wiki:'Devonport,_New_Zealand',link:'https://www.google.com/maps/search/?api=1&query=Devonport+Auckland',intro:'渡輪對岸的悠閒小鎮，登 Mt Victoria（Takarunga）可同框看市景、港灣與島嶼。',drive:'渡輪約12min',stay:'約3–4hr（含午餐）',hours:'全天'},
+   {name:'Queen St／Britomart 購物',link:'https://www.google.com/maps/search/?api=1&query=Britomart+Auckland',intro:'Queen St 靠港口端與拱廊集中紀念品店，Britomart 有古建築與巷弄小店。',drive:'市區步行',stay:'約1hr',hours:'週六營業時間先看地圖'},
+   {name:'天空塔 Sky Tower',link:'https://www.google.com/maps/search/?api=1&query=Sky+Tower+Auckland',intro:'奧克蘭地標，觀景台看夜景，離住處步行約5分鐘（預估）。',drive:'步行約5min',stay:'約1hr',hours:'未查到，請看官網'},
  ],
+ tags:{eat:['Kureta 鐵板燒'],play:['Devonport','Sky Tower'],buy:['Queen St 伴手禮']},
+ note:'Hobbiton 已改到 1/1，這天改成悠閒日：早上拍照、下午逛街與下午茶、晚上好好吃一頓與 Sky Tower 夜景。',
  deepTip:''},
 
 {id:12,date:'01/03(日)',region:'奧克蘭 → 台北',title:'返程',level:'easy',coord:[-36.8485,174.7633],
@@ -713,7 +722,7 @@ function renderDashboard(){
       <select id="dxTo" onchange="DX.to=this.value;dxCalc()" style="${selSt}">${opt(DX.to)}</select></div>
       <div style="margin-top:.45rem;font-size:1.1rem;font-weight:500" id="dxOut"></div><div class="lbl" id="dxRate"></div></div>
   `;
-  dxCalc();
+  dxCalc(); updateAurora();
   if(!window._dashWxFetched || window._dashWxDay!==d.id){
     window._dashWxFetched=true; window._dashWxDay=d.id;
     fetch(`https://api.open-meteo.com/v1/forecast?latitude=${d.coord[0]}&longitude=${d.coord[1]}&current_weather=true`).then(r=>r.json()).then(j=>{
@@ -746,8 +755,9 @@ function tagItemHtml(t, cls){
 function tagListHtml(list, cls){ return (list||[]).map(t=>tagItemHtml(t,cls)).join(''); }
 function mealName(m){ if(!m) return '—'; if(typeof m==='string') return m;
   const nm = m.link ? `<a href="${m.link}" target="_blank" style="border-bottom:1px solid var(--gold)">${m.name}</a>` : m.name;
-  const badge = m.gr?'<span class="mb mb-gr">Grace 推薦</span>':m.ag?'<span class="mb mb-ag">旅行社推薦</span>':m.prep?'<span class="mb mb-prep">🛒 自備</span>':m.inc?'<span class="mb mb-inc">行程已含</span>':'<span class="mb mb-own">AI推薦</span>';
-  return nm+'<br>'+badge+(m.why?`<div class="why">${m.why}</div>`:''); }
+  const hrs = m.h?'<div class="hrs">🕒 營業：'+m.h+'</div>':'';
+  const badge = m.pend?'<span class="mb">待決定</span>':m.me?'<span class="mb mb-me">自行安排</span>':m.gr?'<span class="mb mb-gr">Grace 推薦</span>':m.ag?'<span class="mb mb-ag">旅行社推薦</span>':m.prep?'<span class="mb mb-prep">🛒 自備</span>':m.inc?'<span class="mb mb-inc">行程已含</span>':'<span class="mb mb-own">AI推薦</span>';
+  return nm+'<br>'+badge+hrs+(m.why?`<div class="why">${m.why}</div>`:''); }
 function flightCardHtml(f){
   return `<div class="flight-card"><div class="fl-route">✈️ ${f.route}${f.who?`<span class="fl-who">${f.who}</span>`:''}</div>
     <div class="fl-detail"><span><b>航班</b> ${f.no}</span><span><b>出發</b> ${f.dep}</span><span><b>抵達</b> ${f.arr}</span><span><b>飛行時間</b> ${f.dur}</span><span><b>艙等</b> ${f.cls}</span></div></div>`;
@@ -771,7 +781,7 @@ function renderDays(){
           <div class="day-places">📍 ${PLACES[d.id]||d.region}</div>
           <div class="day-title-row"><span class="day-title">${d.title}</span></div>
         </div>
-        <div class="day-chips"><span class="level-badge level-${d.level}">${LEVEL_LABEL[d.level]}</span><a class="weather-chip" id="wx-${d.id}" href="${wxUrl(d)}" target="_blank" rel="noopener">⏳ 讀取天氣中…</a><span class="weather-chip">🌅 ${sunOf(d).rise}　🌇 ${sunOf(d).set}</span>${hotelChip}${bookChip}${spotChip}</div>
+        <div class="day-chips"><span class="level-badge level-${d.level}">${LEVEL_LABEL[d.level]}</span><a class="weather-chip" id="wx-${d.id}" href="${wxUrl(d)}" target="_blank" rel="noopener">⏳ 讀取天氣中…</a><span class="weather-chip">🌅 ${sunOf(d).rise}　🌇 ${sunOf(d).set}</span><span id="au-${d.id}" style="display:none"></span>${hotelChip}${bookChip}${spotChip}</div>
       </div><!--PANELS-->`;
     html += dayTimelineHtml(d);
     if(d.flight) html += flightCardHtml(d.flight);
@@ -781,7 +791,7 @@ function renderDays(){
     if(d.pickups) bookHtml += `<div class="book-card"><div class="b-title">🚐 回程機場接送（Super Shuttle，車費已付｜共3趟、4人）</div><div style="overflow-x:auto"><table class="pick-table"><tr><th>旅客</th><th>航班</th><th>起飛</th><th>飯店上車</th><th>預計抵機場</th><th>人數</th><th>聯絡電話</th><th>Task</th></tr>${d.pickups.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div><div class="b-row" style="margin-top:.5rem"><div class="b-v">上車地點：Quest on Hobson（127 Hobson St）｜預約編號 RES# 9990688。最早一趟 07:00，請前一晚先整理好行李並確認早餐/退房。</div></div></div>`;
     let hotelHtml=''; if(d.hotel) hotelHtml = `<div class="hotel-card"><span class="h-icon">🏨</span><div class="h-body"><div class="h-name"><a href="${d.hotel.link}" target="_blank">${d.hotel.name}</a></div><div class="h-note">${brk(d.hotel.note||'')}</div></div></div>`;
     if(d.dayPhoto&&PHOTOS[d.dayPhoto.k]) html += `<div class="spot-photo strip" style="margin-bottom:.8rem">${PHOTOS[d.dayPhoto.k].map(u=>`<img src="${u}" alt="">`).join('')}<small>${d.dayPhoto.cap}（照片來源：旅行社行程檔案）</small></div>`;
-    if(d.tips) html += `<div class="tips-card"><div class="b-title" style="color:var(--lake)">🎒 今日提醒（服裝・裝備・攜帶）</div><ul>${d.tips.map(t=>`<li>${t}</li>`).join('')}</ul><div style="font-size:.7rem;color:var(--ink-soft);margin-top:.4rem">天氣請看右上角即時天氣；餐點標籤：綠＝旅行社推薦、紅＝AI推薦（非旅行社安排，可自由更換）、黃＝自備食材、紫＝Grace 推薦。</div></div>`;
+    if(d.tips) html += `<div class="tips-card"><div class="b-title" style="color:var(--lake)">🎒 今日提醒（服裝・裝備・攜帶）</div><ul>${d.tips.map(t=>`<li>${t}</li>`).join('')}</ul><div style="font-size:.7rem;color:var(--ink-soft);margin-top:.4rem">天氣請看右上角即時天氣；餐點標籤：綠＝旅行社推薦、紅＝AI推薦（非旅行社安排，可自由更換）、黃＝自備食材、紫＝自行安排。</div></div>`;
     let spotsHtml='';
     (d.spots||[]).forEach((s,i)=>{
       const essential = i===0;
@@ -801,6 +811,43 @@ function renderDays(){
     sec.innerHTML = html;
     wrap.appendChild(sec);
   });
+}
+
+/* =================== AURORA (NOAA SWPC Kp forecast) =================== */
+const AU_URL='https://www.swpc.noaa.gov/products/aurora-dashboard-experimental';
+let AURKP=null; // {'YYYY-MM-DD': maxKp for local night}
+function auThr(lat){ return lat<-44?[4,5,6]:(lat<-43?[5,6,7]:[7,8,9]); }
+function auFor(d){
+  if(!AURKP) return null;
+  const x=SUNDATE[d.id]; const key=x[0]+'-'+String(x[1]).padStart(2,'0')+'-'+String(x[2]).padStart(2,'0');
+  const kp=AURKP[key]; if(kp==null) return null;
+  const t=auThr(d.coord[0]); const lvl=kp>=t[2]?3:kp>=t[1]?2:kp>=t[0]?1:0;
+  return {kp,lvl,key};
+}
+const AU_TXT=['極光機率低','有機會（低空、需運氣）','值得外出看','機率高，務必外出'];
+function updateAurora(){
+  if(!AURKP) return;
+  const hits=[];
+  DAYS.forEach(d=>{
+    const el=document.getElementById('au-'+d.id); const a=auFor(d);
+    if(el){ if(a&&a.lvl>=1){ el.className='weather-chip au-chip'+(a.lvl>=2?' au-hi':''); el.style.display=''; el.textContent='🌌 極光 Kp '+a.kp.toFixed(1)+'｜'+AU_TXT[a.lvl]; el.title='NOAA 預報（夜間約 22:00–04:00），僅供參考，仍受雲量影響'; } else { el.style.display='none'; } }
+    if(a&&a.lvl>=1) hits.push({d,a});
+  });
+  const b=document.getElementById('auroraBanner');
+  if(b) b.innerHTML = hits.length ? hits.map(h=>`<div class="au-banner">🌌 <b>極光提醒：DAY ${h.d.id}（${h.d.date.split('–').pop()}）晚上</b>　NOAA 預報 Kp ${h.a.kp.toFixed(1)}，${AU_TXT[h.a.lvl]}。請看南方地平線、遠離燈光；仍受雲量影響。<a href="${AU_URL}" target="_blank" rel="noopener">看即時預報 ↗</a></div>`).join('') : '';
+}
+function loadAurora(){
+  fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json').then(r=>r.json()).then(j=>{
+    const rows=Array.isArray(j)?j:[]; const m={};
+    rows.forEach((r,i)=>{
+      let t,kp; if(Array.isArray(r)){ if(i===0&&isNaN(parseFloat(r[1]))) return; t=r[0]; kp=parseFloat(r[1]); } else { t=r.time_tag; kp=parseFloat(r.kp); }
+      if(!t||isNaN(kp)) return; const dt=new Date(String(t).replace(' ','T').replace(/Z?$/,'Z')); if(isNaN(dt)) return;
+      const h=dt.getUTCHours(); if(h!==9&&h!==12) return; // UTC 09:00–15:00 = NZ 22:00–04:00
+      const key=dt.getUTCFullYear()+'-'+String(dt.getUTCMonth()+1).padStart(2,'0')+'-'+String(dt.getUTCDate()).padStart(2,'0');
+      m[key]=Math.max(m[key]||0,kp);
+    });
+    AURKP=m; window._auFail=false; updateAurora();
+  }).catch(()=>{ window._auFail=true; AURKP=undefined; updateAurora(); });
 }
 function loadWeather(){
   DAYS.forEach(d=>{
@@ -882,9 +929,11 @@ const SUPERMARKETS=[
 ];
 const MUSTS=[
  {t:'🍫 必吃零食',items:['Whittaker’s 巧克力（Peanut Slab、Creamy Milk）','Pineapple Lumps 鳳梨軟糖','Griffin’s Mallowpuffs／Gingernuts 餅乾','Cookie Time 大餅乾（旅行社名單推薦）','Bluebird 洋芋片','Hokey Pokey 蜂巢焦糖冰淇淋（Tip Top）','Anzac Biscuit 燕麥椰子餅']},
- {t:'🥤 必喝飲料',items:['L&P（Lemon & Paeroa）檸檬汽水','Flat White 咖啡','Patagonia 熱可可（皇后鎮）','Central Otago Pinot Noir 黑皮諾（奧塔哥產區）','Giapo／Mrs Ferg 冰淇淋']},
+ {t:'🥤 必喝飲料',items:['L&P（Lemon & Paeroa）檸檬汽水','Flat White 咖啡','Patagonia 熱可可（皇后鎮）','Central Otago Pinot Noir 黑皮諾（奧塔哥產區）','Giapo／Mrs Ferg 冰淇淋','Feijoa 費約果汁、Kombucha 康普茶（超市冷藏櫃）','精釀啤酒、蘋果酒（不開車的人）']},
+ {t:'🍰 甜點、糕點、小吃（可外帶）',items:['Pavlova 帕芙洛娃（紐西蘭聖誕傳統甜點；超市或烘焙店有沒有現成品未確認，12/23 採買時順便看）','Patagonia 焦糖吉拿棒＋熱可可（12/26，湖畔）','Mrs Ferg 冰淇淋（Fergbaker 旁，約50種口味）','Cookie Time Cookie Bar（18 Camp St 皇后鎮，熱餅乾、生餅乾麵團）','Balls and Bangles 甜甜圈（62 Shotover St 皇后鎮）','The Bakery 沙瓦派、香腸捲（37 Shotover St，據稱 06:00 開，適合早餐外帶）','Bakers Lane 葡式蛋塔、肉桂捲（19 Grant Rd, Frankton，12/23 採買順路）','Arrowtown Bakery 卡士達方塊（12/27）','Pembroke Pâtisserie 馬卡龍、檸檬蛋白派（12/27 Wānaka）','Doughboys Café 起司派、起司蛋糕（12/28 Tekapo）','Sweet Revenge 閃電泡芙（12/30 Christchurch Riverside Market）','Fish & Chips 炸魚薯條（1/1 Fish Market 外帶）','Giapo 造型冰淇淋（1/2 Auckland，12 Gore St）']},
+ {t:'🎁 各區伴手禮與烘焙店',items:['皇后鎮：Patagonia 巧克力（2 Rees St）、Whittaker’s 巧克力、Cookie Time 餅乾；烘焙店 The Bakery（37 Shotover St）、Bakers Lane（19 Grant Rd）、Ma Boulangerie 法式（Remarkables Park）、The European Bakehouse（14 Margaret Pl）','Arrowtown：Arrowtown Bakery（14 Buckingham St）、The Bakehouse（1 Ayr Ave，Ayrburn）','Wānaka：Pembroke Pâtisserie（20 Alison Ave）、薰衣草園保養品','Cromwell：櫻桃與當季水果（水果攤，12月是櫻桃季）','Twizel／Tekapo：High Country Salmon 煙燻鮭魚（旅行社建議）、Doughboys Café 派與蛋糕','Fairlie／Geraldine：Fairlie Bakehouse 肉派（74 Main St）、Barker’s 果醬與在地食品（旅行社建議）','Christchurch：Riverside Market 的 Sweet Revenge；Sweet Soul Patisserie（Cashel St）、Butter Patisserie（Tuam St）','Auckland：Giapo 冰淇淋（12 Gore St）、Aotea Gifts 伴手禮（旅行社優惠券）']},
  {t:'🍽️ 必吃料理',items:['Fergburger（旅行社推薦）','Fergbaker 肉派／鹿肉派','Erik’s Fish and Chips 炸魚薯條（旅行社推薦）','高山鮭魚（Twizel／Pukaki，旅行社推薦）','Fairlie Bakehouse 三文魚派、豬腩蘋果醬派（旅行社推薦）','Cromwell 櫻桃與水果攤（12月為櫻桃季）','羊肉料理（Pedro’s House of Lamb）','綠唇貽貝']},
- {t:'🎯 必玩（已訂行程）',items:['12/24 米佛峽灣遊船','12/25 Skippers Canyon Jet Boat','12/26 TSS Earnslaw 蒸汽船＋騎馬／農場導覽','12/26 Skyline 纜車＋Luge','12/28 變色龍中文觀星','12/29 Tasman 冰川健行','12/31 跨年夜 Sky Tower 煙火','1/2 Hobbiton 一日遊']},
+ {t:'🎯 必玩（已訂行程）',items:['12/24 米佛峽灣遊船','12/25 Skippers Canyon Jet Boat','12/26 TSS Earnslaw 蒸汽船＋騎馬／農場導覽','12/26 Skyline 纜車＋Luge','12/28 變色龍中文觀星','12/29 Tasman 冰川健行','12/31 跨年夜 Sky Tower 煙火','1/1 Hobbiton 小團（集合地點待確認）']},
  {t:'🛍️ 必買',items:['Whittaker’s 巧克力','Manuka 蜂蜜','Merino 羊毛製品','薰衣草保養品（Wanaka）','Aotea Gifts 購物（旅行社優惠券 5% 折扣）']},
 ];
 let musts={};
@@ -909,6 +958,8 @@ const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponen
 /* 景點總覽資料：[日, 地區, 中文, English, 活動, 狀態(booked已訂/go主要/stop順路/opt備選), 地圖搜尋] */
 const ATTR=[
  [1,'皇后鎮 Queenstown','皇后鎮','Queenstown','抵達後取自駕車、超市採買、Fergburger 晚餐','go','Queenstown'],
+ [1,'皇后鎮 Queenstown','鹿園高地','Deer Park Heights','晚餐前可選（只開到 21:00）：山丘觀景台俯瞰皇后鎮，夏季天色晚；線上購票（約NZD75）','opt','Deer Park Heights Queenstown'],
+ [4,'皇后鎮 Queenstown','Patagonia Chocolates','Patagonia Chocolates','Skyline 下山後外帶熱可可、吉拿棒、冰淇淋','opt','Patagonia Chocolates Queenstown'],
  [2,'皇后鎮 Queenstown','米佛峽灣','Milford Sound','冰河峽灣遊船一日遊（07:20 集合，全日約13小時）','booked','Milford Sound'],
  [3,'皇后鎮 Queenstown','斯基珀斯峽谷','Skippers Canyon','噴射船 Jet Boat（11:50 集合，約2.5–3小時）','booked','Skippers Canyon Jet Boat'],
  [4,'皇后鎮 Queenstown','華特峰牧場','Walter Peak','騎馬（Gina、Grace）／農場導覽（Zechen、Siyi），09:00 開船','booked','Walter Peak High Country Farm'],
@@ -918,9 +969,10 @@ const ATTR=[
  [5,'瓦納卡 Wānaka','瓦納卡孤樹','That Wanaka Tree','湖畔拍照','go','That Wanaka Tree'],
  [5,'瓦納卡 Wānaka','卡德羅納','Cardrona Bra Fence','Crown Range 路上的趣味景點，順路拍照','stop','Cardrona Bra Fence'],
  [5,'瓦納卡 Wānaka','箭鎮','Arrowtown','淘金歷史老街散步（約30–60分鐘）','stop','Arrowtown'],
+ [6,'中奧塔哥 Central Otago','The Stoaker Room','Cromwell 柴燒餐廳','12/28 午餐：木柴慢烤牛排、肋排、鮭魚（12:00 起營業）','stop','The Stoaker Room Cromwell'],
  [6,'中奧塔哥 Central Otago','考若魯河高空彈跳','Kawarau Bungy','世界首個商業高空彈跳地，路過參觀','stop','AJ Hackett Kawarau Bungy Centre'],
  [6,'中奧塔哥 Central Otago','克倫威爾','Cromwell','水果攤，12月是櫻桃季','stop','Cromwell fruit stalls'],
- [6,'麥肯齊盆地 Mackenzie Basin','特威澤爾','Twizel（High Country Salmon）','高山鮭魚場午餐','stop','High Country Salmon Twizel'],
+ [6,'麥肯齊盆地 Mackenzie Basin','特威澤爾','Twizel（High Country Salmon）','鮭魚場Café 午餐擇一，或外帶煙燻鮭魚','stop','High Country Salmon Twizel'],
  [6,'麥肯齊盆地 Mackenzie Basin','普卡基湖','Lake Pukaki','觀景點看土耳其藍湖與庫克山遠景','go','Lake Pukaki Viewpoint'],
  [6,'蒂卡波 Tekapo','好牧羊人教堂','Church of the Good Shepherd','湖畔石造小教堂拍照','go','Church of the Good Shepherd Lake Tekapo'],
  [6,'蒂卡波 Tekapo','蒂卡波星空保護區','Tekapo Dark Sky Reserve','變色龍中文觀星（22:45，約90分鐘）','booked','Chameleon Stargazing Tekapo'],
@@ -935,18 +987,21 @@ const ATTR=[
  [8,'基督城 Christchurch','Riverside Market','Riverside Market','美食市集晚餐','go','Riverside Market Christchurch'],
  [9,'奧克蘭 Auckland','天空塔','Sky Tower','跨年夜煙火、登塔','go','Sky Tower Auckland'],
  [9,'奧克蘭 Auckland','維阿杜克特港','Viaduct Harbour','港邊餐廳與夜景','go','Viaduct Harbour Auckland'],
- [10,'奧克蘭 Auckland','懷希基島','Waiheke Island','渡輪出遊，酒莊與海灘','go','Waiheke Island'],
- [10,'奧克蘭 Auckland','德文波特','Devonport','渡輪到海邊小鎮散步','go','Devonport Auckland'],
- [10,'奧克蘭 Auckland','奧克蘭魚市場','Auckland Fish Market','海鮮午餐','go','Auckland Fish Market'],
- [11,'馬塔馬塔 Matamata','哈比屯電影場景','Hobbiton Movie Set','魔戒場景導覽，含自助午餐（07:15 發車）','booked','Hobbiton Movie Set'],
+ [10,'奧克蘭 Auckland','奧克蘭魚市場','Auckland Fish Market','海鮮午餐（Hobbiton 出發前）','go','Auckland Fish Market'],
+ [10,'馬塔馬塔 Matamata','哈比屯電影場景','Hobbiton Movie Set','小團 13:30 接待、約 20:30 送返、不含午餐（集合地點待確認）','booked','Hobbiton Movie Set'],
+ [11,'奧克蘭 Auckland','德文波特','Devonport','渡輪到海邊小鎮，Mt Victoria 拍照','go','Devonport Auckland'],
+ [11,'奧克蘭 Auckland','Queen St／Britomart','Queen Street Britomart','逛街買伴手禮','go','Britomart Auckland'],
+ [11,'奧克蘭 Auckland','下午茶','High Tea','Sofitel Viaduct Harbour 或 Vivace（需訂位）','go','Sofitel Auckland Viaduct Harbour'],
+ [11,'奧克蘭 Auckland','天空塔','Sky Tower','最後一晚夜景','go','Sky Tower Auckland'],
  [12,'奧克蘭機場 Auckland Airport','機場免稅店','Auckland Airport Duty Free','離境前購物（記得預留時間）','go','Auckland Airport Duty Free'],
 ];
 const AG_SET=new Set(['皇后鎮','瓦納卡孤樹','薰衣草園','卡德羅納','箭鎮','考若魯河高空彈跳','克倫威爾','特威澤爾','普卡基湖','好牧羊人教堂','庫克山','胡克谷步道','約翰山天文台','Fairlie／Geraldine／Ashburton','天空塔']);
-const srcOf=a=>a[5]==='booked'?'book':(AG_SET.has(a[2])?'ag':'ai');
+const ME_SET=new Set(['鹿園高地','The Stoaker Room']);
+const srcOf=a=>a[5]==='booked'?'book':(ME_SET.has(a[2])?'me':(AG_SET.has(a[2])?'ag':'ai'));
 const ST_LABEL={booked:'✅已訂',go:'主要',stop:'順路',opt:'備選'};
 const STOPS={
  5:[['Cardrona Bra Fence 胸罩圍籬','Crown Range 路上，順路拍照','Cardrona Bra Fence'],['Arrowtown 箭鎮','淘金歷史老街，約30–60分鐘','Arrowtown']],
- 6:[['Kawarau Bungy 高空彈跳地','世界首個商業高空彈跳，路過參觀','AJ Hackett Kawarau Bungy Centre'],['Cromwell 克倫威爾水果攤','12月櫻桃季，現買現吃','Cromwell fruit stalls'],['Twizel 特威澤爾','High Country Salmon 鮭魚場午餐','High Country Salmon Twizel']],
+ 6:[['Kawarau Bungy 高空彈跳地','世界首個商業高空彈跳，路過參觀','AJ Hackett Kawarau Bungy Centre'],['Cromwell 克倫威爾水果攤','12月櫻桃季，現買現吃','Cromwell fruit stalls'],['The Stoaker Room 柴燒餐廳','12:00 午餐（Cromwell）','The Stoaker Room Cromwell'],['Twizel 高山鮭魚場','午餐 B 案／外帶煙燻鮭魚（旅行社建議）','High Country Salmon Twizel'],['Twizel 特威澤爾','超市採買、補給','supermarket Twizel']],
  8:[['Mt John 約翰山天文台','出發前可選，停車 NZD14','Mount John Observatory Tekapo'],['Fairlie Bakehouse','三文魚派、豬腩蘋果醬派','Fairlie Bakehouse'],['Geraldine Barker’s Foodstore','果醬與在地食品','Barkers Geraldine'],['Ashburton Farmers Corner','農場小吃與羊駝','Farmers Corner Ashburton']],
 };
 const WIKI_BY=[[/Milford/,'Milford_Sound'],[/Skippers/,'Skippers_Canyon'],[/Skyline/,'Skyline_Queenstown'],[/Lavender/,'Wānaka'],[/Wanaka Tree/,'That_Wanaka_Tree'],[/Pukaki/,'Lake_Pukaki'],[/好牧羊人/,'Church_of_the_Good_Shepherd,_Lake_Tekapo'],[/變色龍/,'Lake_Tekapo'],[/Tasman Heli/,'Tasman_Glacier'],[/Hooker/,'Aoraki_/_Mount_Cook'],[/Botanic/,'Christchurch_Botanic_Gardens'],[/Cardboard/,'Transitional_Cathedral'],[/Sky Tower/,'Sky_Tower,_Auckland'],[/Viaduct/,'Viaduct_Harbour'],[/懷希基|Waiheke/,'Waiheke_Island'],[/Devonport/,'Devonport,_New_Zealand'],[/Hobbiton/,'Hobbiton_Movie_Set']];
@@ -968,17 +1023,19 @@ function renderAttractions(){
 
 const HW='The Waterfront Queenstown, 109 Beach St, Queenstown',HN='Nordic Escape Lake Tekapo, 41b D’Archiac Drive, Lake Tekapo',HS='Southwark Hotel & Apartments, 25 Southwark St, Christchurch',HQ='Quest on Hobson, 127 Hobson St, Auckland';
 const dirUrl=(o,d,m)=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d)+'&travelmode='+(m||'driving');
-const SRC_LABEL={book:'✅已訂',ag:'旅行社建議',ai:'AI建議'};
+const SRC_LABEL={book:'✅已訂',ag:'旅行社建議',ai:'AI建議',me:'自行安排'};
 function e(t,k,x,o){ return Object.assign({t:t,k:k,x:x},o||{}); }
 const TL={
 1:[
  e('14:25–15:45','go','三批先後抵達皇后鎮機場：Grace＆Zechen 14:25、Siyi 14:35、Gina 15:45',{en:'Queenstown Airport',q:'Queenstown Airport',src:'ag',n:'先到的人先辦取車手續，Gina 抵達後會合'}),
  e('約16:15','go','機場取自駕車（國際駕照＋護照＋信用卡），開車到飯店',{est:1,n:'機場到飯店開車約15–20分鐘（預估）'}),
  e('約17:00','hotel','入住 The Waterfront Queenstown',{en:'109 Beach St',q:'The Waterfront Queenstown',src:'ag',est:1,n:'連住5晚；免費停車'}),
- e('約17:30','stop','超市採買：一箱水＋12/24 早餐與午餐；12/25 聖誕節公休，一併買 12/25 早餐與午餐、12/26 早餐',{en:'Pak’nSave／New World（皇后鎮）',q:'supermarket Queenstown',src:'ai',est:1,n:'份量與清單見「必吃必玩必買」分頁的採買清單；出發前先查營業時間'}),
- e('約18:15','stop','旅行社推薦麵包店 Fergbaker：可買明天午餐的肉派或三明治',{en:'Fergbaker',q:'Fergbaker Queenstown',src:'ag',est:1,tag:'可選'}),
- e('約18:45','stop','找 ATM 領一些紐幣現金（備少量零用）',{en:'ATM',q:'ATM near The Waterfront Queenstown',src:'ai',est:1,n:'多數地方可刷卡；海外提款可能有手續費，領少量就好'}),
- e('晚上','meal','',{m:'d',est:1}),
+ e('約17:30','stop','超市採買：一箱水＋12/24 早餐與午餐；12/25 聖誕節公休，一併買 12/25 早餐與午餐、12/26 早餐',{en:'Pak’nSave Queenstown，302 Hawthorne Dr, Frankton',q:'PAK’nSAVE Queenstown, 302 Hawthorne Dr, Frankton',src:'ai',est:1,n:'最大間、價格較便宜；離住宿開車約 10–15 分鐘（預估）。想近一點可去 FreshChoice（64 Gorge Rd）。份量與清單見「必吃必玩必買」分頁',h:'07:00–22:00（官網；聖誕假期另有公告）'}),
+ e('約18:30','stop','Asian Mart 皇后鎮亞洲超市：泡麵、亞洲食材',{en:'19 Shotover St（市中心）',url:'https://maps.app.goo.gl/3zTcn8mC3rV7qsdT9?g_st=ic',src:'ai',est:1,n:'第三方資料寫營業約 10:00–20:00，出發前請用地圖確認營業時間',h:'約 10:00–20:00（第三方資料，聖誕前後未確認）'}),
+ e('約19:00','stop','旅行社推薦麵包店 Fergbaker：可買明天午餐的肉派或三明治',{en:'Fergbaker，40 Shotover St',q:'Fergbaker Queenstown',src:'ag',est:1,tag:'可選',n:'肉派可替換明天的午餐；蛋糕、甜點外帶當宵夜或明早早餐。旁邊的 Mrs Ferg 冰淇淋有約50種口味（荔枝、芒果雪酪、Affogato）',h:'至 02:00（Google 資料）'}),
+ e('約19:15','stop','找 ATM 領一些紐幣現金（備少量零用）',{en:'ATM',q:'ATM near The Waterfront Queenstown',src:'ai',est:1,n:'多數地方可刷卡；海外提款可能有手續費，領少量就好'}),
+ e('約19:30','stop','鹿園高地 Deer Park Heights 看夜景（可選；先去再吃晚餐，因為只開到 21:00）',{en:'Deer Park Road, Frankton｜開車約15分鐘',q:'Deer Park Heights Queenstown',src:'me',est:1,tag:'可選',h:'營業到 21:00（Google 資料）',n:'需先線上購票（約NZD75，第三方資料），購票後有大門通行碼；僅限自駕、白天營業，夏季天黑得晚，天氣不佳可能關閉',dir:[HW,'Deer Park Heights Queenstown','driving']}),
+ e('約20:45','meal','',{m:'d',est:1}),
  e('晚上','hotel','回住宿休息，調整時差',{}),
 ],
 
@@ -998,8 +1055,8 @@ const TL={
  e('11:50','act','集合：The Station Building',{en:'43 Camp St',q:'The Station Building, 43 Camp St, Queenstown',src:'book',n:'在公車站旁木長椅等候；訂位 #RNCF0J6（Grace Yang）'}),
  e('11:50','act','Skippers Canyon 噴射船（集合後團體接送，約2.5–3小時）',{en:'Skippers Canyon Jet',q:'Skippers Canyon Jet Queenstown',src:'book',n:'預計約14:30結束'}),
  e('約14:30','meal','',{m:'l'}),
- e('下午','stop','自由時間：碼頭邊 Patagonia 熱可可、市區散步（聖誕節多數店家公休）',{en:'Patagonia Chocolates',q:'Patagonia Chocolates Queenstown',src:'ai',est:1}),
- e('晚上','meal','',{m:'d',n:'聖誕晚餐務必先訂位，並填入訂位時間'}),
+ e('下午','stop','自由時間：碼頭邊 Patagonia 熱可可、市區散步（聖誕節多數店家公休）',{en:'Patagonia Chocolates，2 Rees St',q:'Patagonia Chocolates Queenstown',src:'ai',est:1,h:'09:00–23:00（官網；聖誕節有營業）'}),
+ e('晚上','meal','',{m:'d',n:'選外食請提早訂位並確認聖誕營業；Skyline 在 53 Brecon St，開車約10分鐘（預估），要喝酒請排好駕駛或叫車；選自煮就在住處'}),
  e('晚上','hotel','回住宿休息',{}),
 ],
 4:[
@@ -1007,35 +1064,43 @@ const TL={
  e('08:25','go','從住宿步行到碼頭（約2–3分鐘）',{est:1,dir:[HW,'Steamer Wharf, 88 Beach St, Queenstown','walking']}),
  e('08:40','act','換票：Steamer Wharf 碼頭（88 Beach St）',{en:'Steamer Wharf',q:'Steamer Wharf, 88 Beach St, Queenstown',src:'book',n:'騎馬 #371370738／農場導覽 #371391675'}),
  e('09:00','act','TSS Earnslaw 蒸汽船出發 → Walter Peak 牧場（分兩團）',{en:'TSS Earnslaw／Walter Peak High Country Farm',q:'Walter Peak High Country Farm',src:'book',n:'Gina＋Grace 騎馬；Zechen＋Siyi 農場導覽；約3.5小時（含渡輪）'}),
- e('約13:00','meal','',{m:'l',est:1,n:'中午返回碼頭會合後用餐'}),
- e('約14:15','go','前往 Skyline 纜車站（步行約15分鐘上坡，預估）',{est:1,dir:[HW,'Skyline Queenstown, 53 Brecon St, Queenstown','walking']}),
- e('約14:30','act','Skyline 纜車＋3趟滑草（約2小時）',{en:'Skyline Queenstown，53 Brecon St',q:'Skyline Queenstown, 53 Brecon St',src:'book',est:1,n:'營業 09:30–22:00；單號 109933872'}),
- e('約17:00','stop','超市採買：12/27、12/28 早餐（4人份）',{en:'Pak’nSave／New World（皇后鎮）',q:'supermarket Queenstown',src:'ai',est:1,n:'清單見「必吃必玩必買」分頁；先查營業時間'}),
- e('晚上','meal','',{m:'d'}),
- e('晚上','hotel','回住宿；整理行李（今晚是最後一晚）',{}),
+ e('約12:40','go','從碼頭走回住宿取車，開車到 Boat Shed Cafe（Frankton Marina，約15分鐘，預估）',{est:1,dir:[HW,'The Boat Shed Cafe, 847 Frankton Road, Queenstown','driving']}),
+ e('約13:00','meal','',{m:'l',est:1,n:'中午返回碼頭會合後開車過去；建議先訂位'}),
+ e('約14:15','go','從 Boat Shed 開車到 Skyline 纜車站（約10–15分鐘，含停車，預估）',{est:1,dir:['The Boat Shed Cafe, 847 Frankton Road, Queenstown','Skyline Queenstown, 53 Brecon St, Queenstown','driving']}),
+ e('約14:30','act','Skyline 纜車＋3趟滑草（約2小時）',{en:'Skyline Queenstown，53 Brecon St',q:'Skyline Queenstown, 53 Brecon St',src:'book',est:1,n:'營業 09:30–22:00；單號 109933872',h:'09:30–22:00'}),
+ e('約16:40','stop','Patagonia Chocolates 外帶：熱可可、焦糖吉拿棒、冰淇淋（Skyline 下山後，順路湖畔）',{en:'2 Rees St（官網）',q:'Patagonia Chocolates Queenstown',src:'ai',est:1,tag:'可選・外帶',n:'吉拿棒配焦糖醬、71% 黑巧克力松露；離住宿很近，也可買巧克力當伴手禮',h:'09:00–23:00（官網）'}),
+ e('約17:00','stop','超市採買：12/27、12/28 早餐（4人份）',{en:'FreshChoice Queenstown，64 Gorge Rd',q:'FreshChoice Queenstown, 64 Gorge Rd',src:'ai',est:1,n:'離市中心近；清單見「必吃必玩必買」分頁，先查營業時間',h:'未查到，請用地圖確認'}),
+ e('晚上','meal','',{m:'d',n:'Pedro’s 20:00 打烊，建議 18:30 前後入座；採買若耽誤就先吃再買'}),
+ e('晚上','hotel','回住宿休息；明天自駕去瓦納卡，可先把要帶的東西整理好',{}),
 ],
 5:[
  e('上午','meal','',{m:'b',n:'沒有預訂行程，睡到自然醒；早餐各自要不要起來處理都可以'}),
  e('10:30','go','從住宿開車出發（10–11 點出門皆可；Crown Range 約1小時，改走6號國道約1.5小時）',{est:1,dir:[HW,'Wanaka Lavender Farm, Wanaka','driving'],n:'也可以不排活動，直接出門去吃午餐'}),
  e('約11:15','stop','Cardrona Bra Fence 順路拍照（約15分鐘）',{en:'Crown Range 路上',q:'Cardrona Bra Fence',src:'ag',est:1,tag:'可略過'}),
+ e('約11:30','stop','順路可選：Cardrona Hotel 1863 年老酒館（Crown Range 路上，可外帶咖啡，約20分鐘）',{en:'Cardrona Hotel',q:'Cardrona Hotel',src:'ai',est:1,tag:'順路可選',h:'未查到，請用地圖確認'}),
  e('約12:15','meal','',{m:'l',est:1}),
- e('約13:30','act','Wānaka Lavender Farm 薰衣草園（10:00–17:00，NZD18／人，約1.5小時）',{en:'Wanaka Lavender Farm',q:'Wanaka Lavender Farm',src:'ag',est:1,tag:'可選',n:'免預約'}),
- e('約15:15','act','That Wanaka Tree 湖中孤樹拍照（約20分鐘）',{en:'That Wanaka Tree',q:'That Wanaka Tree',src:'ag',est:1,tag:'可選'}),
+ e('約13:15','stop','Pembroke Pâtisserie 外帶：馬卡龍、迷你檸檬蛋白派、小塔（營業到 14:00）',{en:'20 Alison Ave, Albert Town, Wānaka',q:'Pembroke Patisserie Wanaka',src:'ai',est:1,tag:'可選・外帶',n:'晚到可能已打烊；可買來當下午茶或明早早餐，不順路就略過',h:'週一至五 07:30–14:00；週六日 08:00–14:00（Google 資料；12/27 是週日）'}),
+ e('約13:45','act','Wānaka Lavender Farm 薰衣草園（10:00–17:00，NZD18／人，約1.5小時）',{en:'Wanaka Lavender Farm',q:'Wanaka Lavender Farm',src:'ag',est:1,tag:'可選',n:'免預約',h:'10:00–17:00'}),
+ e('約15:30','act','That Wanaka Tree 湖中孤樹拍照（約20分鐘）',{en:'That Wanaka Tree',q:'That Wanaka Tree',src:'ag',est:1,tag:'可選'}),
  e('約16:00','go','開車返回皇后鎮（約1–1.5小時）',{est:1,dir:['That Wanaka Tree, Wanaka',HW,'driving']}),
- e('約17:15','stop','Arrowtown 箭鎮老街散步（約30–60分鐘，商店可能較早收，可略過）',{en:'Arrowtown',q:'Arrowtown',src:'ag',est:1,tag:'可略過'}),
- e('約18:30','hotel','回住宿休息；整理行李（今晚是最後一晚，明早退房）',{est:1}),
- e('約19:00','meal','',{m:'d',est:1}),
+ e('約17:15','stop','Arrowtown 箭鎮老街散步（約30–60分鐘，商店可能較早收，可略過）',{en:'Arrowtown',q:'Arrowtown',src:'ag',est:1,tag:'可略過',n:'想外帶甜點：Arrowtown Bakery（14 Buckingham St）的卡士達方塊 Custard Square、咖哩雞派；營業時間沒查到，晚到可能已打烊',h:'商店多半較早收；Arrowtown Bakery 未查到，請用地圖確認'}),
+ e('約18:00','stop','順路可選：Lake Hayes 倒影湖（Arrowtown 與皇后鎮之間，約15分鐘，天氣好有倒影）',{en:'Lake Hayes',q:'Lake Hayes Queenstown',src:'ai',est:1,tag:'順路可選',h:'戶外景點，全天'}),
+ e('約18:45','hotel','回住宿休息；整理行李（今晚是最後一晚，明早退房）',{est:1,n:'有去 Lake Hayes 就約 18:45 到；沒去可早點回'}),
+ e('約19:15','meal','',{m:'d',est:1}),
 ],
 6:[
  e('上午','meal','',{m:'b',n:'睡到自然醒；早餐各自處理，退房前吃完並打包行李'}),
  e('10:30','hotel','從 The Waterfront 退房，開車出發往 Tekapo（10–11 點出門皆可）',{est:1,en:'純開車約3.5–4小時，含停靠約5–6小時',dir:[HW,HN,'driving'],n:'今晚 22:45 要觀星、會很晚睡，白天不要排太滿'}),
- e('約11:00','stop','Kawarau Bungy 世界首個商業高空彈跳地（路過參觀，約30分鐘）',{en:'AJ Hackett Kawarau Bungy Centre',q:'AJ Hackett Kawarau Bungy Centre',src:'ag',est:1,tag:'可略過'}),
- e('約12:00','stop','Cromwell 水果攤（12月櫻桃季，約30分鐘）',{en:'Cromwell fruit stalls',q:'Cromwell fruit stalls',src:'ag',est:1,tag:'可略過',n:'午餐前可先買水果墊肚子'}),
- e('約14:00','meal','',{m:'l',est:1,n:'Twizel 午餐；若太晚，也可以在 Cromwell 附近先吃'}),
- e('約14:45','stop','Twizel 超市採買：12/29、12/30 早餐＋冰川健行輕食（4人份）',{en:'Twizel 鎮上超市',q:'supermarket Twizel',src:'ai',est:1,n:'Tekapo 小店較貴；若不確定營業，12/26 在皇后鎮一併買'}),
- e('約15:15','stop','Lake Pukaki 觀景點（約20分鐘）',{en:'Lake Pukaki Viewpoint',q:'Lake Pukaki Viewpoint',src:'ag',est:1}),
- e('約16:15','stop','好牧羊人教堂（09:00–17:00，約20分鐘，請在 17:00 前到）',{en:'Church of the Good Shepherd',q:'Church of the Good Shepherd Lake Tekapo',src:'ag',est:1}),
- e('約17:00','hotel','入住 Nordic Escape - Lake Tekapo，下午小睡保留體力',{en:'41b D’Archiac Drive',q:'Nordic Escape Lake Tekapo',src:'ag',est:1,n:'連住2晚；check-in 資料旅行社稍後補'}),
+ e('約11:00','stop','Kawarau Bungy 世界首個商業高空彈跳地（路過參觀，約30分鐘）',{en:'AJ Hackett Kawarau Bungy Centre',q:'AJ Hackett Kawarau Bungy Centre',src:'ag',est:1,tag:'可略過',h:'未查到，請用地圖確認'}),
+ e('途中','stop','順路可選：Old Cromwell Town 老城區（Lake Dunstan 湖畔歷史小街，約20–30分鐘）',{en:'Old Cromwell',q:'Old Cromwell Town Cromwell',src:'ai',est:1,tag:'順路可選',n:'選午餐 A 才有時間：飯後逛，但會讓離開時間延到約 13:20，教堂更趕；選 B 就略過',h:'未查到，請用地圖確認'}),
+ e('約12:00','meal','',{m:'l',est:1,tag:'擇一',n:'午餐二選一：A 這裡（Cromwell，12:00 起營業，用餐約 1 小時）／B 約 14:00 Twizel 鮭魚場（見下，用餐約 1 小時，超市快買約 20 分鐘，約 15:25 離開 Twizel、直接去教堂，不停 Pukaki）。Cromwell→Twizel 車程約 1小時50分–2小時（預估）：選 A 就 13:00 前離開 Cromwell，鮭魚場略過；選 B 就跳過這間、約 12:00 出發。教堂 17:00 關門，晚了就略過 Pukaki；仍趕不上就改 12/30 出發前早上去（09:00 開）。想買櫻桃可在 Cromwell 附近水果攤順買（旅行社建議，可略過）'}),
+ e('途中','stop','順路可選：Lindis Pass 觀景點（Cromwell → Twizel 途中，高山草原景觀，約10–15分鐘）',{en:'Lindis Pass',q:'Lindis Pass Summit Lookout',src:'ai',est:1,tag:'順路可選',n:'實際路線以 Google Maps 為準；停的話教堂會更趕，建議略過 Pukaki 觀景點',h:'戶外觀景點，全天'}),
+ e('約14:00','stop','Twizel High Country Salmon 鮭魚場（午餐 B 案；選 A 案就略過，或只買外帶煙燻鮭魚）',{en:'SH8，Twizel 南邊約3km｜每天 9:00 起營業',q:'High Country Salmon Twizel',src:'ag',est:1,tag:'擇一／外帶參考',n:'水上餐廳 Logan’s Floating Café 白天有生魚片、壽司、簡餐；魚店可買煙燻鮭魚，外帶當 12/29 早餐或健行輕食；可餵魚。打烊時間請看官網',h:'每天 09:00 起（打烊時間請看官網）'}),
+ e('約15:00','stop','Twizel 超市採買：12/29、12/30 早餐＋冰川健行輕食（4人份）',{en:'Twizel 鎮上超市',q:'supermarket Twizel',src:'ai',est:1,n:'Tekapo 小店較貴；若不確定營業，12/26 在皇后鎮一併買',h:'未查到，請用地圖確認'}),
+ e('約15:40','stop','Lake Pukaki 觀景點（約20分鐘，趕時間可略過）',{en:'Lake Pukaki Viewpoint',q:'Lake Pukaki Viewpoint',src:'ag',est:1,tag:'可略過',n:'Pukaki 到 Tekapo 約 45–55 分鐘（預估），今天停的話教堂會變成約 16:55，太趕；建議改 12/29 去庫克山途中停（同一條路）',h:'戶外景點，全天'}),
+ e('約16:30','stop','好牧羊人教堂（09:00–17:00，約20分鐘，請在 17:00 前到；來不及就改 12/30 早上去）',{en:'Church of the Good Shepherd',q:'Church of the Good Shepherd Lake Tekapo',src:'ag',est:1,h:'09:00–17:00'}),
+ e('約17:15','hotel','入住 Nordic Escape - Lake Tekapo，小睡保留體力',{en:'41b D’Archiac Drive',q:'Nordic Escape Lake Tekapo',src:'ag',est:1,n:'連住2晚；check-in 資料旅行社稍後補'}),
+ e('約18:15','stop','Doughboys Café 外帶：起司派、鬆餅、起司蛋糕（觀星後宵夜或明早早餐）',{en:'Lake Tekapo 鎮上',q:'Doughboys Cafe Lake Tekapo',src:'ai',est:1,tag:'可選・外帶',n:'第三方資料：每日現烤；地址與營業時間沒查到，請用地圖確認',h:'未查到，請用地圖確認'}),
  e('約19:00','meal','',{m:'d',est:1,n:'22:45 觀星前先吃飽、備好保暖衣物'}),
  e('22:20','go','開車到觀星集合點（約3–5分鐘，預估；碎石路夜間慢行）',{est:1,dir:[HN,'70 Andrew Don Drive, Lake Tekapo','driving']}),
  e('22:45','act','變色龍中文觀星團（約90分鐘）',{en:'Tekapo Dark Sky Reserve｜70 Andrew Don Drive',q:'70 Andrew Don Drive, Lake Tekapo',src:'book',n:'確認碼 #RR2UUSF；建議22:30前到'}),
@@ -1044,10 +1109,11 @@ const TL={
 7:[
  e('08:15','meal','',{m:'b',est:1,n:'昨晚觀星較晚，可晚點起床'}),
  e('09:45','go','從 Nordic Escape 開車出發（約1.5小時；旅行社建議 09:45 前出發）',{src:'ag',dir:[HN,'Mount Cook Airport, Mount Cook Road, Mount Cook','driving']}),
+ e('途中','stop','順路可選：Lake Pukaki 觀景點（往庫克山的路上，約20分鐘；想停就改 09:30 出發，仍約 11:15 到機場）',{en:'Lake Pukaki Viewpoint',q:'Lake Pukaki Viewpoint',src:'ai',est:1,tag:'順路可選',h:'戶外景點，全天'}),
  e('約11:15','act','抵達 Mount Cook Airport 集合地點（預留報到緩衝）',{en:'Mount Cook Road',q:'Mount Cook Airport, Mount Cook Road, Mount Cook',src:'book',est:1}),
  e('11:45','act','Tasman Glacier 直升機冰川健行（約3小時）',{en:'Tasman Glacier Heli Hike',q:'Tasman Glacier Heli Hike Mount Cook Airport',src:'book',n:'確認碼 #374778330；視天候，可能延期或取消'}),
- e('約15:15','meal','',{m:'l',est:1}),
- e('下午','stop','Hooker Valley Track 起點段（有時間才走，備選）',{en:'吊橋＋冰河溪谷視野',q:'Hooker Valley Track',src:'ag',est:1}),
+ e('約15:15','meal','',{m:'l',est:1,n:'午餐抓 1–1.5 小時，約 16:15 吃完，16:45–17:00 開車回 Tekapo；Hermitage 咖啡廳 16:00 關，只當輕食備案'}),
+ e('下午','stop','Hooker Valley Track 起點段（備選：午餐後只剩約30–40分鐘，多半排不下，可略過）',{en:'吊橋＋冰河溪谷視野',q:'Hooker Valley Track',src:'ag',est:1,h:'戶外步道，全天'}),
  e('約17:00','go','開車回 Tekapo（約1.5小時）',{est:1,dir:['Mount Cook Village',HN,'driving']}),
  e('約18:30','meal','',{m:'d',est:1}),
  e('晚上','hotel','回住宿休息；整理行李（明早退房）',{}),
@@ -1055,15 +1121,16 @@ const TL={
 8:[
  e('上午','meal','',{m:'b',n:'不趕時間，睡到自然醒；早餐各自處理，退房前吃完並整理行李'}),
  e('11:00','hotel','從 Nordic Escape 退房，開車出發往基督城（11:00 出門）',{est:1,en:'純開車約3.5小時，含停靠約5–6小時',dir:[HN,'Christchurch, New Zealand','driving'],n:'自由行程：下面的停靠點都是建議，可以只挑想去的'}),
- e('約11:30','stop','Mt John 約翰山天文台 Astro Café（停車 NZD14，想看湖景才去）',{en:'Mount John Summit',q:'Mount John Observatory Tekapo',src:'ag',est:1,tag:'可略過'}),
+ e('約11:30','stop','Mt John 約翰山天文台 Astro Café（停車 NZD14，想看湖景才去）',{en:'Mount John Summit',q:'Mount John Observatory Tekapo',src:'ag',est:1,tag:'可略過',h:'未查到，請用地圖確認'}),
  e('約12:30','meal','',{m:'l',est:1,tag:'擇一',n:'三個沿途停靠點擇一就好：Fairlie（午餐，如下）／Geraldine／Ashburton'}),
- e('約13:15','stop','Geraldine：Barker’s Foodstore（果醬、在地食品）',{en:'Barkers Geraldine',q:'Barkers Geraldine',src:'ag',est:1,tag:'擇一'}),
- e('約14:30','stop','Ashburton：Farmers Corner（農場小吃、羊駝）',{en:'Farmers Corner Ashburton',q:'Farmers Corner Ashburton',src:'ag',est:1,tag:'擇一'}),
- e('約16:00','hotel','抵達基督城，入住 Southwark Hotel & Apartments',{en:'25 Southwark St',q:'Southwark Hotel & Apartments Christchurch',src:'ag',est:1,n:'停車費另計，入住時先問清楚'}),
- e('約16:15','stop','超市採買：12/31 早餐（4人份）',{en:'Southwark 附近超市',q:'supermarket near Southwark Hotel Christchurch',src:'ai',est:1,n:'12/31 要 08:00 前到機場，早餐前一晚備好'}),
- e('約17:00','act','Cardboard Cathedral 紙板教堂（地震後的臨時教堂）',{en:'Transitional Cathedral',q:'Cardboard Cathedral Christchurch',src:'ai',est:1,tag:'擇一'}),
- e('約17:00','act','Christchurch Botanic Gardens 植物園散步',{en:'Botanic Gardens',q:'Christchurch Botanic Gardens',src:'ai',est:1,tag:'擇一'}),
- e('約19:00','meal','',{m:'d',est:1}),
+ e('約13:15','stop','Geraldine：Barker’s Foodstore（果醬、在地食品）',{en:'Barkers Geraldine',q:'Barkers Geraldine',src:'ag',est:1,tag:'擇一',h:'未查到，請用地圖確認'}),
+ e('約14:30','stop','Ashburton：Farmers Corner（農場小吃、羊駝）',{en:'Farmers Corner Ashburton',q:'Farmers Corner Ashburton',src:'ag',est:1,tag:'擇一',h:'未查到，請用地圖確認'}),
+ e('約16:15','hotel','抵達基督城，入住 Southwark Hotel & Apartments',{en:'25 Southwark St',q:'Southwark Hotel & Apartments Christchurch',src:'ag',est:1,n:'停車費另計，入住時先問清楚'}),
+ e('約16:30','stop','超市採買：12/31 早餐（4人份）',{en:'Southwark 附近超市',q:'supermarket near Southwark Hotel Christchurch',src:'ai',est:1,n:'12/31 要 08:00 前到機場，早餐前一晚備好'}),
+ e('約17:15','act','Cardboard Cathedral 紙板教堂（地震後的臨時教堂）',{en:'Transitional Cathedral',q:'Cardboard Cathedral Christchurch',src:'ai',est:1,tag:'擇一',h:'未查到，請用地圖確認'}),
+ e('約17:15','act','Christchurch Botanic Gardens 植物園散步',{en:'Botanic Gardens',q:'Christchurch Botanic Gardens',src:'ai',est:1,tag:'擇一',h:'未查到，請用地圖確認'}),
+ e('約18:30','meal','',{m:'d',est:1}),
+ e('約19:30','stop','甜點外帶：Riverside Market 的 Sweet Revenge（大型閃電泡芙、切片蛋糕、起司蛋糕），當宵夜或 12/31 早餐',{en:'Riverside Market，Christchurch',q:'Sweet Revenge Riverside Market Christchurch',src:'ai',est:1,tag:'可選・外帶',n:'備選：Dougie & Cream（St Asaph St，Little High Eatery）熱餅乾麵團＋霜淇淋，營業時間未查到',h:'市集週三 07:30–20:00，請在 20:00 前買好（Sweet Revenge 個別時間未查到）'}),
  e('晚上','hotel','回住宿；整理行李（明天要還車、搭機）',{}),
 ],
 9:[
@@ -1074,29 +1141,33 @@ const TL={
  e('10:25','go','Door 4 → Super Shuttle 站牌上車（RES# 9990688）→ 11:25 抵達飯店',{src:'book',dir:['Auckland Airport Domestic Terminal',HQ,'driving']}),
  e('約11:30','hotel','抵達 Quest on Hobson，寄放行李／入住',{en:'127 Hobson St',q:'Quest on Hobson Auckland',src:'ag',est:1,n:'連住3晚'}),
  e('約12:30','meal','',{m:'l',est:1}),
- e('約15:00','stop','超市採買：1/2、1/3 早餐（4人份）',{en:'Quest on Hobson 附近超市',q:'supermarket near Quest on Hobson Auckland',src:'ai',est:1,n:'元旦營業時間可能縮短，先在今天買好'}),
+ e('約15:00','stop','超市採買：1/2、1/3 早餐（4人份）',{en:'Quest on Hobson 附近超市',q:'supermarket near Quest on Hobson Auckland',src:'ai',est:1,n:'元旦營業時間可能縮短，先在今天買好',h:'未查到，請用地圖確認；元旦可能縮短'}),
  e('下午','go','休息，準備跨年夜',{est:1}),
  e('晚上','meal','',{m:'d',n:'跨年夜務必先訂位'}),
- e('跨年夜','act','Sky Tower 煙火與倒數',{en:'Sky Tower',q:'Sky Tower Auckland',src:'ag',n:'觀景台門票需提前訂；人多注意隨身財物'}),
+ e('跨年夜','act','Sky Tower 煙火與倒數',{en:'Sky Tower',q:'Sky Tower Auckland',src:'ag',n:'觀景台門票需提前訂；人多注意隨身財物',h:'未查到，請看官網'}),
  e('跨年夜','stop','備案：Viaduct Harbour 港邊卡位看煙火',{en:'Viaduct Harbour',q:'Viaduct Harbour Auckland',src:'ai'}),
 ],
 10:[
- e('約11:30','meal','',{m:'l',lab:'早午餐',est:1,n:'A案：Wynyard Quarter 的 Fish Market 吃早午餐；B案（Waiheke）：午餐改在島上，此時只吃點心'}),
- e('約13:00','go','出門前往 Downtown Ferry Terminal 搭渡輪（請先查回程末班船時間）',{est:1,dir:[HQ,'Downtown Ferry Terminal, Auckland','walking']}),
- e('約13:30','act','A案：Devonport 德文波特（渡輪約12分鐘，散步約2–3小時）',{en:'Devonport',q:'Devonport Auckland',src:'ai',est:1,tag:'二選一',n:'維多利亞式老屋與海灘'}),
- e('約13:30','act','B案：Waiheke Island 懷希基島（渡輪約40分鐘，建議確認船班）',{en:'Waiheke Island',q:'Waiheke Island',src:'ai',est:1,tag:'二選一',n:'元旦店家可能公休，先確認班次與營業'}),
- e('晚上','meal','',{m:'d',n:'元旦先確認營業'}),
+ e('約09:00','meal','',{m:'b',est:1,n:'在住宿吃早餐'}),
+ e('約11:30','meal','',{m:'l',lab:'午餐（出發前吃）',est:1,n:'小團不含午餐，13:00 前吃完；Fish Market 元旦營業未確認，不行就在市中心找一間'}),
+ e('約13:00','go','前往市中心集合地點（地點待確認）',{est:1}),
+ e('13:30','act','小團接待出發：奧克蘭 → Hobbiton',{src:'book',n:'紐西蘭小眾旅遊；集合地點待確認，旅行社後續會更新流程；不含午餐，請備小零食'}),
+ e('約15:30','act','Hobbiton Movie Set 導覽（約2小時）',{en:'Matamata',q:'Hobbiton Movie Set',src:'book',est:1,n:'抵達與導覽時間旅行社沒說，待旅行社更新流程，此為預估；導覽通常在綠龍客棧喝一杯'}),
+ e('約20:30','go','小團送返奧克蘭市中心',{src:'book',n:'旅行社說約 20:30'}),
+ e('晚上','meal','',{m:'d'}),
  e('晚上','hotel','回住宿休息',{}),
 ],
 11:[
- e('06:30','meal','',{m:'b',est:1,n:'在住宿吃早餐'}),
- e('06:50','go','從住宿步行到集合點（約3–5分鐘，同在 Hobson St，預估）',{est:1,dir:[HQ,'Sky City Bus Terminal, 102 Hobson St, Auckland','walking']}),
- e('07:00','act','集合：Sky City Bus Terminal',{en:'102 Hobson St',q:'Sky City Bus Terminal, 102 Hobson St, Auckland',src:'book',n:'Gray Line #19D0762，狀態「確認中」，出發前向 Roxie 核對'}),
- e('07:15','act','發車前往 Hobbiton（車程約2小時）',{src:'book'}),
- e('約09:15','act','Hobbiton Movie Set 導覽（約2小時）',{en:'Matamata',q:'Hobbiton Movie Set',src:'book',est:1,n:'導覽最後在綠龍客棧喝一杯'}),
- e('導覽後','meal','',{m:'l',n:'行程含自助午餐'}),
- e('約15:45','go','返回奧克蘭市區（Sky City Bus Terminal 下車），步行回住宿',{est:0}),
- e('晚上','meal','',{m:'d'}),
+ e('約08:30','meal','',{m:'b',est:1,n:'在住宿吃早餐（最後一晚，可順便整理行李）'}),
+ e('約09:30','go','步行到 Downtown Ferry Terminal 搭渡輪去 Devonport（請先查班次）',{est:1,dir:[HQ,'Downtown Ferry Terminal, Auckland','walking']}),
+ e('約10:15','act','Devonport 德文波特：登 Mt Victoria（Takarunga）拍照（約2小時）',{en:'Devonport',q:'Takarunga Mount Victoria Devonport',src:'ai',est:1,n:'渡輪約12分鐘；山頂可同框看市景、港灣與島嶼；穿好走的鞋'}),
+ e('約12:30','meal','',{m:'l',est:1}),
+ e('約14:00','go','搭渡輪回 Downtown（請先查回程班次）',{est:1}),
+ e('約14:30','stop','逛街買伴手禮：Queen St 靠港口端、Britomart 巷弄（約1小時）',{en:'Queen Street',q:'Queen Street Britomart Auckland',src:'ai',est:1,n:'Queen St 最集中的紀念品店在靠港口那端與拱廊裡；週六營業時間先看地圖'}),
+ e('約15:30','stop','下午茶：Sofitel Viaduct Harbour 高茶，或 Vivace at DeBretts（約1–1.5小時，需先訂位）',{en:'High Tea',q:'Sofitel Auckland Viaduct Harbour high tea',src:'ai',est:1,tag:'需訂位',n:'場次與價格我沒查到，請先訂位；也可改成 Britomart 咖啡館'}),
+ e('約17:15','hotel','回住宿休息、放購物袋',{est:1}),
+ e('約18:30','meal','',{m:'d',est:1}),
+ e('約20:15','act','Sky Tower 夜景（觀景台）',{en:'Sky Tower',q:'Sky Tower Auckland',src:'ai',est:1,n:'離住宿步行約5分鐘（預估）；觀景台票價與營業時間先查官網；SkyJump／SkyWalk 可選',h:'未查到，請看官網'}),
  e('晚上','hotel','回住宿；整理行李（明早退房）',{}),
 ],
 12:[
@@ -1111,11 +1182,11 @@ const MEET=[
  {d:'12/24(四)',n:'Milford Sound 一日遊',meet:'07:20',go:'07:35 出發',place:'RealNZ Queenstown Visitor Centre，88 Beach St',q:'RealNZ Queenstown Visitor Centre, 88 Beach St, Queenstown',o:HW,m:'walking',tr:'住宿步行約2–3分鐘（預估）',leave:'07:05'},
  {d:'12/25(五)',n:'Skippers Canyon 噴射船',meet:'11:50（提早10分鐘到）',go:'11:50 集合後出發',place:'The Station Building，43 Camp St',q:'The Station Building, 43 Camp St, Queenstown',o:HW,m:'walking',tr:'住宿步行約7–10分鐘（預估）',leave:'11:20'},
  {d:'12/26(六)',n:'Walter Peak 騎馬／農場導覽',meet:'08:40 換票',go:'09:00 開船',place:'Steamer Wharf 碼頭，88 Beach St',q:'Steamer Wharf, 88 Beach St, Queenstown',o:HW,m:'walking',tr:'住宿步行約2–3分鐘（預估）',leave:'08:25'},
- {d:'12/26(六)',n:'Skyline 纜車＋滑草',meet:'下午（預估 14:30）',go:'自行安排，營業 09:30–22:00',place:'Skyline Queenstown，53 Brecon St',q:'Skyline Queenstown, 53 Brecon St',o:HW,m:'walking',tr:'住宿步行約15分鐘上坡（預估）',leave:'約14:15'},
+ {d:'12/26(六)',n:'Skyline 纜車＋滑草',meet:'下午（預估 14:30）',go:'自行安排，營業 09:30–22:00',place:'Skyline Queenstown，53 Brecon St',q:'Skyline Queenstown, 53 Brecon St',o:'The Boat Shed Cafe, 847 Frankton Road, Queenstown',m:'driving',tr:'從 Boat Shed 開車約10–15分鐘，需停車（預估）',leave:'約14:15'},
  {d:'12/28(一)',n:'變色龍中文觀星',meet:'22:30（建議提早）',go:'22:45 開始',place:'70 Andrew Don Drive，Lake Tekapo',q:'70 Andrew Don Drive, Lake Tekapo',o:HN,m:'driving',tr:'住宿開車約3–5分鐘（預估），碎石路夜間慢行',leave:'22:20'},
  {d:'12/29(二)',n:'Tasman Heli-hike',meet:'約11:15 抵達（預估）',go:'11:45 活動開始',place:'Mount Cook Airport，Mount Cook Road',q:'Mount Cook Airport, Mount Cook Road, Mount Cook',o:HN,m:'driving',tr:'住宿開車約1.5小時（旅行社建議）',leave:'09:45'},
  {d:'12/31(四)',n:'機場 Super Shuttle（奧克蘭）',meet:'10:25 Door 4',go:'10:25 上車 → 11:25 抵飯店',place:'Auckland Airport Door 4，Transport Pick-up Zone',q:'Auckland Airport Domestic Terminal',o:'Auckland Airport Domestic Terminal',m:'driving',tr:'RES# 9990688',leave:'—'},
- {d:'01/02(五)',n:'Hobbiton Movie Set',meet:'07:00',go:'07:15 發車',place:'Sky City Bus Terminal，102 Hobson St',q:'Sky City Bus Terminal, 102 Hobson St, Auckland',o:HQ,m:'walking',tr:'住宿步行約3–5分鐘（預估）',leave:'06:50'},
+ {d:'01/01(五)',n:'Hobbiton 小團（紐西蘭小眾旅遊）',meet:'13:30',go:'13:30 接待出發',place:'奧克蘭市中心（地點待確認）',q:'Auckland CBD',o:HQ,m:'walking',tr:'地點確認後再估',leave:'約13:00'},
  {d:'01/03(日)',n:'回程機場接送（飯店上車）',meet:'Siyi 07:00／Gina 09:20／Grace＆Zechen 12:50',go:'Super Shuttle 於飯店上車',place:'Quest on Hobson，127 Hobson St',q:HQ,o:HQ,m:'driving',tr:'前一晚備好行李與早餐',leave:'依各自時間'},
 ];
 function dayTimelineHtml(d){
@@ -1132,10 +1203,10 @@ function dayTimelineHtml(d){
       body='<div class="tl-meal"><div class="m-label">🍽 '+(x.lab||lab[x.m])+'</div>'+mt+((x.n&&!isB)?'<div class="tl-n">'+x.n+'</div>':'')+buy+'</div>';
     } else {
       const icon={hotel:'🏨 ',go:'',act:'',stop:'🚏 ',fly:'✈️ '}[x.k]||'';
-      const nm=x.q?'<a href="'+gm(x.q)+'" target="_blank">'+x.x+'</a>':x.x;
+      const nm=(x.q||x.url)?'<a href="'+(x.url||gm(x.q))+'" target="_blank">'+x.x+'</a>':x.x;
       const tagH=x.tag?'<span class="st st-opt">'+x.tag+'</span>':'';
       const badge=(x.src?'<span class="st st-'+x.src+'">'+SRC_LABEL[x.src]+'</span>':'')+tagH;
-      body=icon+nm+badge+(x.en?'<small>'+x.en+'</small>':'')+(x.n?'<div class="tl-n">'+x.n+'</div>':'')+(x.dir?'<a class="tl-dir" href="'+dirUrl(x.dir[0],x.dir[1],x.dir[2])+'" target="_blank">🧭 查看路線與即時時間</a>':'');
+      body=icon+nm+badge+(x.en?'<small>'+x.en+'</small>':'')+(x.n?'<div class="tl-n">'+x.n+'</div>':'')+(x.h?'<div class="tl-h">🕒 營業：'+x.h+'</div>':'')+(x.dir?'<a class="tl-dir" href="'+dirUrl(x.dir[0],x.dir[1],x.dir[2])+'" target="_blank">🧭 查看路線與即時時間</a>':'');
     }
     h+='<div class="tl-row k-'+x.k+'"><div class="tl-t">'+t+'</div><div class="tl-dot"></div><div class="tl-b">'+body+'</div></div>';
   });
@@ -1166,26 +1237,26 @@ function renderSideRail(){
     if(f){ setTimeout(()=>{const el=document.getElementById('day-'+f[1]); if(el) el.scrollIntoView({block:'start'}); upd();},600); } }catch(_){}
 }
 
-const PLACES={1:'台北 Taipei → 奧克蘭 Auckland → 皇后鎮 Queenstown',2:'皇后鎮 Queenstown・米佛峽灣 Milford Sound',3:'皇后鎮 Queenstown・斯基珀斯峽谷 Skippers Canyon',4:'皇后鎮 Queenstown・華特峰 Walter Peak',5:'瓦納卡 Wānaka・卡德羅納 Cardrona',6:'皇后鎮 Queenstown → 蒂卡波 Tekapo',7:'蒂卡波 Tekapo・庫克山 Aoraki / Mt Cook',8:'蒂卡波 Tekapo → 基督城 Christchurch',9:'基督城 Christchurch → 奧克蘭 Auckland',10:'奧克蘭 Auckland・德文波特 Devonport／懷希基島 Waiheke',11:'奧克蘭 Auckland・哈比屯 Hobbiton',12:'奧克蘭 Auckland → 台北 Taipei'};
+const PLACES={1:'台北 Taipei → 奧克蘭 Auckland → 皇后鎮 Queenstown',2:'皇后鎮 Queenstown・米佛峽灣 Milford Sound',3:'皇后鎮 Queenstown・斯基珀斯峽谷 Skippers Canyon',4:'皇后鎮 Queenstown・華特峰 Walter Peak',5:'瓦納卡 Wānaka・卡德羅納 Cardrona',6:'皇后鎮 Queenstown → 蒂卡波 Tekapo',7:'蒂卡波 Tekapo・庫克山 Aoraki / Mt Cook',8:'蒂卡波 Tekapo → 基督城 Christchurch',9:'基督城 Christchurch → 奧克蘭 Auckland',10:'奧克蘭 Auckland・哈比屯 Hobbiton',11:'奧克蘭 Auckland・德文波特 Devonport',12:'奧克蘭 Auckland → 台北 Taipei'};
 function togglePanel(id,btn){ const el=document.getElementById(id); if(!el) return; const open=el.hasAttribute('hidden'); if(open) el.removeAttribute('hidden'); else el.setAttribute('hidden',''); btn.classList.toggle('on',open); }
 
 const UNIT_B=[['吐司',8,'片'],['火腿／培根',4,'片'],['起司片',4,'片'],['雞蛋',4,'顆'],['牛奶',0.5,'L'],['水果（香蕉／蘋果）',4,'個'],['優格',4,'杯']];
 const UNIT_L=[['現成三明治或肉派',4,'個'],['水果（香蕉／蘋果）',4,'個'],['點心／餅乾',4,'包']];
 const SHOP=[
- {id:'p1',date:'12/23(三) 入住後',where:'皇后鎮超市（Pak’nSave／New World）',q:'supermarket Queenstown',rows:[
+ {id:'p1',date:'12/23(三) 入住後',where:'Pak’nSave Queenstown（302 Hawthorne Dr, Frankton）',q:'PAK’nSAVE Queenstown, 302 Hawthorne Dr, Frankton',rows:[
   ['12/24(四)','b',1,'07:20 前就要集合，無法現買'],['12/24(四)','l',1,'米佛峽灣一日遊不含午餐'],
   ['12/25(五)','b',1,'聖誕節超市公休'],['12/25(五)','l',1,'聖誕節超市公休'],
-  ['12/26(六)','b',1,'12/25 公休，12/24 約 20:15 才回市區，超市可能已關']],extra:['飲用水 1 箱','洗碗精、垃圾袋（4人份）']},
- {id:'p2',date:'12/26(六) Skyline 之後',where:'皇后鎮超市',q:'supermarket Queenstown',rows:[
+  ['12/26(六)','b',1,'12/25 公休，12/24 約 20:15 才回市區，超市可能已關']],extra:['飲用水 1 箱','洗碗精、垃圾袋（4人份）','12/25 聖誕晚餐若選自煮：4 人份備料（烤雞或羊排、沙拉、麵包、甜點；12/24、12/25 超市休）']},
+ {id:'p2',date:'12/26(六) Skyline 之後',where:'FreshChoice（64 Gorge Rd）',q:'FreshChoice Queenstown, 64 Gorge Rd',rows:[
   ['12/27(日)','b',1,'沒有預訂行程，在住宿吃早餐最方便'],['12/28(一)','b',1,'退房日，離開皇后鎮前最後一次採買機會']],extra:[]},
- {id:'p3',date:'12/28(一) 約 14:45',where:'Twizel 鎮上超市',q:'supermarket Twizel',rows:[
+ {id:'p3',date:'12/28(一) 約 15:00',where:'Twizel 鎮上超市',q:'supermarket Twizel',rows:[
   ['12/29(二)','b',1,'Tekapo 住宿有廚房，Tekapo 小店較貴'],['12/30(三)','b',1,'同上']],extra:['12/29 冰川健行前輕食：能量棒／堅果 4 份','若不確定 Twizel 超市營業，12/26 在皇后鎮一併買']},
  {id:'p4',date:'12/30(三) 入住後',where:'基督城（Southwark 附近超市）',q:'supermarket near Southwark Hotel Christchurch',rows:[
   ['12/31(四)','b',1,'08:00 前要到機場，早餐前一晚備好']],extra:[]},
  {id:'p5',date:'12/31(四) 下午',where:'奧克蘭（Quest on Hobson 附近超市）',q:'supermarket near Quest on Hobson Auckland',rows:[
-  ['1/2(五)','b',1,'06:30 前吃完出門 Hobbiton；元旦營業時間可能縮短，先買'],['1/3(日)','b',1,'Siyi 07:00 就出發，建議前晚備好']],extra:[]},
+  ['1/1(五)','b',1,'元旦營業時間可能縮短，12/31 先買好；Hobbiton 小團不含午餐，也可順便備小零食'],['1/2(六)','b',1,'最後一晚，早餐可從容吃'],['1/3(日)','b',1,'Siyi 07:00 就出發，建議前晚備好']],extra:[]},
 ];
-const BUYAT={'2b':'12/23 皇后鎮超市','2l':'12/23 皇后鎮超市','3b':'12/23 皇后鎮超市','3l':'12/23 皇后鎮超市','4b':'12/23 皇后鎮超市','5b':'12/26 皇后鎮超市','6b':'12/26 皇后鎮超市','7b':'12/28 Cromwell／Twizel 超市','8b':'12/28 Cromwell／Twizel 超市','9b':'12/30 基督城超市','11b':'12/31 奧克蘭超市','12b':'12/31 奧克蘭超市'};
+const BUYAT={'2b':'12/23 皇后鎮超市','2l':'12/23 皇后鎮超市','3b':'12/23 皇后鎮超市','3l':'12/23 皇后鎮超市','4b':'12/23 皇后鎮超市','5b':'12/26 皇后鎮超市','6b':'12/26 皇后鎮超市','7b':'12/28 Cromwell／Twizel 超市','8b':'12/28 Cromwell／Twizel 超市','9b':'12/30 基督城超市','10b':'12/31 奧克蘭超市','11b':'12/31 奧克蘭超市','12b':'12/31 奧克蘭超市'};
 function shopTotals(g){
   const m={},order=[];
   const add=(u,n)=>u.forEach(x=>{ if(!m[x[0]]){m[x[0]]={q:0,u:x[2]};order.push(x[0]);} m[x[0]].q+=x[1]*n; });
@@ -1205,6 +1276,8 @@ function renderShopList(){
       '<div style="font-size:.78rem;color:var(--ink-soft);margin:.6rem 0 .1rem">建議採買內容</div>'+
       items.map((it,i)=>{const id='sh_'+g.id+'_'+i;return '<label style="display:flex;gap:.5rem;align-items:flex-start;padding:.25rem 0;font-size:.85rem;"><input type="checkbox" '+(musts[id]?'checked':'')+' onchange="toggleMust(\''+id+'\')"><span>'+it+'</span></label>';}).join('')+'</div>';
   });
+  h+='<div class="card"><h3>🍜 亞洲食材（Asian Mart）<span class="st st-ai">AI建議</span></h3><div style="font-size:.82rem;margin-bottom:.5rem">📍 <a href="https://maps.app.goo.gl/3zTcn8mC3rV7qsdT9?g_st=ic" target="_blank" style="color:inherit;border-bottom:1px solid var(--gold)">Asian Mart 皇后鎮亞洲超市（19 Shotover St）</a><br><b>採買日期：12/23(三) 約 18:30</b>，營業時間約 10:00–20:00（第三方資料，先確認）</div>'+
+    ['泡麵（數量自訂）','即食白飯／白米','醬料：醬油、辣椒醬','海苔、零食、飲料','（想買的亞洲食材自己加）'].map((it,i)=>{const id='sh_asia_'+i;return '<label style="display:flex;gap:.5rem;align-items:flex-start;padding:.25rem 0;font-size:.85rem;"><input type="checkbox" '+(musts[id]?'checked':'')+' onchange="toggleMust(\''+id+'\')"><span>'+it+'</span></label>';}).join('')+'</div>';
   return h;
 }
 
@@ -1233,7 +1306,7 @@ const HOTELS_SUMMARY = [
 function renderBookingView(){
   const w=document.getElementById('bookingWrap'); if(!w) return;
   let h='<div class="info-block"><h3>🏨 住宿總覽（皆不含早餐）</h3>'+HOTELS_SUMMARY.map(r=>`<div class="info-item"><div class="ii-t"><a href="${r[4]}" target="_blank" style="color:inherit">${r[1]}</a>　<span style="font-weight:400;color:var(--ink-soft)">${r[0]}</span></div><div class="ii-d">${r[2]}<br><b>停車：</b>${r[3]}</div></div>`).join('')+'</div>';
-  h+='<div class="info-block"><h3>🧾 旅行社資訊</h3><div class="info-item"><div class="ii-t">NZ Mini Tours｜團號 SG261223GY</div><div class="ii-d">聯絡人 Roxie Fu｜WhatsApp／手機 +64 21475025｜info@minitours.co.nz<br><b>尾款 NZD 18,772，12/12 到期</b>（發票 INV-0703，已扣訂金 NZD 2,100）</div></div></div>';
+  h+='<div class="info-block"><h3>🧾 旅行社資訊</h3><div class="info-item"><div class="ii-t">NZ Mini Tours｜團號 SG261223GY</div><div class="ii-d">聯絡人 Roxie Fu｜WhatsApp／手機 +64 21475025｜info@minitours.co.nz</div></div></div>';
   h+='<div class="info-block"><h3>🎟️ 活動與接送預訂（依日期）</h3>';
   DAYS.filter(d=>d.book).forEach(d=>{
     h+=`<div class="book-card"><div class="b-title">DAY ${d.id}｜${d.date}｜${d.title}</div>${d.book.map(r=>`<div class="b-row"><div class="b-k">${r[0]}</div><div class="b-v ${r[2]?'b-warn':''}">${r[1]}</div></div>`).join('')}</div>`;
@@ -1393,7 +1466,7 @@ function renderFxTable(){
 }
 
 /* =================== LISTS =================== */
-const DEFAULT_CHECKLIST = ['護照效期6個月以上','NZeTA電子旅行授權＋IVL（出發前至少72小時）','NZTD旅行者聲明（抵達前24小時內）','國際駕照（自駕用）','旅遊保險','刷卡額度確認／通知銀行海外用卡','轉接頭（Type I）與行動電源','保暖外套、防水外套','防曬乳、墨鏡、帽子','防蟲液（Milford Sound用）','登山健走鞋（清潔乾淨備查）','常備藥品','紐幣現金預先兌換','行前確認Milford Sound/Jet Boat/Walter Peak/Hobbiton/Sky Tower/Dark Sky觀星團訂票狀況'];
+const DEFAULT_CHECKLIST = ['護照效期6個月以上','NZeTA電子旅行授權＋IVL（出發前至少72小時）','NZTD旅行者聲明（出發前24小時起、登機前完成）','國際駕照（自駕用）','旅遊保險','刷卡額度確認／通知銀行海外用卡','轉接頭（Type I）與行動電源','保暖外套、防水外套','防曬乳、墨鏡、帽子','防蟲液（Milford Sound用）','登山健走鞋（清潔乾淨備查）','常備藥品','紐幣現金預先兌換','行前確認Milford Sound/Jet Boat/Walter Peak/Hobbiton/Sky Tower/Dark Sky觀星團訂票狀況'];
 let lists = { checklist: null, shopping: [], todo: [] };
 function renderList(key){
   const body = document.getElementById(key+'Body');
@@ -1409,7 +1482,7 @@ async function deleteItem(key,i){ lists[key].splice(i,1); await saveState('lists
 
 
 /* =================== 繁／簡切換 =================== */
-const SC={"rm": {"輕鬆": "轻松", "必喝飲料": "必喝饮料", "也可以不排活動": "也可以不排活动", "市中心花園散步": "市中心花园散步", "紐西蘭沒有一般觀光客": "新西兰没有一般观光客", "預估": "预估", "眼鏡": "眼镜", "各自在飯店大廳等候": "各自在饭店大厅等候", "非緊急健康諮詢": "非紧急健康咨询", "建議前晚備好": "建议前晚备好", "也是欣賞": "也是欣赏", "霧凇": "雾凇", "建議抓早上": "建议抓早上", "之後由業者團體接送": "之后由业者团体接送", "防曬": "防晒", "紐西蘭靠左行駛": "新西兰靠左行驶", "步行約": "步行约", "遠方正對紐西蘭最高峰": "远方正对新西兰最高峰", "實用": "实用", "動植物製品入境台灣需依規定申報": "动植物制品入境台湾需依规定申报", "有時間才走": "有时间才走", "罰款": "罚款", "澳幣": "澳币", "刷卡額度確認": "刷卡额度确认", "建議前晚備好早餐": "建议前晚备好早餐", "開始": "开始", "台灣晶片護照可用": "台湾芯片护照可用", "可市區散步或休息": "可市区散步或休息", "也可在機場簡餐": "也可在机场简餐", "國內線": "国内线", "堅果": "坚果", "維多利亞式老屋與海灘": "维多利亚式老屋与海滩", "特別是奧克蘭跨年夜": "特别是奥克兰跨年夜", "紐西蘭比台灣快": "新西兰比台湾快", "鄭捷方": "郑捷方", "用車期間的飯店": "用车期间的饭店", "已確認": "已确认", "駕駛與全車乘客都要繫安全帶": "驾驶与全车乘客都要系安全带", "起自駕": "起自驾", "市區內步行": "市区内步行", "時間": "时间", "第一天取車後可順路採買": "第一天取车后可顺路采买", "旅行社資訊": "旅行社信息", "分鐘": "分钟", "旅客聯絡資訊": "旅客联系信息", "人數": "人数", "或文化體驗前請先聽現場指示": "或文化体验前请先听现场指示", "日期欄位寫": "日期字段写", "蘋果": "苹果", "本人號碼": "本人号码", "當地": "当地", "手機": "手机", "有霧": "有雾", "取車需有駕駛人的國際駕照": "取车需有驾驶人的国际驾照", "觀星前先吃飽": "观星前先吃饱", "視剩餘時間彈性安排": "视剩余时间弹性安排", "約翰山天文台": "约翰山天文台", "適合觀星前先吃飽": "适合观星前先吃饱", "防曬帽": "防晒帽", "鮭魚場午餐": "鲑鱼场午餐", "應付": "应付", "紅光為佳": "红光为佳", "今天上午還車": "今天上午还车", "哈比屯電影場景": "哈比屯电影场景", "明天上午還車": "明天上午还车", "村內出發": "村内出发", "抵達前": "抵达前", "國際駕照": "国际驾照", "抵達皇后鎮取車": "抵达皇后镇取车", "請先備好早午餐食材": "请先备好早午餐食材", "到機場": "到机场", "結束": "结束", "開始新增項目吧": "开始添加项目吧", "自備午餐": "自备午餐", "注意隨身財物": "注意随身财物", "早餐各自要不要起來處理都可以": "早餐各自要不要起来处理都可以", "退房當天": "退房当天", "佔地廣闊的私人農場": "占地广阔的私人农场", "請檢查網路後重試": "请检查网络后重试", "即抵達": "即抵达", "入境生物安全規定嚴格": "入境生物安全规定严格", "華特峰牧場": "华特峰牧场", "買酒需出示證件": "买酒需出示证件", "領一些紐幣現金": "领一些纽币现金", "團號": "团号", "國際線提早約": "国际线提早约", "雙黃線不超車": "双黄线不超车", "陳思漪": "陈思漪", "上車方式": "上车方式", "前一晚先備好三明治": "前一晚先备好三明治", "聖誕晚餐務必先訂位": "圣诞晚餐务必先订位", "適合薰衣草園之後的午餐": "适合薰衣草园之后的午餐", "住宿總覽": "住宿总览", "必買": "必买", "頁面將重新整理": "页面将刷新", "尚無支出紀錄": "尚无支出纪录", "出發前先確認": "出发前先确认", "天際線": "天际线", "旅行社名單推薦": "旅行社名单推荐", "預計抵機場": "预计抵机场", "聖誕晚餐": "圣诞晚餐", "個人筆記": "个人笔记", "抵達後直接在機場租車櫃檯取自駕車": "抵达后直接在机场租车柜台取自驾车", "急難救助": "急难救助", "退房前自備早餐": "退房前自备早餐", "地圖即時時間": "地图即时时间", "沙蠅多的地方": "沙蝇多的地方", "小時": "小时", "備份與還原": "备份与还原", "觀景點": "观景点", "正在取得即時匯率": "正在取得即时汇率", "鮭魚場": "鲑鱼场", "護照或照片證件": "护照或照片证件", "資料只存在這個瀏覽器裡": "数据只存在这个浏览器里", "是沿途必停的經典觀景點": "是沿途必停的经典观景点", "湖畔景觀咖啡餐廳": "湖畔景观咖啡餐厅", "全日約": "全日约", "騎馬組": "骑马组", "預計出發": "预计出发", "集合時間": "集合时间", "量販": "量贩", "可入境隨俗": "可入境随俗", "環境與生態規範": "环境与生态规范", "一併買": "一并买", "請輸入正確金額": "请输入正确金额", "必須穿長褲": "必须穿长裤", "四張電子票": "四张电子票", "新增待辦事項": "添加待办事项", "路線會經過": "路线会经过", "冰河直升機健行": "冰河直升机健行", "車程與步行時間是我依地址估的": "车程与步行时间是我依地址估的", "請自備": "请自备", "蒂卡波星空保護區": "蒂卡波星空保护区", "可匯出備份檔": "可导出备份档", "機票資訊": "机票信息", "纜車": "缆车", "先後抵達皇后鎮機場": "先后抵达皇后镇机场", "旅客資料表填寫": "旅客数据表填写", "小時申請": "小时申请", "信用卡與租車帳單核對": "信用卡与租车帐单核对", "視天候": "视天候", "停車費另計": "停车费另计", "預約編號": "预约编号", "已訂行程": "已订行程", "自備水瓶": "自备水瓶", "備水與零食": "备水与零食", "機場退稅制度": "机场退税制度", "渡輪行程帶防風外套": "渡轮行程带防风外套", "結束後可直接用餐": "结束后可直接用餐", "住宿有廚房": "住宿有厨房", "中午返回皇后鎮會合": "中午返回皇后镇会合", "免預約": "免预约", "奧克蘭機場": "奥克兰机场", "自來水可直接生飲": "自来水可直接生饮", "含直升機": "含直升机", "陣雨": "阵雨", "晚上才回到市區": "晚上才回到市区", "近距離走在紐西蘭最大冰河上": "近距离走在新西兰最大冰河上", "攜帶蜂蜜": "携带蜂蜜", "活動本身約": "活动本身约", "約預留": "约预留", "奧克蘭治安較差": "奥克兰治安较差", "自備早餐與水": "自备早餐与水", "不餵食野生動物": "不喂食野生动物", "入境海關": "入境海关", "開車到飯店": "开车到饭店", "有時間才去": "有时间才去", "開車回": "开车回", "與海外金融卡常不通用": "与海外金融卡常不通用", "機場直接取自駕車": "机场直接取自驾车", "九曲十三彎下坡建議": "九曲十三弯下坡建议", "晚餐請早點決定": "晚餐请早点决定", "結束後約": "结束后约", "此區降雨頻繁": "此区降雨频繁", "旅行社已訂行程": "旅行社已订行程", "即使陰天也要擦": "即使阴天也要擦", "駁車客滿即開": "驳车客满即开", "號國道經": "号国道经", "的海鮮市集": "的海鲜市集", "櫻桃與水果攤": "樱桃与水果摊", "帶帽子": "带帽子", "煙火的絕佳角度": "烟火的绝佳角度", "來源": "来源", "纜車滑草": "缆车滑草", "長途飛行後建議提早休息": "长途飞行后建议提早休息", "華特峰": "华特峰", "是國際暗空保護區": "是国际暗空保护区", "今晚是最後一晚": "今晚是最后一晚", "做什麼": "做什么", "預訂行程集合表": "预订行程集合表", "沿途水果攤與小鎮超市": "沿途水果摊与小镇超市", "開車出發": "开车出发", "非急難重大事件請勿撥打": "非急难重大事件请勿拨打", "訂位人": "订位人", "可離線下載南島地圖": "可脱机下载南岛地图", "住宿開車約": "住宿开车约", "搭機": "搭机", "記得通知銀行海外用卡": "记得通知银行海外用卡", "納尼亞取景地": "纳尼亚取景地", "退房前吃完並整理行李": "退房前吃完并整理行李", "記得加滿油": "记得加满油", "降落冰河上進行專業嚮導帶領的冰河健行": "降落冰河上进行专业向导带领的冰河健行", "機場簡餐": "机场简餐", "可略過": "可略过", "超市可採買": "超市可采买", "冰河峽灣遊船一日遊": "冰河峡湾游船一日游", "黑皮諾": "黑皮诺", "可聯絡": "可联系", "車輛已在": "车辆已在", "皇后鎮": "皇后镇", "車程我沒查到可靠數字": "车程我没查到可靠数字", "實用資訊": "实用信息", "生物安全申報": "生物安全申报", "中午場": "中午场", "先到的人先辦取車手續": "先到的人先办取车手续", "後入住": "后入住", "導遊": "导游", "聯絡人": "联系人", "大餅乾": "大饼干", "也沒有": "也没有", "護照效期": "护照效期", "飯店一般不附拖鞋": "饭店一般不附拖鞋", "自駕用": "自驾用", "網頁": "网页", "生活習慣與作息": "生活习惯与作息", "防曬乳": "防晒乳", "冰川健行前輕食": "冰川健行前轻食", "檢查護照": "检查护照", "部分餐廳營業": "部分餐厅营业", "依各自時間": "依各自时间", "與機場報到": "与机场报到", "車程": "车程", "開船": "开船", "上午分組": "上午分组", "應分": "应分", "或機場簡餐": "或机场简餐", "是紐西蘭最著名的拍照地標之一": "是新西兰最著名的拍照地标之一", "午間可在": "午间可在", "務必先訂位": "务必先订位", "建議先確認": "建议先确认", "門票": "门票", "必備": "必备", "即時匯率取得失敗": "即时汇率取得失败", "紐西蘭看醫生費用高昂": "新西兰看医生费用高昂", "淘金歷史老街散步": "淘金历史老街散步", "渡輪到海邊小鎮散步": "渡轮到海边小镇散步", "還車前加滿油": "还车前加满油", "品項較多": "品项较多", "自備食材": "自备食材", "另備洗碗精": "另备洗碗精", "含遊船約": "含游船约", "馬塔馬塔": "马塔马塔", "雲端同步設定": "云端同步设置", "聖誕": "圣诞", "早晚涼": "早晚凉", "營業時間與距離請出發前確認": "营业时间与距离请出发前确认", "返回皇后鎮": "返回皇后镇", "薰衣草園門票": "薰衣草园门票", "亮點": "亮点", "旅行者聲明": "旅行者声明", "當天只安排晚餐": "当天只安排晚餐", "號國道約": "号国道约", "草地可能泥濘": "草地可能泥泞", "點出門皆可": "点出门皆可", "元旦當天部分店家公休": "元旦当天部分店家公休", "出發前先查營業時間": "出发前先查营业时间", "屬體力較吃重的一天": "属体力较吃重的一天", "順路": "顺路", "備案": "备案", "無法連線匯率服務": "无法连接汇率服务", "酒駕標準嚴格": "酒驾标准严格", "車輛": "车辆", "建議": "建议", "另需繳": "另需缴", "因日期較遠尚無法預測": "因日期较远尚无法预测", "旅客資料表未附": "旅客数据表未附", "當日來回": "当日来回", "三個沿途停靠點擇一就好": "三个沿途停靠点择一就好", "綠龍客棧": "绿龙客栈", "渡輪出遊": "渡轮出游", "液體請放托運": "液体请放托运", "四幣別對台幣速覽": "四币别对台币速览", "小店較貴": "小店较贵", "海鮮午餐": "海鲜午餐", "電壓": "电压", "尚未新增旅伴": "尚未添加旅伴", "趟滑草車道體驗": "趟滑草车道体验", "抵達是南半球夏季": "抵达是南半球夏季", "出發前再向": "出发前再向", "鎮上晚餐": "镇上晚餐", "資料": "数据", "自行步行至集合點": "自行步行至集合点", "碎石路夜間慢行": "碎石路夜间慢行", "與本行程不符": "与本行程不符", "變色龍觀星團": "变色龙观星团", "保險與安全": "保险与安全", "紐西蘭人普遍隨和": "新西兰人普遍随和", "港邊聚集人潮倒數跨年": "港边聚集人潮倒数跨年", "分帳建議": "分帐建议", "騎馬": "骑马", "飲用水": "饮用水", "三人分三個時段離開": "三人分三个时段离开", "建議提早": "建议提早", "變色龍": "变色龙", "多數店家可刷卡": "多数店家可刷卡", "海關以護照比對": "海关以护照比对", "自駕行程即將結束": "自驾行程即将结束", "一日遊": "一日游", "旅行社推薦": "旅行社推荐", "可選": "可选", "不趕時間": "不赶时间", "會處理訪客意外傷害": "会处理访客意外伤害", "或改到港邊卡位看煙火": "或改到港边卡位看烟火", "月櫻桃季": "月樱桃季", "預計抵機場時間皆符合": "预计抵机场时间皆符合", "世界首個商業高空彈跳地": "世界首个商业蹦极地", "暫無資料": "暂无数据", "備選": "备选", "只補急需": "只补急需", "瓦納卡": "瓦纳卡", "紐幣": "纽币", "返回市區": "返回市区", "狀態": "状态", "預約目前確認中": "预约目前确认中", "成排薰衣草田背倚南阿爾卑斯山脈": "成排薰衣草田背倚南阿尔卑斯山脉", "實際分攤可在記帳頁調整": "实际分摊可在记帐页调整", "回程三個時段離開": "回程三个时段离开", "陽光紫外線很強": "阳光紫外线很强", "農場小吃與羊駝": "农场小吃与羊驼", "直接出門去吃午餐": "直接出门去吃午餐", "紐西蘭多數商店只收": "新西兰多数商店只收", "推薦的": "推荐的", "時差": "时差", "預設全選": "缺省全选", "請用地圖確認再決定": "请用地图确认再决定", "早餐與午餐": "早餐与午餐", "毛利人視頭部為神聖": "毛利人视头部为神圣", "貨幣與現金": "货币与现金", "沿途吊橋眺望冰河溪谷": "沿途吊桥眺望冰河溪谷", "參加此團": "参加此团", "人很重視這個禮貌": "人很重视这个礼貌", "檔案格式不正確": "文件格式不正确", "薰衣草保養品": "薰衣草保养品", "資料已透過本頁儲存機制自動保存": "数据已通过本页保存机制自动保存", "冰河融水造就的土耳其藍湖泊": "冰河融水造就的土耳其蓝湖泊", "乳製品": "乳制品", "夜間與清晨注意野生動物與羊群": "夜间与清晨注意野生动物与羊群", "奧克蘭外海的酒莊之島": "奥克兰外海的酒庄之岛", "抵台後自理": "抵台后自理", "約等於": "约等于", "含渡輪來回": "含渡轮来回", "新鮮蔬果": "新鲜蔬果", "免費停車": "免费停车", "旅行社建議": "旅行社建议", "彎多路窄": "弯多路窄", "停車費需另付": "停车费需另付", "加入帳本": "加入帐本", "最後一晚": "最后一晚", "出門": "出门", "食品入境台灣需符合規定": "食品入境台湾需符合规定", "已結清": "已结清", "悠閒準備跨年夜": "悠闲准备跨年夜", "帶防曬與墨鏡": "带防晒与墨镜", "可買明天午餐的肉派或三明治": "可买明天午餐的肉派或三明治", "請依發票上資訊辦理": "请依发票上信息办理", "個月以上": "个月以上", "相機防水袋": "相机防水袋", "峽灣一日遊": "峡湾一日游", "旅行社推薦麵包店": "旅行社推荐面包店", "餅乾": "饼干", "會很晚睡": "会很晚睡", "聖誕節": "圣诞节", "轉機簡餐": "转机简餐", "常備藥品": "常备药品", "建議確認船班": "建议确认船班", "農場導覽": "农场导览", "晴時多雲": "晴时多云", "農場": "农场", "各項規定出發前仍以官方公告為準": "各项规定出发前仍以官方公告为准", "美食廣場": "美食广场", "為開放日": "为开放日", "持旅行社優惠券享": "持旅行社优惠券享", "集合地點": "集合地点", "帳單匯款至旅行社": "帐单汇款至旅行社", "場次約": "场次约", "昨晚觀星團較晚結束": "昨晚观星团较晚结束", "地圖搜尋": "地图搜索", "伴手禮": "伴手礼", "分鐘到公車站旁木長椅": "分钟到公车站旁木长椅", "皇后鎮碼頭出發": "皇后镇码头出发", "確認是否提供": "确认是否提供", "到基督城機場": "到基督城机场", "渡輪約": "渡轮约", "湖邊風大": "湖边风大", "司機": "司机", "先備好": "先备好", "箭鎮": "箭镇", "僅現場販售": "仅现场贩售", "皆為免費停車": "皆为免费停车", "鞋底與裝備要刷乾淨": "鞋底与装备要刷干净", "請帶防蟲液": "请带防虫液", "最後採購伴手禮": "最后采购伴手礼", "當作心意": "当作心意", "淘金歷史老街": "淘金历史老街", "留意海外刷卡帳單": "留意海外刷卡帐单", "無法取得": "无法取得", "自備早餐": "自备早餐", "米佛峽灣": "米佛峡湾", "護照與信用卡": "护照与信用卡", "早餐各自處理": "早餐各自处理", "冰川健行前的輕食": "冰川健行前的轻食", "手機與證件分開放": "手机与证件分开放", "穿長褲": "穿长裤", "不收美國運通": "不收美国运通", "村內的飯店餐廳與咖啡館": "村内的饭店餐厅与咖啡馆", "特威澤爾": "特威泽尔", "變色龍觀星": "变色龙观星", "沿途可見魔戒取景地與淘金遺跡": "沿途可见魔戒取景地与淘金遗迹", "若順遊": "若顺游", "連住中": "连住中", "煙火": "烟火", "出發約": "出发约", "進入毛利會所": "进入毛利会所", "鸚鵡": "鹦鹉", "下午自由時間若體力還夠": "下午自由时间若体力还够", "不想再排行程直接回飯店休息也很好": "不想再排行程直接回饭店休息也很好", "夜間氣溫低": "夜间气温低", "健行後": "健行后", "基督城市中心的室內美食市集": "基督城市中心的室内美食市集", "機場到飯店開車約": "机场到饭店开车约", "從住宿步行到集合點": "从住宿步行到集合点", "觀景台門票需提前訂": "观景台门票需提前订", "並填入訂位時間": "并填入订位时间", "保暖中層": "保暖中层", "通知銀行海外用卡": "通知银行海外用卡", "酒店停車另計費用": "酒店停车另计费用", "開車出發往": "开车出发往", "再換乘噴射快艇在": "再换乘喷射快艇在", "點心": "点心", "請留意通知": "请留意通知", "出發前至少": "出发前至少", "峽谷": "峡谷", "行前準備": "行前准备", "港邊": "港边", "要觀星": "要观星", "紙板教堂": "纸板教堂", "防風防水外套": "防风防水外套", "景點停車場的車內竊盜很常見": "景点停车场的车内窃盗很常见", "旅遊管家": "旅游管家", "營業時間縮短或休息": "营业时间缩短或休息", "單號": "单号", "紐西蘭最高峰": "新西兰最高峰", "煙火觀景位須提前訂位": "烟火观景位须提前订位", "路上補貨": "路上补货", "商店可能較早收": "商店可能较早收", "自備三明治": "自备三明治", "前先吃簡餐": "前先吃简餐", "機場取自駕車": "机场取自驾车", "匯入備份": "导入备份", "紐西蘭習俗與生活提醒": "新西兰习俗与生活提醒", "經濟艙": "经济舱", "建議出發前至少": "建议出发前至少", "直升機冰川健行": "直升机冰川健行", "艙等": "舱等", "海外提款可能有手續費": "海外提款可能有手续费", "少見的日式料理店": "少见的日式料理店", "請至少選擇一位均分對象": "请至少选择一位均分对象", "需更早辦理租車還車": "需更早办理租车还车", "依登機時間": "依登机时间", "連住第": "连住第", "不要摸別人的頭": "不要摸别人的头", "親切": "亲切", "補餐": "补餐", "請提前": "请提前", "紐幣現金預先兌換": "纽币现金预先兑换", "瓦納卡在地人氣早午餐咖啡館": "瓦纳卡在地人气早午餐咖啡馆", "垃圾自己帶走": "垃圾自己带走", "非旅遊當日預報": "非旅游当日预报", "保暖薄層": "保暖薄层", "分鐘上坡": "分钟上坡", "出發前請確認保險範圍": "出发前请确认保险范围", "含緩衝": "含缓冲", "前到碼頭": "前到码头", "開車返回皇后鎮": "开车返回皇后镇", "預留車程": "预留车程", "團體巴士": "团体巴士", "應收": "应收", "適合抵達後散步舒展": "适合抵达后散步舒展", "防風防水外層": "防风防水外层", "下車點": "下车点", "也不含行李遺失": "也不含行李遗失", "以官方公告為準": "以官方公告为准", "帳單上會註明": "帐单上会注明", "於飯店上車": "于饭店上车", "高山鮭魚": "高山鲑鱼", "清潔乾淨備查": "清洁干净备查", "可下載": "可下载", "碼頭邊": "码头边", "位同行的聯絡電話": "位同行的联系电话", "地震後的臨時教堂": "地震后的临时教堂", "峽谷間的速度感": "峡谷间的速度感", "果醬與在地食品": "果酱与在地食品", "市區夜間": "市区夜间", "公共廁所與垃圾桶使用要乾淨": "公共厕所与垃圾桶使用要干净", "沿線": "沿线", "米飯與熟悉口味": "米饭与熟悉口味", "抵達後會合": "抵达后会合", "含市區接送": "含市区接送", "纜車站": "缆车站", "港邊卡位看煙火": "港边卡位看烟火", "九曲十三彎建議": "九曲十三弯建议", "路上的趣味景點": "路上的趣味景点", "變色龍中文觀星團": "变色龙中文观星团", "常見問候": "常见问候", "沿途小鎮": "沿途小镇", "鎮上集合": "镇上集合", "請前一晚先整理好行李並確認早餐": "请前一晚先整理好行李并确认早餐", "農場導覽組": "农场导览组", "需自備或在船上購買": "需自备或在船上购买", "不議價": "不议价", "點地名可開": "点地名可开", "山上風大偏涼": "山上风大偏凉", "車程來回約": "车程来回约", "超市採買清單": "超市采买清单", "更新時間": "更新时间", "扣除轉機與飯店入住": "扣除转机与饭店入住", "單據顯示": "单据显示", "每人總支出": "每人总支出", "我們排的重點": "我们排的重点", "住宿步行約": "住宿步行约", "船頭風大": "船头风大", "住宿已確認": "住宿已确认", "單線橋看標誌": "单线桥看标志", "詳細份量見": "详细份量见", "請預留彈性": "请预留弹性", "導覽": "导览", "違者最低": "违者最低", "觀星團訂票狀況": "观星团订票状况", "天氣預報": "天气预报", "人平均尾款約": "人平均尾款约", "胸罩圍籬": "胸罩围篱", "標價已含稅": "标价已含税", "中午熱": "中午热", "不做換算": "不做换算", "就要出發": "就要出发", "小時內": "小时内", "已還原": "已还原", "現成三明治或肉派": "现成三明治或肉派", "手機相機用防水袋或掛繩": "手机相机用防水袋或挂绳", "活動需完整一天": "活动需完整一天", "與市區行程可步行或搭船": "与市区行程可步行或搭船", "聯絡電話": "联系电话", "行程後": "行程后", "不是小費": "不是小费", "含渡輪": "含渡轮", "優格": "优格", "租車": "租车", "點多出發前往機場": "点多出发前往机场", "車停飯店即可": "车停饭店即可", "請依各自接送時間退房": "请依各自接送时间退房", "分類": "分类", "但需注意回程渡輪班次": "但需注意回程渡轮班次", "台灣護照免簽但強制申辦": "台湾护照免签但强制申办", "明細": "明细", "變色龍中文觀星": "变色龙中文观星", "旅客資料表": "旅客数据表", "紐西蘭緊急": "新西兰紧急", "新增項目": "添加项目", "預計約": "预计约", "穿著": "穿着", "下午合體": "下午合体", "參觀地震後的臨時教堂": "参观地震后的临时教堂", "適合輕鬆散步": "适合轻松散步", "跨年夜務必訂位": "跨年夜务必订位", "注意事項": "注意事项", "多數地方可刷卡": "多数地方可刷卡", "機場免稅店": "机场免税店", "項目名稱": "项目名称", "集合點": "集合点", "預計中午抵達基督城": "预计中午抵达基督城", "旅伴人數": "旅伴人数", "冰川反光強": "冰川反光强", "聯絡資訊": "联系信息", "碼頭": "码头", "旅遊保險": "旅游保险", "洋蔥式穿法": "洋葱式穿法", "路上順便停靠": "路上顺便停靠", "確認中": "确认中", "港邊人潮多": "港边人潮多", "天氣": "天气", "集合報到": "集合报到", "活動開始": "活动开始", "自駕須知": "自驾须知", "依航班時間": "依航班时间", "機上早餐": "机上早餐", "靴等裝備請向業者或": "靴等装备请向业者或", "河上游最窄峽谷中飛速迴旋": "河上游最窄峡谷中飞速回旋", "渡輪班次依時刻表": "渡轮班次依时刻表", "雲端儲存失敗": "云存储失败", "出發前加油": "出发前加油", "開車出發往基督城": "开车出发往基督城", "需在抵達前": "需在抵达前", "早餐不一定都有人起來吃": "早餐不一定都有人起来吃", "觀星團記得提早晚餐": "观星团记得提早晚餐", "攤位多": "摊位多", "可買生鮮也有現做海鮮餐點": "可买生鲜也有现做海鲜餐点", "可順訪": "可顺访", "訂位代碼": "订位代码", "山區彎道多": "山区弯道多", "每個非已訂項目都標明是": "每个非已订项目都标明是", "雲端連線失敗": "云端连接失败", "綠唇貽貝": "绿唇贻贝", "出發前": "出发前", "除機場接送外": "除机场接送外", "精簡模式": "精简模式", "請預留": "请预留", "的廚房自煮": "的厨房自煮", "超市採買": "超市采买", "毛利文化與社交": "毛利文化与社交", "紅色箭頭方向要讓行": "红色箭头方向要让行", "觀星團天候不佳可能取消或改期": "观星团天候不佳可能取消或改期", "建議停留": "建议停留", "不收小費也完全正常": "不收小费也完全正常", "新增": "添加", "皇后鎮超市": "皇后镇超市", "導覽約": "导览约", "日間防曬": "日间防晒", "訂位": "订位", "發車前往": "发车前往", "新年期間": "新年期间", "開車到基督城機場": "开车到基督城机场", "為主": "为主", "含團體巴士接送": "含团体巴士接送", "超市可能已關": "超市可能已关", "市區散步": "市区散步", "國外撥": "国外拨", "水果攤": "水果摊", "機場接送": "机场接送", "三批先後抵達皇后鎮": "三批先后抵达皇后镇", "花期視當年花況而定": "花期视当年花况而定", "預留休息時間": "预留休息时间", "酒莊與海灘": "酒庄与海滩", "噴射船": "喷射船", "湖上牧場": "湖上牧场", "觀景台門票須提前數月預訂": "观景台门票须提前数月预订", "目前確認中": "目前确认中", "匯出備份": "导出备份", "起點段": "起点段", "卡德羅納": "卡德罗纳", "船程連同接送約": "船程连同接送约", "豬腩蘋果醬派": "猪腩苹果酱派", "冰河切鑿而成的峽灣": "冰河切凿而成的峡湾", "待辦事項": "待办事项", "太陽眼鏡": "太阳眼镜", "景點總覽資料": "景点总览数据", "緊急電話": "紧急电话", "克倫威爾水果攤": "克伦威尔水果摊", "旅行社行程檔案": "旅行社行程文件", "薰衣草園": "薰衣草园", "庫克山": "库克山", "記得預留時間": "记得预留时间", "遊客中心": "游客中心", "分即達": "分即达", "午餐前可先買水果墊肚子": "午餐前可先买水果垫肚子", "需用大括號物件": "需用大括号对象", "聖誕節超市公休": "圣诞节超市公休", "瓦納卡孤樹": "瓦纳卡孤树", "活動與接送預訂": "活动与接送预订", "墨鏡": "墨镜", "午餐為": "午餐为", "餐廳常加收": "餐厅常加收", "旅行社確認薰衣草園": "旅行社确认薰衣草园", "機場報到": "机场报到", "燕麥椰子餅": "燕麦椰子饼", "農場小吃": "农场小吃", "健行鞋等戶外裝備需清潔並主動申報": "健行鞋等户外装备需清洁并主动申报", "使用估算值僅供參考": "使用估算值仅供参考", "防風外套": "防风外套", "中午前往庫克山機場": "中午前往库克山机场", "同樣": "同样", "請點": "请点", "消防統一號碼": "消防统一号码", "孤獨佇立湖中的柳樹": "孤独伫立湖中的柳树", "三文魚派": "三文鱼派", "小費說法參考紐西蘭旅遊局官方": "小费说法参考新西兰旅游局官方", "需大幅繞路": "需大幅绕路", "申請": "申请", "地震後以紙管建成的臨時大教堂": "地震后以纸管建成的临时大教堂", "是這趟旅程最盛大的句點之一": "是这趟旅程最盛大的句点之一", "右駕": "右驾", "中午返回碼頭會合後用餐": "中午返回码头会合后用餐", "確認前請勿當作最終時間": "确认前请勿当作最终时间", "多雲": "多云", "導覽後": "导览后", "自駕上路": "自驾上路", "體力可留給明後天的瓦納卡與自駕": "体力可留给明后天的瓦纳卡与自驾", "分鐘到": "分钟到", "起連住": "起连住", "帽子需綁帶固定": "帽子需绑带固定", "南半球最高建築之一": "南半球最高建筑之一", "肉類製品": "肉类制品", "電子票已有": "电子票已有", "即時路況": "即时路况", "渡輪碼頭步行可達": "渡轮码头步行可达", "等山區小鎮建議備部分": "等山区小镇建议备部分", "紐西蘭南北島紀行": "新西兰南北岛纪行", "預訂": "预订", "必去亮點": "必去亮点", "先確認可否攜帶": "先确认可否携带", "均分對象": "均分对象", "下車": "下车", "抵達飯店": "抵达饭店", "遇動物放慢速度": "遇动物放慢速度", "分頁的採買清單": "分页的采买清单", "都要各自申報": "都要各自申报", "攜帶": "携带", "不必擔心酒駕": "不必担心酒驾", "價格較高": "价格较高", "夜間慢行": "夜间慢行", "煙火與倒數": "烟火与倒数", "雅芳河畔綿延的英式花園": "雅芳河畔绵延的英式花园", "不在非露營區過夜停車": "不在非露营区过夜停车", "地點": "地点", "啟程": "启程", "另有各自航線": "另有各自航线", "含兒童": "含儿童", "圍巾": "围巾", "份量標準": "份量标准", "聖誕節超市與多數店家公休": "圣诞节超市与多数店家公休", "台幣": "台币", "擇一": "择一", "機上": "机上", "聖誕節當天多數餐廳": "圣诞节当天多数餐厅", "登頂看湖景": "登顶看湖景", "抵機場": "抵机场", "世界首個商業高空彈跳": "世界首个商业蹦极", "還有動物": "还有动物", "還車前記得加滿油": "还车前记得加满油", "起飛": "起飞", "依天候調整": "依天候调整", "建議出發前買好": "建议出发前买好", "油量與導航設定": "油量与导航设置", "車程約": "车程约", "麥肯齊盆地": "麦肯齐盆地", "集合點下車": "集合点下车", "皇后鎮港式": "皇后镇港式", "前自備早餐": "前自备早餐", "上車": "上车", "櫻桃季": "樱桃季", "回到花園城市": "回到花园城市", "電話": "电话", "生鮮蔬果須申報": "生鲜蔬果须申报", "箭鎮老街散步": "箭镇老街散步", "資料旅行社稍後補": "数据旅行社稍后补", "再到另一台裝置匯入": "再到另一台设备导入", "自駕禮儀與安全": "自驾礼仪与安全", "高空彈跳地": "蹦极地", "駕駛人需帶國際駕照": "驾驶人需带国际驾照", "以上規定與費用可能隨紐西蘭政府政策調整": "以上规定与费用可能随新西兰政府政策调整", "含來回接送與遊船的一日團": "含来回接送与游船的一日团", "小鎮商店與餐廳多半": "小镇商店与餐厅多半", "若被邀請": "若被邀请", "人會合後一起搭纜車上山": "人会合后一起搭缆车上山", "搭直升機飛越": "搭直升机飞越", "市區內": "市区内", "下午才抵達皇后鎮": "下午才抵达皇后镇", "入住時先問清楚": "入住时先问清楚", "就是單機模式": "就是单机模式", "新增想買的東西": "添加想买的东西", "目前已連上雲端": "目前已连上云端", "剛剛": "刚刚", "市區": "市区", "兩天早餐": "两天早餐", "若來不及可改在碼頭附近用餐": "若来不及可改在码头附近用餐", "回程路上注意野生動物": "回程路上注意野生动物", "謝謝": "谢谢", "買在": "买在", "鐵板燒": "铁板烧", "若行李提領較久": "若行李提领较久", "預訂資訊": "预订信息", "路線": "路线", "發車": "发车", "體重上限": "体重上限", "在奧克蘭機場": "在奥克兰机场", "旅程天數": "旅程天数", "讀取天氣中": "读取天气中", "報警": "报警", "米佛峽灣一日遊": "米佛峡湾一日游", "選擇多": "选择多", "或船上購買簡餐": "或船上购买简餐", "無停車需求": "无停车需求", "買薰衣草產品": "买薰衣草产品", "帶手電筒": "带手电筒", "再開車到飯店": "再开车到饭店", "行動電源": "行动电源", "沿百年金礦歷史的": "沿百年金矿历史的", "已扣訂金": "已扣订金", "核對": "核对", "兼有精釀啤酒": "兼有精酿啤酒", "類型": "类型", "前一晚備好行李與早餐": "前一晚备好行李与早餐", "自駕出遊": "自驾出游", "深入峽谷": "深入峡谷", "距離出發還有": "距离出发还有", "沿途推薦": "沿途推荐", "現買現吃": "现买现吃", "聖誕節多數店家公休": "圣诞节多数店家公休", "免費": "免费", "防蟲液": "防虫液", "船上與沿途停靠可買簡餐": "船上与沿途停靠可买简餐", "此時只吃點心": "此时只吃点心", "太陽眼鏡必備": "太阳眼镜必备", "為碎石路": "为碎石路", "還車": "还车", "請確認各自的旅平險": "请确认各自的旅平险", "明天將從這裡出發一日往返": "明天将从这里出发一日往返", "訂單顯示第": "订单显示第", "機場": "机场", "四人機票總覽": "四人机票总览", "請在": "请在", "舒適步行鞋": "舒适步行鞋", "換票": "换票", "克倫威爾": "克伦威尔", "元旦先確認營業": "元旦先确认营业", "行程後可在": "行程后可在", "是常態": "是常态", "全部自行前往集合點": "全部自行前往集合点", "改用單機模式": "改用单机模式", "現場": "现场", "等路段山路彎多": "等路段山路弯多", "支出紀錄": "支出纪录", "但不需列印": "但不需打印", "查看路線與即時時間": "查看路线与即时时间", "含停靠約": "含停靠约", "夜間開車請慢行": "夜间开车请慢行", "護照": "护照", "行前確認": "行前确认", "路段為碎石路": "路段为碎石路", "可自由更換": "可自由更换", "走進夏爾": "走进夏尔", "延後": "延后", "抵達後": "抵达后", "地區": "地区", "挑戰": "挑战", "營業": "营业", "貼在下面這一行的": "贴在下面这一行的", "已含緩衝": "已含缓冲", "預留報到緩衝": "预留报到缓冲", "輕重取捨": "轻重取舍", "噴射快艇等活動意外的旅平險": "喷射快艇等活动意外的旅平险", "是南島最具代表性的畫面之一": "是南岛最具代表性的画面之一", "撥打時省略開頭": "拨打时省略开头", "雞蛋": "鸡蛋", "建議穿包趾鞋": "建议穿包趾鞋", "紐西蘭之巔": "新西兰之巅", "座霍比特洞穴散落草原丘陵間": "座霍比特洞穴散落草原丘陵间", "不怕濕的長褲與包趾鞋": "不怕湿的长裤与包趾鞋", "週日與國定假日": "周日与国定假日", "輸入姓名": "输入姓名", "景點總覽": "景点总览", "帶保暖外套": "带保暖外套", "電話請見預約確認信": "电话请见预约确认信", "月是櫻桃季": "月是樱桃季", "果醬": "果酱", "觀星": "观星", "抵達後取自駕車": "抵达后取自驾车", "需留意公休狀況": "需留意公休状况", "紐西蘭旅遊局官方說法": "新西兰旅游局官方说法", "中奧塔哥": "中奥塔哥", "限定紀念品": "限定纪念品", "牧場": "牧场", "騎馬穿行牧場丘陵": "骑马穿行牧场丘陵", "服裝": "服装", "夜間航班": "夜间航班", "備少量零用": "备少量零用", "告別南阿爾卑斯": "告别南阿尔卑斯", "與澳洲同": "与澳洲同", "前到機場": "前到机场", "含時差": "含时差", "並採買路上午餐": "并采买路上午餐", "可到碼頭邊喝杯": "可到码头边喝杯", "帳目": "帐目", "入住前先買好": "入住前先买好", "請先新增旅伴成員": "请先添加旅伴成员", "排汗內層": "排汗内层", "雲端讀取失敗": "云端读取失败", "報到": "报到", "帶薄外套": "带薄外套", "輕鬆健行": "轻松健行", "信用卡與住宿備品": "信用卡与住宿备品", "必吃必玩必買": "必吃必玩必买", "位於基督城西邊的": "位于基督城西边的", "紐西蘭酒莊酒款": "新西兰酒庄酒款", "備好保暖衣物": "备好保暖衣物", "港幣": "港币", "取車時確認保險範圍與雪胎": "取车时确认保险范围与雪胎", "飯店上車": "饭店上车", "即時匯率": "即时汇率", "基督城主線不同方向": "基督城主线不同方向", "自由時間": "自由时间", "港邊餐廳與夜景": "港边餐厅与夜景", "已確認預訂資訊": "已确认预订信息", "衛公寓": "卫公寓", "酒莊": "酒庄", "請補上": "请补上", "回台申報": "回台申报", "俯瞰皇后鎮全景與瓦卡蒂普湖": "俯瞰皇后镇全景与瓦卡蒂普湖", "路線二選一": "路线二选一", "特別注意租車公司是否有額外收取油料或損傷費用": "特别注意租车公司是否有额外收取油料或损伤费用", "發票": "发票", "建議投保含自駕": "建议投保含自驾", "機場內": "机场内", "自駕保險免責額高": "自驾保险免责额高", "電子旅行授權": "电子旅行授权", "前往湖畔星空小鎮": "前往湖畔星空小镇", "可晚點起床": "可晚点起床", "純開車約": "纯开车约", "是比自行健行更深入的冰河體驗": "是比自行健行更深入的冰河体验", "碼頭換票": "码头换票", "可先回飯店放行李": "可先回饭店放行李", "遊船": "游船", "懷希基": "怀希基", "傍晚為自由時間": "傍晚为自由时间", "其餘為一般旅遊常識": "其余为一般旅游常识", "聖誕節公休": "圣诞节公休", "出發": "出发", "冰河溪谷視野": "冰河溪谷视野", "峽灣遊船": "峡湾游船", "跨年夜務必先訂位": "跨年夜务必先订位", "人已訂": "人已订", "早午餐請提前自備": "早午餐请提前自备", "現金": "现金", "防風外套放車上": "防风外套放车上", "請提前採買": "请提前采买", "購物退稅": "购物退税", "份量與清單見": "份量与清单见", "迷宮與蜂蜜試吃": "迷宫与蜂蜜试吃", "兩團皆": "两团皆", "訂位編號": "订位编号", "開車不可手持手機": "开车不可手持手机", "入住後去超市": "入住后去超市", "價格較省": "价格较省", "此幣別已平衡": "此币别已平衡", "逛逛市區店家": "逛逛市区店家", "出發前可選": "出发前可选", "個月訂位": "个月订位", "各幣別分開計算": "各币别分开计算", "購物清單": "购物清单", "散步約": "散步约", "幣別": "币别", "考若魯河高空彈跳": "考若鲁河蹦极", "改為參觀牧場導覽與剪羊毛秀": "改为参观牧场导览与剪羊毛秀", "不含停車費": "不含停车费", "旅行後": "旅行后", "即時匯率換算": "即时汇率换算", "緊急聯絡人等個人資料不放在頁面上": "紧急联系人等个人数据不放在页面上", "新增支出": "添加支出", "跨年夜煙火": "跨年夜烟火", "出發前請以官方最新公告為準": "出发前请以官方最新公告为准", "奧克蘭魚市場": "奥克兰鱼市场", "紐西蘭境內免費": "新西兰境内免费", "飛向南半球的夏天": "飞向南半球的夏天", "跨年夜煙火自塔身綻放": "跨年夜烟火自塔身绽放", "金額": "金额", "紐西蘭沒有觀光客消費退稅": "新西兰没有观光客消费退税", "靠左行駛": "靠左行驶", "白天不要排太滿": "白天不要排太满", "從住宿開車出發": "从住宿开车出发", "外交部旅外國人緊急服務專線": "外交部旅外国人紧急服务专线", "節禮日": "节礼日", "飲料": "饮料", "麵包": "面包", "目前訂票資訊只取得": "目前订票信息只取得", "陰天": "阴天", "旅行社稍後補": "旅行社稍后补", "與行動電源": "与行动电源", "厚襪": "厚袜", "不要把貴重物品留在車內": "不要把贵重物品留在车内", "公寓有廚房": "公寓有厨房", "旅伴成員": "旅伴成员", "雪梨段機票尚未提供": "雪梨段机票尚未提供", "保暖分層": "保暖分层", "段請見機票": "段请见机票", "抵飯店": "抵饭店", "台灣電器需帶轉接頭": "台湾电器需带转接头", "月屬當地夏令時間": "月属当地夏令时间", "植物園散步": "植物园散步", "停車": "停车", "試著說說很加分": "试着说说很加分", "暈船藥": "晕船药", "國際旅客保育及旅遊稅": "国际旅客保育及旅游税", "與騎馬組同船來回": "与骑马组同船来回", "意外賠償不含": "意外赔偿不含", "完成後會收到確認": "完成后会收到确认", "天氣請看右上角即時天氣": "天气请看右上角即时天气", "續行約": "续行约", "來自回程接送登記": "来自回程接送登记", "場次": "场次", "多為團體接送或步行行程": "多为团体接送或步行行程", "開車到觀星集合點": "开车到观星集合点", "冰川與農場前": "冰川与农场前", "觀星前先吃": "观星前先吃", "出發前向": "出发前向", "維阿杜克特港": "维阿杜克特港", "假日附加費": "假日附加费", "檸檬汽水": "柠檬汽水", "現金或信用卡": "现金或信用卡", "機票": "机票", "皇后鎮出發約": "皇后镇出发约", "營業到深夜": "营业到深夜", "魔戒與哈比人系列實景拍攝地": "魔戒与哈比人系列实景拍摄地", "氣氛熱烈": "气氛热烈", "救護": "救护", "帶薄外套與換洗上衣": "带薄外套与换洗上衣", "建議先到的人先辦理取車手續": "建议先到的人先办理取车手续", "上午行程分兩組同船前往": "上午行程分两组同船前往", "晚間起飛": "晚间起飞", "請在公車站旁木長椅等候": "请在公车站旁木长椅等候", "國際線請提早約": "国际线请提早约", "跨年夜延長": "跨年夜延长", "從住宿步行到碼頭": "从住宿步行到码头", "前報到": "前报到", "商品與服務標價即是售價": "商品与服务标价即是售价", "昨晚觀星較晚": "昨晚观星较晚", "集合後出發": "集合后出发", "跨年煙火": "跨年烟火", "小時內完成": "小时内完成", "已備妥國際駕照": "已备妥国际驾照", "中文導覽觀星團": "中文导览观星团", "每位旅客各自申報": "每位旅客各自申报", "依實際確認活動更新": "依实际确认活动更新", "保暖襪": "保暖袜", "換成": "换成", "農場僅": "农场仅", "紐西蘭": "新西兰", "奧克蘭超市": "奥克兰超市", "即可入場": "即可入场", "站牌上車": "站牌上车", "羊毛製品": "羊毛制品", "可自願湊整數或約": "可自愿凑整数或约", "明天要還車": "明天要还车", "葡萄園與海灘步調悠閒": "葡萄园与海滩步调悠闲", "可順道逛": "可顺道逛", "轉接頭": "转接头", "不是飯店接送": "不是饭店接送", "建議放慢車速": "建议放慢车速", "連住": "连住", "博物館紀念品": "博物馆纪念品", "斯基珀斯峽谷": "斯基珀斯峡谷", "取車與駕駛時請隨身攜帶": "取车与驾驶时请随身携带", "建議保留購買憑證": "建议保留购买凭证", "魔戒場景導覽": "魔戒场景导览", "離機場近": "离机场近", "蜂蜜及蜂製品": "蜂蜜及蜂制品", "準備跨年夜": "准备跨年夜", "涵蓋": "涵盖", "離冰川健行集合點最近": "离冰川健行集合点最近", "碰鼻禮": "碰鼻礼", "月為櫻桃季": "月为樱桃季", "活動照片": "活动照片", "自駕行程結束": "自驾行程结束", "米佛峽灣遊船": "米佛峡湾游船", "是基督城重生的象徵地標": "是基督城重生的象征地标", "位旅伴的筆記與清單會即時同步": "位旅伴的笔记与清单会即时同步", "抵達與取車": "抵达与取车", "羽絨外套": "羽绒外套", "抵達奧克蘭後時間充裕": "抵达奥克兰后时间充裕", "回程機場接送": "回程机场接送", "分兩團": "分两团", "抵達": "抵达", "搭渡輪約": "搭渡轮约", "戴帽與太陽眼鏡": "戴帽与太阳眼镜", "有喝酒就不要開車": "有喝酒就不要开车", "紙教堂": "纸教堂", "進入森林": "进入森林", "觀景點看土耳其藍湖與庫克山遠景": "观景点看土耳其蓝湖与库克山远景", "今天抵達皇后鎮即取自駕車": "今天抵达皇后镇即取自驾车", "付款以感應式信用卡": "付款以感应式信用卡", "市區附近": "市区附近", "行前再次確認": "行前再次确认", "必辦": "必办", "玫瑰園與百年老樹交織": "玫瑰园与百年老树交织", "賞花": "赏花", "是南島最具份量的風景": "是南岛最具份量的风景", "湖邊與河邊要尊重私人土地與告示牌": "湖边与河边要尊重私人土地与告示牌", "備註": "备注", "起飛前的最後採購機會": "起飞前的最后采购机会", "出發前清單": "出发前清单", "前後仍有時間": "前后仍有时间", "買了可勾選": "买了可勾选", "不騎馬": "不骑马", "活動": "活动", "電壓與網路": "电压与网络", "皇后鎮湖畔": "皇后镇湖畔", "植物園": "植物园", "湖中孤樹拍照": "湖中孤树拍照", "鳳梨軟糖": "凤梨软糖", "慢車請找路邊停車處讓後車先過": "慢车请找路边停车处让后车先过", "請先查回程末班船時間": "请先查回程末班船时间", "未申報最高罰": "未申报最高罚", "渡輪對岸的悠閒小鎮": "渡轮对岸的悠闲小镇", "路過參觀": "路过参观", "今早可放寬起床時間再出發": "今早可放宽起床时间再出发", "飯店": "饭店", "保暖長褲": "保暖长裤", "適合元旦午餐": "适合元旦午餐", "自備午餐飲水": "自备午餐饮水", "或當地": "或当地", "小費與付款": "小费与付款", "旅行社優惠券": "旅行社优惠券", "三批先後抵達皇后鎮機場": "三批先后抵达皇后镇机场", "吊橋": "吊桥", "僅列出手機": "仅列出手机", "車停飯店": "车停饭店", "需視天候飛行": "需视天候飞行", "儲存失敗": "保存失败", "備好": "备好", "已訂": "已订", "帶手套更舒服": "带手套更舒服", "集合後團體接送": "集合后团体接送", "購物": "购物", "維持": "维持", "需帶轉接頭": "需带转接头", "較安全": "较安全", "此為當地即時參考天氣": "此为当地即时参考天气", "海外簽帳金融卡不一定可用": "海外借记卡不一定可用", "帳戶": "帐户", "收到後請記在當日筆記": "收到后请记在当日笔记", "自備": "自备", "前出發": "前出发", "成年人血液酒精濃度": "成年人血液酒精浓度", "其餘": "其余", "午餐改在島上": "午餐改在岛上", "高山鮭魚場午餐": "高山鲑鱼场午餐", "飛向跨年夜": "飞向跨年夜", "纜車上山俯瞰皇后鎮": "缆车上山俯瞰皇后镇", "餐點標籤": "餐点标签", "服務人員已領正常薪資": "服务人员已领正常薪资", "奧克蘭出發約": "奥克兰出发约", "晴朗夜晚可看到滿天星斗與銀河": "晴朗夜晚可看到满天星斗与银河", "酒莊小酌": "酒庄小酌", "租車時請確認是否買足": "租车时请确认是否买足", "只顯示每日必去亮點與核心資訊": "只显示每日必去亮点与内核信息", "長途自駕約": "长途自驾约", "駐紐西蘭台北經濟文化代表處": "驻新西兰台北经济文化代表处", "下公車對司機說": "下公车对司机说", "為自駕路段": "为自驾路段", "小時內線上填寫": "小时内在线填写", "車費已付": "车费已付", "重要聯絡電話": "重要联系电话", "下午小睡保留體力": "下午小睡保留体力", "旅行社請提早": "旅行社请提早", "邊吃邊看": "边吃边看", "先確認班次與營業": "先确认班次与营业", "搭乘百年蒸汽船往返華特峰": "搭乘百年蒸汽船往返华特峰", "搭渡輪": "搭渡轮", "現金用量少": "现金用量少", "少數小店可能加收刷卡手續費": "少数小店可能加收刷卡手续费", "順路拍照": "顺路拍照", "站牌候車": "站牌候车", "入住後": "入住后", "紐幣在機場花完": "纽币在机场花完", "可能被水花噴濕": "可能被水花喷湿", "小費不是必須": "小费不是必须", "下面的停靠點都是建議": "下面的停靠点都是建议", "退房前吃完並打包行李": "退房前吃完并打包行李", "沙蠅極多建議帶防蟲液": "沙蝇极多建议带防虫液", "推薦": "推荐", "目前為單機模式": "目前为单机模式", "羊駝": "羊驼", "不亂丟": "不乱丢", "即使看起來成年也可能被查": "即使看起来成年也可能被查", "奧克蘭": "奥克兰", "懷希基島": "怀希基岛", "市區午餐": "市区午餐", "沙蠅": "沙蝇", "防眩雪鏡": "防眩雪镜", "裝備": "装备", "遇到特別好的服務": "遇到特别好的服务", "抵達基督城": "抵达基督城", "住宿同樣自願": "住宿同样自愿", "蒸汽船出發": "蒸汽船出发", "已安排一日團": "已安排一日团", "水果攤與": "水果摊与", "人待補": "人待补", "照片來源": "照片来源", "墨爾本": "墨尔本", "需保暖層": "需保暖层", "直升機冰河健行": "直升机冰河健行", "看冰川湖與庫克山": "看冰川湖与库克山", "三孔插頭": "三孔插头", "已還車": "已还车", "出門前往": "出门前往", "確認碼": "确认码", "調整時差": "调整时差", "瓦納卡鎮上": "瓦纳卡镇上", "返回奧克蘭市區": "返回奥克兰市区", "集合場": "集合场", "餐飲": "餐饮", "蜂蜜都是熱門伴手禮": "蜂蜜都是热门伴手礼", "炸魚薯條": "炸鱼薯条", "紙管結構": "纸管结构", "可以減量": "可以减量", "尤其米佛峽灣的": "尤其米佛峡湾的", "人多注意隨身財物": "人多注意随身财物", "聽中文導覽": "听中文导览", "領少量就好": "领少量就好", "在公車站旁木長椅等候": "在公车站旁木长椅等候", "熱可可": "热可可", "適合快速掌握重點": "适合快速掌握重点", "飛行時間": "飞行时间", "建議提早出發": "建议提早出发", "沒有預訂行程": "没有预订行程", "請確認是否為": "请确认是否为", "可依食量增減": "可依食量增减", "奧塔哥產區": "奥塔哥产区", "上車地點": "上车地点", "建議租車時加保全險": "建议租车时加保全险", "離境前購物": "离境前购物", "自動通關": "自动通关", "二選一": "二选一", "晚餐務必提前": "晚餐务必提前", "邊開邊吃邊逛": "边开边吃边逛", "行程都是自己走或開車到集合點": "行程都是自己走或开车到集合点", "種子一律禁帶": "种子一律禁带", "導覽最後在綠龍客棧喝一杯": "导览最后在绿龙客栈喝一杯", "橫越瓦卡蒂普湖抵達高原牧場": "横越瓦卡蒂普湖抵达高原牧场", "超市與連鎖才會到晚上": "超市与连锁才会到晚上", "登機前": "登机前"}, "cm": {"關": "关", "數": "数", "並": "并", "須": "须", "貨": "货", "攜": "携", "進": "进", "問": "问", "繫": "系", "隨": "随", "曬": "晒", "彎": "弯", "寫": "写", "雲": "云", "釀": "酿", "輪": "轮", "頁": "页", "灘": "滩", "廚": "厨", "動": "动", "標": "标", "羅": "罗", "週": "周", "試": "试", "這": "这", "車": "车", "諾": "诺", "欄": "栏", "澤": "泽", "還": "还", "趕": "赶", "併": "并", "圖": "图", "噴": "喷", "獨": "独", "醬": "酱", "註": "注", "訂": "订", "紀": "纪", "攝": "摄", "現": "现", "調": "调", "國": "国", "純": "纯", "鑿": "凿", "僅": "仅", "宮": "宫", "筆": "笔", "諮": "咨", "飲": "饮", "竊": "窃", "務": "务", "繳": "缴", "場": "场", "見": "见", "統": "统", "熱": "热", "內": "内", "蘋": "苹", "覽": "览", "貴": "贵", "謝": "谢", "際": "际", "築": "筑", "額": "额", "鮭": "鲑", "廁": "厕", "計": "计", "識": "识", "閒": "闲", "總": "总", "馬": "马", "蓋": "盖", "亂": "乱", "過": "过", "蘭": "兰", "換": "换", "軟": "软", "魚": "鱼", "為": "为", "間": "间", "餘": "余", "莊": "庄", "兌": "兑", "紅": "红", "損": "损", "儀": "仪", "風": "风", "儲": "储", "脈": "脉", "邊": "边", "徵": "征", "節": "节", "來": "来", "層": "层", "領": "领", "團": "团", "樹": "树", "館": "馆", "兩": "两", "藍": "蓝", "寬": "宽", "煙": "烟", "戰": "战", "綻": "绽", "發": "发", "陰": "阴", "極": "极", "運": "运", "財": "财", "緩": "缓", "東": "东", "細": "细", "幣": "币", "盜": "盗", "飽": "饱", "顆": "颗", "雞": "鸡", "輸": "输", "連": "连", "圍": "围", "稅": "税", "載": "载", "遠": "远", "會": "会", "銀": "银", "頂": "顶", "罰": "罚", "辦": "办", "詢": "询", "險": "险", "籤": "签", "聖": "圣", "編": "编", "張": "张", "餵": "喂", "夠": "够", "親": "亲", "駝": "驼", "詳": "详", "頭": "头", "艙": "舱", "鸚": "鹦", "參": "参", "離": "离", "變": "变", "產": "产", "燒": "烧", "屬": "属", "減": "减", "橋": "桥", "認": "认", "巔": "巅", "鐵": "铁", "淨": "净", "個": "个", "買": "买", "氣": "气", "門": "门", "潔": "洁", "櫻": "樱", "傷": "伤", "絕": "绝", "後": "后", "駐": "驻", "營": "营", "爾": "尔", "聲": "声", "歷": "历", "敗": "败", "憑": "凭", "飯": "饭", "廣": "广", "準": "准", "確": "确", "繞": "绕", "製": "制", "鐘": "钟", "迴": "回", "禮": "礼", "決": "决", "碼": "码", "褲": "裤", "況": "况", "測": "测", "飛": "飞", "臨": "临", "裝": "装", "項": "项", "壓": "压", "濃": "浓", "嚴": "严", "鳳": "凤", "紐": "纽", "帶": "带", "習": "习", "島": "岛", "貼": "贴", "補": "补", "綁": "绑", "陣": "阵", "預": "预", "蠅": "蝇", "跡": "迹", "續": "续", "轉": "转", "較": "较", "闊": "阔", "記": "记", "納": "纳", "衛": "卫", "華": "华", "償": "偿", "佔": "占", "貝": "贝", "終": "终", "網": "网", "經": "经", "稱": "称", "藥": "药", "慣": "惯", "駁": "驳", "緊": "紧", "員": "员", "話": "话", "費": "费", "責": "责", "倫": "伦", "線": "线", "顯": "显", "號": "号", "鵡": "鹉", "霧": "雾", "灣": "湾", "懷": "怀", "瀏": "浏", "備": "备", "護": "护", "誕": "诞", "據": "据", "賞": "赏", "頻": "频", "給": "给", "龍": "龙", "衝": "冲", "餅": "饼", "彈": "弹", "違": "违", "聽": "听", "輕": "轻", "長": "长", "錄": "录", "樣": "样", "販": "贩", "鏡": "镜", "體": "体", "滿": "满", "絡": "络", "園": "园", "攤": "摊", "範": "范", "濟": "济", "擔": "担", "亞": "亚", "嚮": "向", "暫": "暂", "豬": "猪", "濕": "湿", "達": "达", "維": "维", "駕": "驾", "沒": "没", "雙": "双", "奧": "奥", "堅": "坚", "濘": "泞", "兒": "儿", "與": "与", "構": "构", "佇": "伫", "檯": "台", "輛": "辆", "說": "说", "丟": "丢", "購": "购", "黃": "黄", "賠": "赔", "襪": "袜", "當": "当", "議": "议", "薦": "荐", "綠": "绿", "開": "开", "檢": "检", "專": "专", "醫": "医", "墊": "垫", "誌": "志", "礦": "矿", "種": "种", "廳": "厅", "單": "单", "庫": "库", "啟": "启", "尋": "寻", "掛": "挂", "實": "实", "鎖": "锁", "涼": "凉", "對": "对", "農": "农", "絨": "绒", "縮": "缩", "願": "愿", "權": "权", "讀": "读", "陳": "陈", "難": "难", "請": "请", "魯": "鲁", "條": "条", "優": "优", "們": "们", "麥": "麦", "狀": "状", "峽": "峡", "規": "规", "處": "处", "櫃": "柜", "讓": "让", "橫": "横", "順": "顺", "視": "视", "溫": "温", "檔": "档", "鮮": "鲜", "匯": "汇", "報": "报", "裡": "里", "態": "态", "剛": "刚", "應": "应", "騎": "骑", "採": "采", "無": "无", "證": "证", "設": "设", "資": "资", "駛": "驶", "組": "组", "陽": "阳", "價": "价", "類": "类", "業": "业", "暈": "晕", "籬": "篱", "擇": "择", "撥": "拨", "時": "时", "鬆": "松", "遊": "游", "鎮": "镇", "綿": "绵", "別": "别", "環": "环", "電": "电", "乾": "干", "繩": "绳", "觀": "观", "導": "导", "訪": "访", "麼": "么", "於": "于", "湊": "凑", "紙": "纸", "區": "区", "織": "织", "齊": "齐", "貽": "贻", "戶": "户", "強": "强", "纜": "缆", "選": "选", "帳": "帐", "養": "养", "從": "从", "遺": "遗", "棧": "栈", "捨": "舍", "適": "适", "點": "点", "約": "约", "簡": "简", "麵": "面", "機": "机", "蟲": "虫", "蔥": "葱", "檸": "柠", "將": "将", "鄭": "郑", "聯": "联", "結": "结", "訊": "讯", "驗": "验", "畫": "画", "簽": "签"}};
+const SC={"rm": {"輕鬆": "轻松", "必喝飲料": "必喝饮料", "也可以不排活動": "也可以不排活动", "市中心花園散步": "市中心花园散步", "紐西蘭沒有一般觀光客": "新西兰没有一般观光客", "預估": "预估", "眼鏡": "眼镜", "各自在飯店大廳等候": "各自在饭店大厅等候", "非緊急健康諮詢": "非紧急健康咨询", "建議前晚備好": "建议前晚备好", "也是欣賞": "也是欣赏", "霧凇": "雾凇", "建議抓早上": "建议抓早上", "之後由業者團體接送": "之后由业者团体接送", "防曬": "防晒", "紐西蘭靠左行駛": "新西兰靠左行驶", "步行約": "步行约", "遠方正對紐西蘭最高峰": "远方正对新西兰最高峰", "實用": "实用", "動植物製品入境台灣需依規定申報": "动植物制品入境台湾需依规定申报", "有時間才走": "有时间才走", "罰款": "罚款", "澳幣": "澳币", "刷卡額度確認": "刷卡额度确认", "建議前晚備好早餐": "建议前晚备好早餐", "開始": "开始", "台灣晶片護照可用": "台湾芯片护照可用", "可市區散步或休息": "可市区散步或休息", "也可在機場簡餐": "也可在机场简餐", "國內線": "国内线", "堅果": "坚果", "維多利亞式老屋與海灘": "维多利亚式老屋与海滩", "特別是奧克蘭跨年夜": "特别是奥克兰跨年夜", "紐西蘭比台灣快": "新西兰比台湾快", "鄭捷方": "郑捷方", "用車期間的飯店": "用车期间的饭店", "已確認": "已确认", "駕駛與全車乘客都要繫安全帶": "驾驶与全车乘客都要系安全带", "起自駕": "起自驾", "市區內步行": "市区内步行", "時間": "时间", "第一天取車後可順路採買": "第一天取车后可顺路采买", "旅行社資訊": "旅行社信息", "分鐘": "分钟", "旅客聯絡資訊": "旅客联系信息", "人數": "人数", "或文化體驗前請先聽現場指示": "或文化体验前请先听现场指示", "日期欄位寫": "日期字段写", "蘋果": "苹果", "本人號碼": "本人号码", "當地": "当地", "手機": "手机", "有霧": "有雾", "取車需有駕駛人的國際駕照": "取车需有驾驶人的国际驾照", "觀星前先吃飽": "观星前先吃饱", "視剩餘時間彈性安排": "视剩余时间弹性安排", "約翰山天文台": "约翰山天文台", "適合觀星前先吃飽": "适合观星前先吃饱", "防曬帽": "防晒帽", "鮭魚場午餐": "鲑鱼场午餐", "應付": "应付", "紅光為佳": "红光为佳", "今天上午還車": "今天上午还车", "哈比屯電影場景": "哈比屯电影场景", "明天上午還車": "明天上午还车", "村內出發": "村内出发", "抵達前": "抵达前", "國際駕照": "国际驾照", "抵達皇后鎮取車": "抵达皇后镇取车", "請先備好早午餐食材": "请先备好早午餐食材", "到機場": "到机场", "結束": "结束", "開始新增項目吧": "开始添加项目吧", "自備午餐": "自备午餐", "注意隨身財物": "注意随身财物", "早餐各自要不要起來處理都可以": "早餐各自要不要起来处理都可以", "退房當天": "退房当天", "佔地廣闊的私人農場": "占地广阔的私人农场", "請檢查網路後重試": "请检查网络后重试", "即抵達": "即抵达", "入境生物安全規定嚴格": "入境生物安全规定严格", "華特峰牧場": "华特峰牧场", "買酒需出示證件": "买酒需出示证件", "領一些紐幣現金": "领一些纽币现金", "團號": "团号", "國際線提早約": "国际线提早约", "雙黃線不超車": "双黄线不超车", "陳思漪": "陈思漪", "上車方式": "上车方式", "前一晚先備好三明治": "前一晚先备好三明治", "聖誕晚餐務必先訂位": "圣诞晚餐务必先订位", "適合薰衣草園之後的午餐": "适合薰衣草园之后的午餐", "住宿總覽": "住宿总览", "必買": "必买", "頁面將重新整理": "页面将刷新", "尚無支出紀錄": "尚无支出纪录", "出發前先確認": "出发前先确认", "天際線": "天际线", "旅行社名單推薦": "旅行社名单推荐", "預計抵機場": "预计抵机场", "聖誕晚餐": "圣诞晚餐", "個人筆記": "个人笔记", "抵達後直接在機場租車櫃檯取自駕車": "抵达后直接在机场租车柜台取自驾车", "急難救助": "急难救助", "退房前自備早餐": "退房前自备早餐", "地圖即時時間": "地图即时时间", "沙蠅多的地方": "沙蝇多的地方", "小時": "小时", "備份與還原": "备份与还原", "觀景點": "观景点", "正在取得即時匯率": "正在取得即时汇率", "鮭魚場": "鲑鱼场", "護照或照片證件": "护照或照片证件", "資料只存在這個瀏覽器裡": "数据只存在这个浏览器里", "是沿途必停的經典觀景點": "是沿途必停的经典观景点", "湖畔景觀咖啡餐廳": "湖畔景观咖啡餐厅", "全日約": "全日约", "騎馬組": "骑马组", "預計出發": "预计出发", "集合時間": "集合时间", "量販": "量贩", "可入境隨俗": "可入境随俗", "環境與生態規範": "环境与生态规范", "一併買": "一并买", "請輸入正確金額": "请输入正确金额", "必須穿長褲": "必须穿长裤", "四張電子票": "四张电子票", "新增待辦事項": "添加待办事项", "路線會經過": "路线会经过", "冰河直升機健行": "冰河直升机健行", "車程與步行時間是我依地址估的": "车程与步行时间是我依地址估的", "請自備": "请自备", "蒂卡波星空保護區": "蒂卡波星空保护区", "可匯出備份檔": "可导出备份档", "機票資訊": "机票信息", "纜車": "缆车", "先後抵達皇后鎮機場": "先后抵达皇后镇机场", "旅客資料表填寫": "旅客数据表填写", "小時申請": "小时申请", "信用卡與租車帳單核對": "信用卡与租车帐单核对", "視天候": "视天候", "停車費另計": "停车费另计", "預約編號": "预约编号", "已訂行程": "已订行程", "自備水瓶": "自备水瓶", "備水與零食": "备水与零食", "機場退稅制度": "机场退税制度", "渡輪行程帶防風外套": "渡轮行程带防风外套", "結束後可直接用餐": "结束后可直接用餐", "住宿有廚房": "住宿有厨房", "中午返回皇后鎮會合": "中午返回皇后镇会合", "免預約": "免预约", "奧克蘭機場": "奥克兰机场", "自來水可直接生飲": "自来水可直接生饮", "含直升機": "含直升机", "陣雨": "阵雨", "晚上才回到市區": "晚上才回到市区", "近距離走在紐西蘭最大冰河上": "近距离走在新西兰最大冰河上", "攜帶蜂蜜": "携带蜂蜜", "活動本身約": "活动本身约", "約預留": "约预留", "奧克蘭治安較差": "奥克兰治安较差", "自備早餐與水": "自备早餐与水", "不餵食野生動物": "不喂食野生动物", "入境海關": "入境海关", "開車到飯店": "开车到饭店", "有時間才去": "有时间才去", "開車回": "开车回", "與海外金融卡常不通用": "与海外金融卡常不通用", "機場直接取自駕車": "机场直接取自驾车", "九曲十三彎下坡建議": "九曲十三弯下坡建议", "晚餐請早點決定": "晚餐请早点决定", "結束後約": "结束后约", "此區降雨頻繁": "此区降雨频繁", "旅行社已訂行程": "旅行社已订行程", "即使陰天也要擦": "即使阴天也要擦", "駁車客滿即開": "驳车客满即开", "號國道經": "号国道经", "的海鮮市集": "的海鲜市集", "櫻桃與水果攤": "樱桃与水果摊", "帶帽子": "带帽子", "煙火的絕佳角度": "烟火的绝佳角度", "來源": "来源", "纜車滑草": "缆车滑草", "長途飛行後建議提早休息": "长途飞行后建议提早休息", "華特峰": "华特峰", "是國際暗空保護區": "是国际暗空保护区", "今晚是最後一晚": "今晚是最后一晚", "做什麼": "做什么", "預訂行程集合表": "预订行程集合表", "沿途水果攤與小鎮超市": "沿途水果摊与小镇超市", "開車出發": "开车出发", "非急難重大事件請勿撥打": "非急难重大事件请勿拨打", "訂位人": "订位人", "可離線下載南島地圖": "可脱机下载南岛地图", "住宿開車約": "住宿开车约", "搭機": "搭机", "記得通知銀行海外用卡": "记得通知银行海外用卡", "納尼亞取景地": "纳尼亚取景地", "退房前吃完並整理行李": "退房前吃完并整理行李", "記得加滿油": "记得加满油", "降落冰河上進行專業嚮導帶領的冰河健行": "降落冰河上进行专业向导带领的冰河健行", "機場簡餐": "机场简餐", "可略過": "可略过", "超市可採買": "超市可采买", "冰河峽灣遊船一日遊": "冰河峡湾游船一日游", "黑皮諾": "黑皮诺", "可聯絡": "可联系", "車輛已在": "车辆已在", "皇后鎮": "皇后镇", "車程我沒查到可靠數字": "车程我没查到可靠数字", "實用資訊": "实用信息", "生物安全申報": "生物安全申报", "中午場": "中午场", "先到的人先辦取車手續": "先到的人先办取车手续", "後入住": "后入住", "導遊": "导游", "聯絡人": "联系人", "大餅乾": "大饼干", "也沒有": "也没有", "護照效期": "护照效期", "飯店一般不附拖鞋": "饭店一般不附拖鞋", "自駕用": "自驾用", "網頁": "网页", "生活習慣與作息": "生活习惯与作息", "防曬乳": "防晒乳", "冰川健行前輕食": "冰川健行前轻食", "檢查護照": "检查护照", "部分餐廳營業": "部分餐厅营业", "依各自時間": "依各自时间", "與機場報到": "与机场报到", "車程": "车程", "開船": "开船", "上午分組": "上午分组", "應分": "应分", "或機場簡餐": "或机场简餐", "是紐西蘭最著名的拍照地標之一": "是新西兰最著名的拍照地标之一", "午間可在": "午间可在", "務必先訂位": "务必先订位", "建議先確認": "建议先确认", "門票": "门票", "必備": "必备", "即時匯率取得失敗": "即时汇率取得失败", "紐西蘭看醫生費用高昂": "新西兰看医生费用高昂", "淘金歷史老街散步": "淘金历史老街散步", "渡輪到海邊小鎮散步": "渡轮到海边小镇散步", "還車前加滿油": "还车前加满油", "品項較多": "品项较多", "自備食材": "自备食材", "另備洗碗精": "另备洗碗精", "含遊船約": "含游船约", "馬塔馬塔": "马塔马塔", "雲端同步設定": "云端同步设置", "聖誕": "圣诞", "早晚涼": "早晚凉", "營業時間與距離請出發前確認": "营业时间与距离请出发前确认", "返回皇后鎮": "返回皇后镇", "薰衣草園門票": "薰衣草园门票", "亮點": "亮点", "旅行者聲明": "旅行者声明", "當天只安排晚餐": "当天只安排晚餐", "號國道約": "号国道约", "草地可能泥濘": "草地可能泥泞", "點出門皆可": "点出门皆可", "元旦當天部分店家公休": "元旦当天部分店家公休", "出發前先查營業時間": "出发前先查营业时间", "屬體力較吃重的一天": "属体力较吃重的一天", "順路": "顺路", "備案": "备案", "無法連線匯率服務": "无法连接汇率服务", "酒駕標準嚴格": "酒驾标准严格", "車輛": "车辆", "建議": "建议", "另需繳": "另需缴", "因日期較遠尚無法預測": "因日期较远尚无法预测", "旅客資料表未附": "旅客数据表未附", "當日來回": "当日来回", "三個沿途停靠點擇一就好": "三个沿途停靠点择一就好", "綠龍客棧": "绿龙客栈", "渡輪出遊": "渡轮出游", "液體請放托運": "液体请放托运", "四幣別對台幣速覽": "四币别对台币速览", "小店較貴": "小店较贵", "海鮮午餐": "海鲜午餐", "電壓": "电压", "尚未新增旅伴": "尚未添加旅伴", "趟滑草車道體驗": "趟滑草车道体验", "抵達是南半球夏季": "抵达是南半球夏季", "出發前再向": "出发前再向", "鎮上晚餐": "镇上晚餐", "資料": "数据", "自行步行至集合點": "自行步行至集合点", "碎石路夜間慢行": "碎石路夜间慢行", "與本行程不符": "与本行程不符", "變色龍觀星團": "变色龙观星团", "保險與安全": "保险与安全", "紐西蘭人普遍隨和": "新西兰人普遍随和", "港邊聚集人潮倒數跨年": "港边聚集人潮倒数跨年", "分帳建議": "分帐建议", "騎馬": "骑马", "飲用水": "饮用水", "三人分三個時段離開": "三人分三个时段离开", "建議提早": "建议提早", "變色龍": "变色龙", "多數店家可刷卡": "多数店家可刷卡", "海關以護照比對": "海关以护照比对", "自駕行程即將結束": "自驾行程即将结束", "一日遊": "一日游", "旅行社推薦": "旅行社推荐", "可選": "可选", "不趕時間": "不赶时间", "會處理訪客意外傷害": "会处理访客意外伤害", "或改到港邊卡位看煙火": "或改到港边卡位看烟火", "月櫻桃季": "月樱桃季", "預計抵機場時間皆符合": "预计抵机场时间皆符合", "世界首個商業高空彈跳地": "世界首个商业蹦极地", "暫無資料": "暂无数据", "備選": "备选", "只補急需": "只补急需", "瓦納卡": "瓦纳卡", "紐幣": "纽币", "返回市區": "返回市区", "狀態": "状态", "預約目前確認中": "预约目前确认中", "成排薰衣草田背倚南阿爾卑斯山脈": "成排薰衣草田背倚南阿尔卑斯山脉", "實際分攤可在記帳頁調整": "实际分摊可在记帐页调整", "回程三個時段離開": "回程三个时段离开", "陽光紫外線很強": "阳光紫外线很强", "農場小吃與羊駝": "农场小吃与羊驼", "直接出門去吃午餐": "直接出门去吃午餐", "紐西蘭多數商店只收": "新西兰多数商店只收", "推薦的": "推荐的", "時差": "时差", "預設全選": "缺省全选", "請用地圖確認再決定": "请用地图确认再决定", "早餐與午餐": "早餐与午餐", "毛利人視頭部為神聖": "毛利人视头部为神圣", "貨幣與現金": "货币与现金", "沿途吊橋眺望冰河溪谷": "沿途吊桥眺望冰河溪谷", "參加此團": "参加此团", "人很重視這個禮貌": "人很重视这个礼貌", "檔案格式不正確": "文件格式不正确", "薰衣草保養品": "薰衣草保养品", "資料已透過本頁儲存機制自動保存": "数据已通过本页保存机制自动保存", "冰河融水造就的土耳其藍湖泊": "冰河融水造就的土耳其蓝湖泊", "乳製品": "乳制品", "夜間與清晨注意野生動物與羊群": "夜间与清晨注意野生动物与羊群", "奧克蘭外海的酒莊之島": "奥克兰外海的酒庄之岛", "抵台後自理": "抵台后自理", "約等於": "约等于", "含渡輪來回": "含渡轮来回", "新鮮蔬果": "新鲜蔬果", "免費停車": "免费停车", "旅行社建議": "旅行社建议", "彎多路窄": "弯多路窄", "停車費需另付": "停车费需另付", "加入帳本": "加入帐本", "最後一晚": "最后一晚", "出門": "出门", "食品入境台灣需符合規定": "食品入境台湾需符合规定", "已結清": "已结清", "悠閒準備跨年夜": "悠闲准备跨年夜", "帶防曬與墨鏡": "带防晒与墨镜", "可買明天午餐的肉派或三明治": "可买明天午餐的肉派或三明治", "請依發票上資訊辦理": "请依发票上信息办理", "個月以上": "个月以上", "相機防水袋": "相机防水袋", "峽灣一日遊": "峡湾一日游", "旅行社推薦麵包店": "旅行社推荐面包店", "餅乾": "饼干", "會很晚睡": "会很晚睡", "聖誕節": "圣诞节", "轉機簡餐": "转机简餐", "常備藥品": "常备药品", "建議確認船班": "建议确认船班", "農場導覽": "农场导览", "晴時多雲": "晴时多云", "農場": "农场", "各項規定出發前仍以官方公告為準": "各项规定出发前仍以官方公告为准", "美食廣場": "美食广场", "為開放日": "为开放日", "持旅行社優惠券享": "持旅行社优惠券享", "集合地點": "集合地点", "帳單匯款至旅行社": "帐单汇款至旅行社", "場次約": "场次约", "昨晚觀星團較晚結束": "昨晚观星团较晚结束", "地圖搜尋": "地图搜索", "伴手禮": "伴手礼", "分鐘到公車站旁木長椅": "分钟到公车站旁木长椅", "皇后鎮碼頭出發": "皇后镇码头出发", "確認是否提供": "确认是否提供", "到基督城機場": "到基督城机场", "渡輪約": "渡轮约", "湖邊風大": "湖边风大", "司機": "司机", "先備好": "先备好", "箭鎮": "箭镇", "僅現場販售": "仅现场贩售", "皆為免費停車": "皆为免费停车", "鞋底與裝備要刷乾淨": "鞋底与装备要刷干净", "請帶防蟲液": "请带防虫液", "最後採購伴手禮": "最后采购伴手礼", "當作心意": "当作心意", "淘金歷史老街": "淘金历史老街", "留意海外刷卡帳單": "留意海外刷卡帐单", "無法取得": "无法取得", "自備早餐": "自备早餐", "米佛峽灣": "米佛峡湾", "護照與信用卡": "护照与信用卡", "早餐各自處理": "早餐各自处理", "冰川健行前的輕食": "冰川健行前的轻食", "手機與證件分開放": "手机与证件分开放", "穿長褲": "穿长裤", "不收美國運通": "不收美国运通", "村內的飯店餐廳與咖啡館": "村内的饭店餐厅与咖啡馆", "特威澤爾": "特威泽尔", "變色龍觀星": "变色龙观星", "沿途可見魔戒取景地與淘金遺跡": "沿途可见魔戒取景地与淘金遗迹", "若順遊": "若顺游", "連住中": "连住中", "煙火": "烟火", "出發約": "出发约", "進入毛利會所": "进入毛利会所", "鸚鵡": "鹦鹉", "下午自由時間若體力還夠": "下午自由时间若体力还够", "不想再排行程直接回飯店休息也很好": "不想再排行程直接回饭店休息也很好", "夜間氣溫低": "夜间气温低", "健行後": "健行后", "基督城市中心的室內美食市集": "基督城市中心的室内美食市集", "機場到飯店開車約": "机场到饭店开车约", "從住宿步行到集合點": "从住宿步行到集合点", "觀景台門票需提前訂": "观景台门票需提前订", "並填入訂位時間": "并填入订位时间", "保暖中層": "保暖中层", "通知銀行海外用卡": "通知银行海外用卡", "酒店停車另計費用": "酒店停车另计费用", "開車出發往": "开车出发往", "再換乘噴射快艇在": "再换乘喷射快艇在", "點心": "点心", "請留意通知": "请留意通知", "出發前至少": "出发前至少", "峽谷": "峡谷", "行前準備": "行前准备", "港邊": "港边", "要觀星": "要观星", "紙板教堂": "纸板教堂", "防風防水外套": "防风防水外套", "景點停車場的車內竊盜很常見": "景点停车场的车内窃盗很常见", "旅遊管家": "旅游管家", "營業時間縮短或休息": "营业时间缩短或休息", "單號": "单号", "紐西蘭最高峰": "新西兰最高峰", "煙火觀景位須提前訂位": "烟火观景位须提前订位", "路上補貨": "路上补货", "商店可能較早收": "商店可能较早收", "自備三明治": "自备三明治", "前先吃簡餐": "前先吃简餐", "機場取自駕車": "机场取自驾车", "匯入備份": "导入备份", "紐西蘭習俗與生活提醒": "新西兰习俗与生活提醒", "經濟艙": "经济舱", "建議出發前至少": "建议出发前至少", "直升機冰川健行": "直升机冰川健行", "艙等": "舱等", "海外提款可能有手續費": "海外提款可能有手续费", "少見的日式料理店": "少见的日式料理店", "請至少選擇一位均分對象": "请至少选择一位均分对象", "需更早辦理租車還車": "需更早办理租车还车", "依登機時間": "依登机时间", "連住第": "连住第", "不要摸別人的頭": "不要摸别人的头", "親切": "亲切", "補餐": "补餐", "請提前": "请提前", "紐幣現金預先兌換": "纽币现金预先兑换", "瓦納卡在地人氣早午餐咖啡館": "瓦纳卡在地人气早午餐咖啡馆", "垃圾自己帶走": "垃圾自己带走", "非旅遊當日預報": "非旅游当日预报", "保暖薄層": "保暖薄层", "分鐘上坡": "分钟上坡", "出發前請確認保險範圍": "出发前请确认保险范围", "含緩衝": "含缓冲", "前到碼頭": "前到码头", "開車返回皇后鎮": "开车返回皇后镇", "預留車程": "预留车程", "團體巴士": "团体巴士", "應收": "应收", "適合抵達後散步舒展": "适合抵达后散步舒展", "防風防水外層": "防风防水外层", "下車點": "下车点", "也不含行李遺失": "也不含行李遗失", "以官方公告為準": "以官方公告为准", "帳單上會註明": "帐单上会注明", "於飯店上車": "于饭店上车", "高山鮭魚": "高山鲑鱼", "清潔乾淨備查": "清洁干净备查", "可下載": "可下载", "碼頭邊": "码头边", "位同行的聯絡電話": "位同行的联系电话", "地震後的臨時教堂": "地震后的临时教堂", "峽谷間的速度感": "峡谷间的速度感", "果醬與在地食品": "果酱与在地食品", "市區夜間": "市区夜间", "公共廁所與垃圾桶使用要乾淨": "公共厕所与垃圾桶使用要干净", "沿線": "沿线", "米飯與熟悉口味": "米饭与熟悉口味", "抵達後會合": "抵达后会合", "含市區接送": "含市区接送", "纜車站": "缆车站", "港邊卡位看煙火": "港边卡位看烟火", "九曲十三彎建議": "九曲十三弯建议", "路上的趣味景點": "路上的趣味景点", "變色龍中文觀星團": "变色龙中文观星团", "常見問候": "常见问候", "沿途小鎮": "沿途小镇", "鎮上集合": "镇上集合", "請前一晚先整理好行李並確認早餐": "请前一晚先整理好行李并确认早餐", "農場導覽組": "农场导览组", "需自備或在船上購買": "需自备或在船上购买", "不議價": "不议价", "點地名可開": "点地名可开", "山上風大偏涼": "山上风大偏凉", "車程來回約": "车程来回约", "超市採買清單": "超市采买清单", "更新時間": "更新时间", "扣除轉機與飯店入住": "扣除转机与饭店入住", "單據顯示": "单据显示", "每人總支出": "每人总支出", "我們排的重點": "我们排的重点", "住宿步行約": "住宿步行约", "船頭風大": "船头风大", "住宿已確認": "住宿已确认", "單線橋看標誌": "单线桥看标志", "詳細份量見": "详细份量见", "請預留彈性": "请预留弹性", "導覽": "导览", "違者最低": "违者最低", "觀星團訂票狀況": "观星团订票状况", "天氣預報": "天气预报", "人平均尾款約": "人平均尾款约", "胸罩圍籬": "胸罩围篱", "標價已含稅": "标价已含税", "中午熱": "中午热", "不做換算": "不做换算", "就要出發": "就要出发", "小時內": "小时内", "已還原": "已还原", "現成三明治或肉派": "现成三明治或肉派", "手機相機用防水袋或掛繩": "手机相机用防水袋或挂绳", "活動需完整一天": "活动需完整一天", "與市區行程可步行或搭船": "与市区行程可步行或搭船", "聯絡電話": "联系电话", "行程後": "行程后", "不是小費": "不是小费", "含渡輪": "含渡轮", "優格": "优格", "租車": "租车", "點多出發前往機場": "点多出发前往机场", "車停飯店即可": "车停饭店即可", "請依各自接送時間退房": "请依各自接送时间退房", "分類": "分类", "但需注意回程渡輪班次": "但需注意回程渡轮班次", "台灣護照免簽但強制申辦": "台湾护照免签但强制申办", "明細": "明细", "變色龍中文觀星": "变色龙中文观星", "旅客資料表": "旅客数据表", "紐西蘭緊急": "新西兰紧急", "新增項目": "添加项目", "預計約": "预计约", "穿著": "穿着", "下午合體": "下午合体", "參觀地震後的臨時教堂": "参观地震后的临时教堂", "適合輕鬆散步": "适合轻松散步", "跨年夜務必訂位": "跨年夜务必订位", "注意事項": "注意事项", "多數地方可刷卡": "多数地方可刷卡", "機場免稅店": "机场免税店", "項目名稱": "项目名称", "集合點": "集合点", "預計中午抵達基督城": "预计中午抵达基督城", "旅伴人數": "旅伴人数", "冰川反光強": "冰川反光强", "聯絡資訊": "联系信息", "碼頭": "码头", "旅遊保險": "旅游保险", "洋蔥式穿法": "洋葱式穿法", "路上順便停靠": "路上顺便停靠", "確認中": "确认中", "港邊人潮多": "港边人潮多", "天氣": "天气", "集合報到": "集合报到", "活動開始": "活动开始", "自駕須知": "自驾须知", "依航班時間": "依航班时间", "機上早餐": "机上早餐", "靴等裝備請向業者或": "靴等装备请向业者或", "河上游最窄峽谷中飛速迴旋": "河上游最窄峡谷中飞速回旋", "渡輪班次依時刻表": "渡轮班次依时刻表", "雲端儲存失敗": "云存储失败", "出發前加油": "出发前加油", "開車出發往基督城": "开车出发往基督城", "需在抵達前": "需在抵达前", "早餐不一定都有人起來吃": "早餐不一定都有人起来吃", "觀星團記得提早晚餐": "观星团记得提早晚餐", "攤位多": "摊位多", "可買生鮮也有現做海鮮餐點": "可买生鲜也有现做海鲜餐点", "可順訪": "可顺访", "訂位代碼": "订位代码", "山區彎道多": "山区弯道多", "每個非已訂項目都標明是": "每个非已订项目都标明是", "雲端連線失敗": "云端连接失败", "綠唇貽貝": "绿唇贻贝", "出發前": "出发前", "除機場接送外": "除机场接送外", "精簡模式": "精简模式", "請預留": "请预留", "的廚房自煮": "的厨房自煮", "超市採買": "超市采买", "毛利文化與社交": "毛利文化与社交", "紅色箭頭方向要讓行": "红色箭头方向要让行", "觀星團天候不佳可能取消或改期": "观星团天候不佳可能取消或改期", "建議停留": "建议停留", "不收小費也完全正常": "不收小费也完全正常", "新增": "添加", "皇后鎮超市": "皇后镇超市", "導覽約": "导览约", "日間防曬": "日间防晒", "訂位": "订位", "發車前往": "发车前往", "新年期間": "新年期间", "開車到基督城機場": "开车到基督城机场", "為主": "为主", "含團體巴士接送": "含团体巴士接送", "超市可能已關": "超市可能已关", "市區散步": "市区散步", "國外撥": "国外拨", "水果攤": "水果摊", "機場接送": "机场接送", "三批先後抵達皇后鎮": "三批先后抵达皇后镇", "花期視當年花況而定": "花期视当年花况而定", "預留休息時間": "预留休息时间", "酒莊與海灘": "酒庄与海滩", "噴射船": "喷射船", "湖上牧場": "湖上牧场", "觀景台門票須提前數月預訂": "观景台门票须提前数月预订", "目前確認中": "目前确认中", "匯出備份": "导出备份", "起點段": "起点段", "卡德羅納": "卡德罗纳", "船程連同接送約": "船程连同接送约", "豬腩蘋果醬派": "猪腩苹果酱派", "冰河切鑿而成的峽灣": "冰河切凿而成的峡湾", "待辦事項": "待办事项", "太陽眼鏡": "太阳眼镜", "景點總覽資料": "景点总览数据", "緊急電話": "紧急电话", "克倫威爾水果攤": "克伦威尔水果摊", "旅行社行程檔案": "旅行社行程文件", "薰衣草園": "薰衣草园", "庫克山": "库克山", "記得預留時間": "记得预留时间", "遊客中心": "游客中心", "分即達": "分即达", "午餐前可先買水果墊肚子": "午餐前可先买水果垫肚子", "需用大括號物件": "需用大括号对象", "聖誕節超市公休": "圣诞节超市公休", "瓦納卡孤樹": "瓦纳卡孤树", "活動與接送預訂": "活动与接送预订", "墨鏡": "墨镜", "午餐為": "午餐为", "餐廳常加收": "餐厅常加收", "旅行社確認薰衣草園": "旅行社确认薰衣草园", "機場報到": "机场报到", "燕麥椰子餅": "燕麦椰子饼", "農場小吃": "农场小吃", "健行鞋等戶外裝備需清潔並主動申報": "健行鞋等户外装备需清洁并主动申报", "使用估算值僅供參考": "使用估算值仅供参考", "防風外套": "防风外套", "中午前往庫克山機場": "中午前往库克山机场", "同樣": "同样", "請點": "请点", "消防統一號碼": "消防统一号码", "孤獨佇立湖中的柳樹": "孤独伫立湖中的柳树", "三文魚派": "三文鱼派", "小費說法參考紐西蘭旅遊局官方": "小费说法参考新西兰旅游局官方", "需大幅繞路": "需大幅绕路", "申請": "申请", "地震後以紙管建成的臨時大教堂": "地震后以纸管建成的临时大教堂", "是這趟旅程最盛大的句點之一": "是这趟旅程最盛大的句点之一", "右駕": "右驾", "中午返回碼頭會合後用餐": "中午返回码头会合后用餐", "確認前請勿當作最終時間": "确认前请勿当作最终时间", "多雲": "多云", "導覽後": "导览后", "自駕上路": "自驾上路", "體力可留給明後天的瓦納卡與自駕": "体力可留给明后天的瓦纳卡与自驾", "分鐘到": "分钟到", "起連住": "起连住", "帽子需綁帶固定": "帽子需绑带固定", "南半球最高建築之一": "南半球最高建筑之一", "肉類製品": "肉类制品", "電子票已有": "电子票已有", "即時路況": "即时路况", "渡輪碼頭步行可達": "渡轮码头步行可达", "等山區小鎮建議備部分": "等山区小镇建议备部分", "紐西蘭南北島紀行": "新西兰南北岛纪行", "預訂": "预订", "必去亮點": "必去亮点", "先確認可否攜帶": "先确认可否携带", "均分對象": "均分对象", "下車": "下车", "抵達飯店": "抵达饭店", "遇動物放慢速度": "遇动物放慢速度", "分頁的採買清單": "分页的采买清单", "都要各自申報": "都要各自申报", "攜帶": "携带", "不必擔心酒駕": "不必担心酒驾", "價格較高": "价格较高", "夜間慢行": "夜间慢行", "煙火與倒數": "烟火与倒数", "雅芳河畔綿延的英式花園": "雅芳河畔绵延的英式花园", "不在非露營區過夜停車": "不在非露营区过夜停车", "地點": "地点", "啟程": "启程", "另有各自航線": "另有各自航线", "含兒童": "含儿童", "圍巾": "围巾", "份量標準": "份量标准", "聖誕節超市與多數店家公休": "圣诞节超市与多数店家公休", "台幣": "台币", "擇一": "择一", "機上": "机上", "聖誕節當天多數餐廳": "圣诞节当天多数餐厅", "登頂看湖景": "登顶看湖景", "抵機場": "抵机场", "世界首個商業高空彈跳": "世界首个商业蹦极", "還有動物": "还有动物", "還車前記得加滿油": "还车前记得加满油", "起飛": "起飞", "依天候調整": "依天候调整", "建議出發前買好": "建议出发前买好", "油量與導航設定": "油量与导航设置", "車程約": "车程约", "麥肯齊盆地": "麦肯齐盆地", "集合點下車": "集合点下车", "皇后鎮港式": "皇后镇港式", "前自備早餐": "前自备早餐", "上車": "上车", "櫻桃季": "樱桃季", "回到花園城市": "回到花园城市", "電話": "电话", "生鮮蔬果須申報": "生鲜蔬果须申报", "箭鎮老街散步": "箭镇老街散步", "資料旅行社稍後補": "数据旅行社稍后补", "再到另一台裝置匯入": "再到另一台设备导入", "自駕禮儀與安全": "自驾礼仪与安全", "高空彈跳地": "蹦极地", "駕駛人需帶國際駕照": "驾驶人需带国际驾照", "以上規定與費用可能隨紐西蘭政府政策調整": "以上规定与费用可能随新西兰政府政策调整", "含來回接送與遊船的一日團": "含来回接送与游船的一日团", "小鎮商店與餐廳多半": "小镇商店与餐厅多半", "若被邀請": "若被邀请", "人會合後一起搭纜車上山": "人会合后一起搭缆车上山", "搭直升機飛越": "搭直升机飞越", "市區內": "市区内", "下午才抵達皇后鎮": "下午才抵达皇后镇", "入住時先問清楚": "入住时先问清楚", "就是單機模式": "就是单机模式", "新增想買的東西": "添加想买的东西", "目前已連上雲端": "目前已连上云端", "剛剛": "刚刚", "市區": "市区", "兩天早餐": "两天早餐", "若來不及可改在碼頭附近用餐": "若来不及可改在码头附近用餐", "回程路上注意野生動物": "回程路上注意野生动物", "謝謝": "谢谢", "買在": "买在", "鐵板燒": "铁板烧", "若行李提領較久": "若行李提领较久", "預訂資訊": "预订信息", "路線": "路线", "發車": "发车", "體重上限": "体重上限", "在奧克蘭機場": "在奥克兰机场", "旅程天數": "旅程天数", "讀取天氣中": "读取天气中", "報警": "报警", "米佛峽灣一日遊": "米佛峡湾一日游", "選擇多": "选择多", "或船上購買簡餐": "或船上购买简餐", "無停車需求": "无停车需求", "買薰衣草產品": "买薰衣草产品", "帶手電筒": "带手电筒", "再開車到飯店": "再开车到饭店", "行動電源": "行动电源", "沿百年金礦歷史的": "沿百年金矿历史的", "已扣訂金": "已扣订金", "核對": "核对", "兼有精釀啤酒": "兼有精酿啤酒", "類型": "类型", "前一晚備好行李與早餐": "前一晚备好行李与早餐", "自駕出遊": "自驾出游", "深入峽谷": "深入峡谷", "距離出發還有": "距离出发还有", "沿途推薦": "沿途推荐", "現買現吃": "现买现吃", "聖誕節多數店家公休": "圣诞节多数店家公休", "免費": "免费", "防蟲液": "防虫液", "船上與沿途停靠可買簡餐": "船上与沿途停靠可买简餐", "此時只吃點心": "此时只吃点心", "太陽眼鏡必備": "太阳眼镜必备", "為碎石路": "为碎石路", "還車": "还车", "請確認各自的旅平險": "请确认各自的旅平险", "明天將從這裡出發一日往返": "明天将从这里出发一日往返", "訂單顯示第": "订单显示第", "機場": "机场", "四人機票總覽": "四人机票总览", "請在": "请在", "舒適步行鞋": "舒适步行鞋", "換票": "换票", "克倫威爾": "克伦威尔", "元旦先確認營業": "元旦先确认营业", "行程後可在": "行程后可在", "是常態": "是常态", "全部自行前往集合點": "全部自行前往集合点", "改用單機模式": "改用单机模式", "現場": "现场", "等路段山路彎多": "等路段山路弯多", "支出紀錄": "支出纪录", "但不需列印": "但不需打印", "查看路線與即時時間": "查看路线与即时时间", "含停靠約": "含停靠约", "夜間開車請慢行": "夜间开车请慢行", "護照": "护照", "行前確認": "行前确认", "路段為碎石路": "路段为碎石路", "可自由更換": "可自由更换", "走進夏爾": "走进夏尔", "延後": "延后", "抵達後": "抵达后", "地區": "地区", "挑戰": "挑战", "營業": "营业", "貼在下面這一行的": "贴在下面这一行的", "已含緩衝": "已含缓冲", "預留報到緩衝": "预留报到缓冲", "輕重取捨": "轻重取舍", "噴射快艇等活動意外的旅平險": "喷射快艇等活动意外的旅平险", "是南島最具代表性的畫面之一": "是南岛最具代表性的画面之一", "撥打時省略開頭": "拨打时省略开头", "雞蛋": "鸡蛋", "建議穿包趾鞋": "建议穿包趾鞋", "紐西蘭之巔": "新西兰之巅", "座霍比特洞穴散落草原丘陵間": "座霍比特洞穴散落草原丘陵间", "不怕濕的長褲與包趾鞋": "不怕湿的长裤与包趾鞋", "週日與國定假日": "周日与国定假日", "輸入姓名": "输入姓名", "景點總覽": "景点总览", "帶保暖外套": "带保暖外套", "電話請見預約確認信": "电话请见预约确认信", "月是櫻桃季": "月是樱桃季", "果醬": "果酱", "觀星": "观星", "抵達後取自駕車": "抵达后取自驾车", "需留意公休狀況": "需留意公休状况", "紐西蘭旅遊局官方說法": "新西兰旅游局官方说法", "中奧塔哥": "中奥塔哥", "限定紀念品": "限定纪念品", "牧場": "牧场", "騎馬穿行牧場丘陵": "骑马穿行牧场丘陵", "服裝": "服装", "夜間航班": "夜间航班", "備少量零用": "备少量零用", "告別南阿爾卑斯": "告别南阿尔卑斯", "與澳洲同": "与澳洲同", "前到機場": "前到机场", "含時差": "含时差", "並採買路上午餐": "并采买路上午餐", "可到碼頭邊喝杯": "可到码头边喝杯", "帳目": "帐目", "入住前先買好": "入住前先买好", "請先新增旅伴成員": "请先添加旅伴成员", "排汗內層": "排汗内层", "雲端讀取失敗": "云端读取失败", "報到": "报到", "帶薄外套": "带薄外套", "輕鬆健行": "轻松健行", "信用卡與住宿備品": "信用卡与住宿备品", "必吃必玩必買": "必吃必玩必买", "位於基督城西邊的": "位于基督城西边的", "紐西蘭酒莊酒款": "新西兰酒庄酒款", "備好保暖衣物": "备好保暖衣物", "港幣": "港币", "取車時確認保險範圍與雪胎": "取车时确认保险范围与雪胎", "飯店上車": "饭店上车", "即時匯率": "即时汇率", "基督城主線不同方向": "基督城主线不同方向", "自由時間": "自由时间", "港邊餐廳與夜景": "港边餐厅与夜景", "已確認預訂資訊": "已确认预订信息", "衛公寓": "卫公寓", "酒莊": "酒庄", "請補上": "请补上", "回台申報": "回台申报", "俯瞰皇后鎮全景與瓦卡蒂普湖": "俯瞰皇后镇全景与瓦卡蒂普湖", "路線二選一": "路线二选一", "特別注意租車公司是否有額外收取油料或損傷費用": "特别注意租车公司是否有额外收取油料或损伤费用", "發票": "发票", "建議投保含自駕": "建议投保含自驾", "機場內": "机场内", "自駕保險免責額高": "自驾保险免责额高", "電子旅行授權": "电子旅行授权", "前往湖畔星空小鎮": "前往湖畔星空小镇", "可晚點起床": "可晚点起床", "純開車約": "纯开车约", "是比自行健行更深入的冰河體驗": "是比自行健行更深入的冰河体验", "碼頭換票": "码头换票", "可先回飯店放行李": "可先回饭店放行李", "遊船": "游船", "懷希基": "怀希基", "傍晚為自由時間": "傍晚为自由时间", "其餘為一般旅遊常識": "其余为一般旅游常识", "聖誕節公休": "圣诞节公休", "出發": "出发", "冰河溪谷視野": "冰河溪谷视野", "峽灣遊船": "峡湾游船", "跨年夜務必先訂位": "跨年夜务必先订位", "人已訂": "人已订", "早午餐請提前自備": "早午餐请提前自备", "現金": "现金", "防風外套放車上": "防风外套放车上", "請提前採買": "请提前采买", "購物退稅": "购物退税", "份量與清單見": "份量与清单见", "迷宮與蜂蜜試吃": "迷宫与蜂蜜试吃", "兩團皆": "两团皆", "訂位編號": "订位编号", "開車不可手持手機": "开车不可手持手机", "入住後去超市": "入住后去超市", "價格較省": "价格较省", "此幣別已平衡": "此币别已平衡", "逛逛市區店家": "逛逛市区店家", "出發前可選": "出发前可选", "個月訂位": "个月订位", "各幣別分開計算": "各币别分开计算", "購物清單": "购物清单", "散步約": "散步约", "幣別": "币别", "考若魯河高空彈跳": "考若鲁河蹦极", "改為參觀牧場導覽與剪羊毛秀": "改为参观牧场导览与剪羊毛秀", "不含停車費": "不含停车费", "旅行後": "旅行后", "即時匯率換算": "即时汇率换算", "緊急聯絡人等個人資料不放在頁面上": "紧急联系人等个人数据不放在页面上", "新增支出": "添加支出", "跨年夜煙火": "跨年夜烟火", "出發前請以官方最新公告為準": "出发前请以官方最新公告为准", "奧克蘭魚市場": "奥克兰鱼市场", "紐西蘭境內免費": "新西兰境内免费", "飛向南半球的夏天": "飞向南半球的夏天", "跨年夜煙火自塔身綻放": "跨年夜烟火自塔身绽放", "金額": "金额", "紐西蘭沒有觀光客消費退稅": "新西兰没有观光客消费退税", "靠左行駛": "靠左行驶", "白天不要排太滿": "白天不要排太满", "從住宿開車出發": "从住宿开车出发", "外交部旅外國人緊急服務專線": "外交部旅外国人紧急服务专线", "節禮日": "节礼日", "飲料": "饮料", "麵包": "面包", "目前訂票資訊只取得": "目前订票信息只取得", "陰天": "阴天", "旅行社稍後補": "旅行社稍后补", "與行動電源": "与行动电源", "厚襪": "厚袜", "不要把貴重物品留在車內": "不要把贵重物品留在车内", "公寓有廚房": "公寓有厨房", "旅伴成員": "旅伴成员", "雪梨段機票尚未提供": "雪梨段机票尚未提供", "保暖分層": "保暖分层", "段請見機票": "段请见机票", "抵飯店": "抵饭店", "台灣電器需帶轉接頭": "台湾电器需带转接头", "月屬當地夏令時間": "月属当地夏令时间", "植物園散步": "植物园散步", "停車": "停车", "試著說說很加分": "试着说说很加分", "暈船藥": "晕船药", "國際旅客保育及旅遊稅": "国际旅客保育及旅游税", "與騎馬組同船來回": "与骑马组同船来回", "意外賠償不含": "意外赔偿不含", "完成後會收到確認": "完成后会收到确认", "天氣請看右上角即時天氣": "天气请看右上角即时天气", "續行約": "续行约", "來自回程接送登記": "来自回程接送登记", "場次": "场次", "多為團體接送或步行行程": "多为团体接送或步行行程", "開車到觀星集合點": "开车到观星集合点", "冰川與農場前": "冰川与农场前", "觀星前先吃": "观星前先吃", "出發前向": "出发前向", "維阿杜克特港": "维阿杜克特港", "假日附加費": "假日附加费", "檸檬汽水": "柠檬汽水", "現金或信用卡": "现金或信用卡", "機票": "机票", "皇后鎮出發約": "皇后镇出发约", "營業到深夜": "营业到深夜", "魔戒與哈比人系列實景拍攝地": "魔戒与哈比人系列实景拍摄地", "氣氛熱烈": "气氛热烈", "救護": "救护", "帶薄外套與換洗上衣": "带薄外套与换洗上衣", "建議先到的人先辦理取車手續": "建议先到的人先办理取车手续", "上午行程分兩組同船前往": "上午行程分两组同船前往", "晚間起飛": "晚间起飞", "請在公車站旁木長椅等候": "请在公车站旁木长椅等候", "國際線請提早約": "国际线请提早约", "跨年夜延長": "跨年夜延长", "從住宿步行到碼頭": "从住宿步行到码头", "前報到": "前报到", "商品與服務標價即是售價": "商品与服务标价即是售价", "昨晚觀星較晚": "昨晚观星较晚", "集合後出發": "集合后出发", "跨年煙火": "跨年烟火", "小時內完成": "小时内完成", "已備妥國際駕照": "已备妥国际驾照", "中文導覽觀星團": "中文导览观星团", "每位旅客各自申報": "每位旅客各自申报", "依實際確認活動更新": "依实际确认活动更新", "保暖襪": "保暖袜", "換成": "换成", "農場僅": "农场仅", "紐西蘭": "新西兰", "奧克蘭超市": "奥克兰超市", "即可入場": "即可入场", "站牌上車": "站牌上车", "羊毛製品": "羊毛制品", "可自願湊整數或約": "可自愿凑整数或约", "明天要還車": "明天要还车", "葡萄園與海灘步調悠閒": "葡萄园与海滩步调悠闲", "可順道逛": "可顺道逛", "轉接頭": "转接头", "不是飯店接送": "不是饭店接送", "建議放慢車速": "建议放慢车速", "連住": "连住", "博物館紀念品": "博物馆纪念品", "斯基珀斯峽谷": "斯基珀斯峡谷", "取車與駕駛時請隨身攜帶": "取车与驾驶时请随身携带", "建議保留購買憑證": "建议保留购买凭证", "魔戒場景導覽": "魔戒场景导览", "離機場近": "离机场近", "蜂蜜及蜂製品": "蜂蜜及蜂制品", "準備跨年夜": "准备跨年夜", "涵蓋": "涵盖", "離冰川健行集合點最近": "离冰川健行集合点最近", "碰鼻禮": "碰鼻礼", "月為櫻桃季": "月为樱桃季", "活動照片": "活动照片", "自駕行程結束": "自驾行程结束", "米佛峽灣遊船": "米佛峡湾游船", "是基督城重生的象徵地標": "是基督城重生的象征地标", "位旅伴的筆記與清單會即時同步": "位旅伴的笔记与清单会即时同步", "抵達與取車": "抵达与取车", "羽絨外套": "羽绒外套", "抵達奧克蘭後時間充裕": "抵达奥克兰后时间充裕", "回程機場接送": "回程机场接送", "分兩團": "分两团", "抵達": "抵达", "搭渡輪約": "搭渡轮约", "戴帽與太陽眼鏡": "戴帽与太阳眼镜", "有喝酒就不要開車": "有喝酒就不要开车", "紙教堂": "纸教堂", "進入森林": "进入森林", "觀景點看土耳其藍湖與庫克山遠景": "观景点看土耳其蓝湖与库克山远景", "今天抵達皇后鎮即取自駕車": "今天抵达皇后镇即取自驾车", "付款以感應式信用卡": "付款以感应式信用卡", "市區附近": "市区附近", "行前再次確認": "行前再次确认", "必辦": "必办", "玫瑰園與百年老樹交織": "玫瑰园与百年老树交织", "賞花": "赏花", "是南島最具份量的風景": "是南岛最具份量的风景", "湖邊與河邊要尊重私人土地與告示牌": "湖边与河边要尊重私人土地与告示牌", "備註": "备注", "起飛前的最後採購機會": "起飞前的最后采购机会", "出發前清單": "出发前清单", "前後仍有時間": "前后仍有时间", "買了可勾選": "买了可勾选", "不騎馬": "不骑马", "活動": "活动", "電壓與網路": "电压与网络", "皇后鎮湖畔": "皇后镇湖畔", "植物園": "植物园", "湖中孤樹拍照": "湖中孤树拍照", "鳳梨軟糖": "凤梨软糖", "慢車請找路邊停車處讓後車先過": "慢车请找路边停车处让后车先过", "請先查回程末班船時間": "请先查回程末班船时间", "未申報最高罰": "未申报最高罚", "渡輪對岸的悠閒小鎮": "渡轮对岸的悠闲小镇", "路過參觀": "路过参观", "今早可放寬起床時間再出發": "今早可放宽起床时间再出发", "飯店": "饭店", "保暖長褲": "保暖长裤", "適合元旦午餐": "适合元旦午餐", "自備午餐飲水": "自备午餐饮水", "或當地": "或当地", "小費與付款": "小费与付款", "旅行社優惠券": "旅行社优惠券", "三批先後抵達皇后鎮機場": "三批先后抵达皇后镇机场", "吊橋": "吊桥", "僅列出手機": "仅列出手机", "車停飯店": "车停饭店", "需視天候飛行": "需视天候飞行", "儲存失敗": "保存失败", "備好": "备好", "已訂": "已订", "帶手套更舒服": "带手套更舒服", "集合後團體接送": "集合后团体接送", "購物": "购物", "維持": "维持", "需帶轉接頭": "需带转接头", "較安全": "较安全", "此為當地即時參考天氣": "此为当地即时参考天气", "海外簽帳金融卡不一定可用": "海外借记卡不一定可用", "帳戶": "帐户", "收到後請記在當日筆記": "收到后请记在当日笔记", "自備": "自备", "前出發": "前出发", "成年人血液酒精濃度": "成年人血液酒精浓度", "其餘": "其余", "午餐改在島上": "午餐改在岛上", "高山鮭魚場午餐": "高山鲑鱼场午餐", "飛向跨年夜": "飞向跨年夜", "纜車上山俯瞰皇后鎮": "缆车上山俯瞰皇后镇", "餐點標籤": "餐点标签", "服務人員已領正常薪資": "服务人员已领正常薪资", "奧克蘭出發約": "奥克兰出发约", "晴朗夜晚可看到滿天星斗與銀河": "晴朗夜晚可看到满天星斗与银河", "酒莊小酌": "酒庄小酌", "租車時請確認是否買足": "租车时请确认是否买足", "只顯示每日必去亮點與核心資訊": "只显示每日必去亮点与内核信息", "長途自駕約": "长途自驾约", "駐紐西蘭台北經濟文化代表處": "驻新西兰台北经济文化代表处", "下公車對司機說": "下公车对司机说", "為自駕路段": "为自驾路段", "小時內線上填寫": "小时内在线填写", "車費已付": "车费已付", "重要聯絡電話": "重要联系电话", "下午小睡保留體力": "下午小睡保留体力", "旅行社請提早": "旅行社请提早", "邊吃邊看": "边吃边看", "先確認班次與營業": "先确认班次与营业", "搭乘百年蒸汽船往返華特峰": "搭乘百年蒸汽船往返华特峰", "搭渡輪": "搭渡轮", "現金用量少": "现金用量少", "少數小店可能加收刷卡手續費": "少数小店可能加收刷卡手续费", "順路拍照": "顺路拍照", "站牌候車": "站牌候车", "入住後": "入住后", "紐幣在機場花完": "纽币在机场花完", "可能被水花噴濕": "可能被水花喷湿", "小費不是必須": "小费不是必须", "下面的停靠點都是建議": "下面的停靠点都是建议", "退房前吃完並打包行李": "退房前吃完并打包行李", "沙蠅極多建議帶防蟲液": "沙蝇极多建议带防虫液", "推薦": "推荐", "目前為單機模式": "目前为单机模式", "羊駝": "羊驼", "不亂丟": "不乱丢", "即使看起來成年也可能被查": "即使看起来成年也可能被查", "奧克蘭": "奥克兰", "懷希基島": "怀希基岛", "市區午餐": "市区午餐", "沙蠅": "沙蝇", "防眩雪鏡": "防眩雪镜", "裝備": "装备", "遇到特別好的服務": "遇到特别好的服务", "抵達基督城": "抵达基督城", "住宿同樣自願": "住宿同样自愿", "蒸汽船出發": "蒸汽船出发", "已安排一日團": "已安排一日团", "水果攤與": "水果摊与", "人待補": "人待补", "照片來源": "照片来源", "墨爾本": "墨尔本", "需保暖層": "需保暖层", "直升機冰河健行": "直升机冰河健行", "看冰川湖與庫克山": "看冰川湖与库克山", "三孔插頭": "三孔插头", "已還車": "已还车", "出門前往": "出门前往", "確認碼": "确认码", "調整時差": "调整时差", "瓦納卡鎮上": "瓦纳卡镇上", "返回奧克蘭市區": "返回奥克兰市区", "集合場": "集合场", "餐飲": "餐饮", "蜂蜜都是熱門伴手禮": "蜂蜜都是热门伴手礼", "炸魚薯條": "炸鱼薯条", "紙管結構": "纸管结构", "可以減量": "可以减量", "尤其米佛峽灣的": "尤其米佛峡湾的", "人多注意隨身財物": "人多注意随身财物", "聽中文導覽": "听中文导览", "領少量就好": "领少量就好", "在公車站旁木長椅等候": "在公车站旁木长椅等候", "熱可可": "热可可", "適合快速掌握重點": "适合快速掌握重点", "飛行時間": "飞行时间", "建議提早出發": "建议提早出发", "沒有預訂行程": "没有预订行程", "請確認是否為": "请确认是否为", "可依食量增減": "可依食量增减", "奧塔哥產區": "奥塔哥产区", "上車地點": "上车地点", "建議租車時加保全險": "建议租车时加保全险", "離境前購物": "离境前购物", "自動通關": "自动通关", "二選一": "二选一", "晚餐務必提前": "晚餐务必提前", "邊開邊吃邊逛": "边开边吃边逛", "行程都是自己走或開車到集合點": "行程都是自己走或开车到集合点", "種子一律禁帶": "种子一律禁带", "導覽最後在綠龍客棧喝一杯": "导览最后在绿龙客栈喝一杯", "橫越瓦卡蒂普湖抵達高原牧場": "横越瓦卡蒂普湖抵达高原牧场", "超市與連鎖才會到晚上": "超市与连锁才会到晚上", "登機前": "登机前"}, "cm": {"關": "关", "數": "数", "並": "并", "須": "须", "貨": "货", "攜": "携", "進": "进", "問": "问", "繫": "系", "隨": "随", "曬": "晒", "彎": "弯", "寫": "写", "雲": "云", "釀": "酿", "輪": "轮", "頁": "页", "灘": "滩", "廚": "厨", "動": "动", "標": "标", "羅": "罗", "週": "周", "試": "试", "這": "这", "車": "车", "諾": "诺", "欄": "栏", "澤": "泽", "還": "还", "趕": "赶", "併": "并", "圖": "图", "噴": "喷", "獨": "独", "醬": "酱", "註": "注", "訂": "订", "紀": "纪", "攝": "摄", "現": "现", "調": "调", "國": "国", "純": "纯", "鑿": "凿", "僅": "仅", "宮": "宫", "筆": "笔", "諮": "咨", "飲": "饮", "竊": "窃", "務": "务", "繳": "缴", "場": "场", "見": "见", "統": "统", "熱": "热", "內": "内", "蘋": "苹", "覽": "览", "貴": "贵", "謝": "谢", "際": "际", "築": "筑", "額": "额", "鮭": "鲑", "廁": "厕", "計": "计", "識": "识", "閒": "闲", "總": "总", "馬": "马", "蓋": "盖", "亂": "乱", "過": "过", "蘭": "兰", "換": "换", "軟": "软", "魚": "鱼", "為": "为", "間": "间", "餘": "余", "莊": "庄", "兌": "兑", "紅": "红", "損": "损", "儀": "仪", "風": "风", "儲": "储", "脈": "脉", "邊": "边", "徵": "征", "節": "节", "來": "来", "層": "层", "領": "领", "團": "团", "樹": "树", "館": "馆", "兩": "两", "藍": "蓝", "寬": "宽", "煙": "烟", "戰": "战", "綻": "绽", "發": "发", "陰": "阴", "極": "极", "運": "运", "財": "财", "緩": "缓", "東": "东", "細": "细", "幣": "币", "盜": "盗", "飽": "饱", "顆": "颗", "雞": "鸡", "輸": "输", "連": "连", "圍": "围", "稅": "税", "載": "载", "遠": "远", "會": "会", "銀": "银", "頂": "顶", "罰": "罚", "辦": "办", "詢": "询", "險": "险", "籤": "签", "聖": "圣", "編": "编", "張": "张", "餵": "喂", "夠": "够", "親": "亲", "駝": "驼", "詳": "详", "頭": "头", "艙": "舱", "鸚": "鹦", "參": "参", "離": "离", "變": "变", "產": "产", "燒": "烧", "屬": "属", "減": "减", "橋": "桥", "認": "认", "巔": "巅", "鐵": "铁", "淨": "净", "個": "个", "買": "买", "氣": "气", "門": "门", "潔": "洁", "櫻": "樱", "傷": "伤", "絕": "绝", "後": "后", "駐": "驻", "營": "营", "爾": "尔", "聲": "声", "歷": "历", "敗": "败", "憑": "凭", "飯": "饭", "廣": "广", "準": "准", "確": "确", "繞": "绕", "製": "制", "鐘": "钟", "迴": "回", "禮": "礼", "決": "决", "碼": "码", "褲": "裤", "況": "况", "測": "测", "飛": "飞", "臨": "临", "裝": "装", "項": "项", "壓": "压", "濃": "浓", "嚴": "严", "鳳": "凤", "紐": "纽", "帶": "带", "習": "习", "島": "岛", "貼": "贴", "補": "补", "綁": "绑", "陣": "阵", "預": "预", "蠅": "蝇", "跡": "迹", "續": "续", "轉": "转", "較": "较", "闊": "阔", "記": "记", "納": "纳", "衛": "卫", "華": "华", "償": "偿", "佔": "占", "貝": "贝", "終": "终", "網": "网", "經": "经", "稱": "称", "藥": "药", "慣": "惯", "駁": "驳", "緊": "紧", "員": "员", "話": "话", "費": "费", "責": "责", "倫": "伦", "線": "线", "顯": "显", "號": "号", "鵡": "鹉", "霧": "雾", "灣": "湾", "懷": "怀", "瀏": "浏", "備": "备", "護": "护", "誕": "诞", "據": "据", "賞": "赏", "頻": "频", "給": "给", "龍": "龙", "衝": "冲", "餅": "饼", "彈": "弹", "違": "违", "聽": "听", "輕": "轻", "長": "长", "錄": "录", "樣": "样", "販": "贩", "鏡": "镜", "體": "体", "滿": "满", "絡": "络", "園": "园", "攤": "摊", "範": "范", "濟": "济", "擔": "担", "亞": "亚", "嚮": "向", "暫": "暂", "豬": "猪", "濕": "湿", "達": "达", "維": "维", "駕": "驾", "沒": "没", "雙": "双", "奧": "奥", "堅": "坚", "濘": "泞", "兒": "儿", "與": "与", "構": "构", "佇": "伫", "檯": "台", "輛": "辆", "說": "说", "丟": "丢", "購": "购", "黃": "黄", "賠": "赔", "襪": "袜", "當": "当", "議": "议", "薦": "荐", "綠": "绿", "開": "开", "檢": "检", "專": "专", "醫": "医", "墊": "垫", "誌": "志", "礦": "矿", "種": "种", "廳": "厅", "單": "单", "庫": "库", "啟": "启", "尋": "寻", "掛": "挂", "實": "实", "鎖": "锁", "涼": "凉", "對": "对", "農": "农", "絨": "绒", "縮": "缩", "願": "愿", "權": "权", "讀": "读", "陳": "陈", "難": "难", "請": "请", "魯": "鲁", "條": "条", "優": "优", "們": "们", "麥": "麦", "狀": "状", "峽": "峡", "規": "规", "處": "处", "櫃": "柜", "讓": "让", "橫": "横", "順": "顺", "視": "视", "溫": "温", "檔": "档", "鮮": "鲜", "匯": "汇", "報": "报", "裡": "里", "態": "态", "剛": "刚", "應": "应", "騎": "骑", "採": "采", "無": "无", "證": "证", "設": "设", "資": "资", "駛": "驶", "組": "组", "陽": "阳", "價": "价", "類": "类", "業": "业", "暈": "晕", "籬": "篱", "擇": "择", "撥": "拨", "時": "时", "鬆": "松", "遊": "游", "鎮": "镇", "綿": "绵", "別": "别", "環": "环", "電": "电", "乾": "干", "繩": "绳", "觀": "观", "導": "导", "訪": "访", "麼": "么", "於": "于", "湊": "凑", "紙": "纸", "區": "区", "織": "织", "齊": "齐", "貽": "贻", "戶": "户", "強": "强", "纜": "缆", "選": "选", "帳": "帐", "養": "养", "從": "从", "遺": "遗", "棧": "栈", "捨": "舍", "適": "适", "點": "点", "約": "约", "簡": "简", "麵": "面", "機": "机", "蟲": "虫", "蔥": "葱", "檸": "柠", "將": "将", "鄭": "郑", "聯": "联", "結": "结", "訊": "讯", "驗": "验", "畫": "画", "簽": "签", "著": "着", "腸": "肠", "捲": "卷", "么": "幺", "傳": "传", "閉": "闭", "閃": "闪", "燻": "熏", "則": "则", "塊": "块", "壽": "寿", "樓": "楼", "誤": "误", "燈": "灯", "響": "响", "眾": "众", "許": "许", "頓": "顿", "嶼": "屿", "盤": "盘"}};
 SC.ov=[['优格','酸奶'],['起司','奶酪'],['行动电源','移动电源'],['暖暖包','暖宝宝'],['新西兰币','新西兰元'],['纽币','新西兰元'],['内核','核心'],['数据','资料'],['缺省','默认'],['吐司','吐司'],['防曬','防晒']];
 const SCRECS=new Map(); let SCOBS=null, SCBUSY=false, LANG='tc';
 function toSC(str){ let o=str.replace(/[\u3400-\u9fff]+/g,r=>SC.rm[r]||Array.from(r).map(c=>SC.cm[c]||c).join('')); SC.ov.forEach(p=>{o=o.split(p[0]).join(p[1]);}); return o; }
@@ -1452,7 +1525,7 @@ try{ if(localStorage.getItem('nz26:lang')==='sc') window.addEventListener('load'
 /* =================== INIT =================== */
 async function init(){
   await initCloud();
-  renderDayNav(); renderDays(); loadPhotos(); renderBookingView(); renderFlightsView(); renderAttractions(); renderSideRail(); await renderMusts(); await renderContacts(); renderInfoExtra(); loadWeather();
+  renderDayNav(); renderDays(); loadPhotos(); renderBookingView(); renderFlightsView(); renderAttractions(); renderSideRail(); await renderMusts(); await renderContacts(); renderInfoExtra(); loadWeather(); loadAurora();
   members = await loadState('members', []);
   if(members.length===0){ members=['Gina','Grace','Zechen','Siyi']; await saveState('members', members); }
   expenses = await loadState('expenses', []);
