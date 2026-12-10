@@ -391,7 +391,7 @@ footer{text-align:center;padding:2rem;font-size:.72rem;color:var(--ink-soft);let
   </div>
 </div>
 
-<footer>紐西蘭南北島紀行 · 資料已透過本頁儲存機制自動保存<br>版本 v12.17 ・ 2026-12-10</footer>
+<footer>紐西蘭南北島紀行 · 資料已透過本頁儲存機制自動保存<br>版本 v12.18 ・ 2026-12-10</footer>
 
 <script>
 /* =================== DATA（依實際確認活動更新：Milford Sound Day Trip／Jet Boat上午3hr／Walter Peak騎馬／23起自駕／Tekapo住2晚含MtCook day trip／31還車+國內線） =================== */
@@ -812,6 +812,28 @@ function renderDays(){
     wrap.appendChild(sec);
   });
 }
+
+
+/* =================== AUTO UPDATE CHECK =================== */
+const APP_VER='v12.18';
+let _updLast=0, _updShown=false;
+function checkUpdate(){
+  try{
+    if(!/^https?:/.test(location.protocol)||_updShown) return;
+    const now=Date.now(); if(now-_updLast<30000) return; _updLast=now;
+    fetch(location.pathname+'?chk='+now,{cache:'reload'}).then(r=>r.text()).then(t=>{
+      const m=t.match(/const APP_VER='(v[\d.]+)'/); if(!m||m[1]===APP_VER) return;
+      _updShown=true;
+      const b=document.createElement('div');
+      b.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99999;background:#9e6b00;color:#fff;padding:.7rem 1rem;font-size:.9rem;text-align:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)';
+      b.textContent='🔄 有新版本 '+m[1]+'（目前 '+APP_VER+'），點這裡更新';
+      b.onclick=()=>{ location.href=location.pathname+'?v='+m[1]+'&t='+Date.now(); };
+      document.body.appendChild(b);
+    }).catch(()=>{});
+  }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) checkUpdate(); });
+window.addEventListener('pageshow',checkUpdate);
 
 /* =================== AURORA (NOAA SWPC Kp forecast) =================== */
 const AU_URL='https://www.swpc.noaa.gov/products/aurora-dashboard-experimental';
@@ -1525,7 +1547,7 @@ try{ if(localStorage.getItem('nz26:lang')==='sc') window.addEventListener('load'
 /* =================== INIT =================== */
 async function init(){
   await initCloud();
-  renderDayNav(); renderDays(); loadPhotos(); renderBookingView(); renderFlightsView(); renderAttractions(); renderSideRail(); await renderMusts(); await renderContacts(); renderInfoExtra(); loadWeather(); loadAurora();
+  renderDayNav(); renderDays(); loadPhotos(); renderBookingView(); renderFlightsView(); renderAttractions(); renderSideRail(); await renderMusts(); await renderContacts(); renderInfoExtra(); loadWeather(); loadAurora(); checkUpdate();
   members = await loadState('members', []);
   if(members.length===0){ members=['Gina','Grace','Zechen','Siyi']; await saveState('members', members); }
   expenses = await loadState('expenses', []);
